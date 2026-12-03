@@ -19,7 +19,7 @@
     "shots": {
       "meteor": [
         "打出答案，擊落流星",
-        "越來越快，挑戰連擊、收集寶箱道具"
+        "越打越快，挑戰連擊"
       ],
       "menu": [
         "五種遊戲，練心算速度",
@@ -55,9 +55,39 @@
       ],
       "boss": [
         "打倒錯題魔王",
-        "魔王的血是你常錯的題目"
+        "常錯的題目變成魔王，還有寶箱和飛彈"
       ]
-    }
+    },
+    "preview": [
+      [
+        "meteor",
+        "打出答案，擊落流星"
+      ],
+      [
+        "drop",
+        "收集寶箱道具"
+      ],
+      [
+        "boss",
+        "打倒錯題魔王"
+      ],
+      [
+        "bomb",
+        "找出倍數，拆掉炸彈"
+      ],
+      [
+        "versus",
+        "跟爸媽或機器人拔河"
+      ],
+      [
+        "map",
+        "又對又快，星星才會亮"
+      ],
+      [
+        "pet",
+        "答對得星塵，養寵物"
+      ]
+    ]
   },
   "en": {
     "name": "9×9 Meteor Squad: Times Tables",
@@ -79,7 +109,7 @@
     "shots": {
       "meteor": [
         "Type the answer, blast the meteor",
-        "Faster and faster: chase combos, grab power-ups"
+        "Faster and faster: go for the combo"
       ],
       "menu": [
         "5 games to build mental math speed",
@@ -115,7 +145,7 @@
       ],
       "boss": [
         "Beat the Mistake Boss",
-        "Its health is made of the facts you miss most"
+        "Built from the facts you miss, plus power-ups and missiles"
       ]
     }
   },
@@ -157,7 +187,7 @@
     "shots": {
       "meteor": [
         "答えを入れて、流れ星をうち落とせ",
-        "だんだん速く！コンボと宝箱アイテム"
+        "どんどん速く！コンボに挑戦"
       ],
       "menu": [
         "5つのゲームで暗算スピードアップ",
@@ -193,7 +223,7 @@
       ],
       "boss": [
         "まちがいボスをたおせ",
-        "ボスの体力は、よくまちがえる問題"
+        "よくまちがえる問題がボスに。宝箱やミサイルも"
       ]
     }
   },
@@ -217,7 +247,7 @@
     "shots": {
       "meteor": [
         "답을 입력해 별똥별을 맞혀요",
-        "점점 빨라져요! 콤보와 보물상자 아이템"
+        "점점 빨라져요! 콤보에 도전"
       ],
       "menu": [
         "다섯 가지 게임으로 암산 속도 업",
@@ -253,7 +283,7 @@
       ],
       "boss": [
         "오답 보스를 물리쳐요",
-        "보스의 체력은 자주 틀리는 문제예요"
+        "자주 틀린 문제가 보스로! 보물상자와 미사일도"
       ]
     }
   },
@@ -277,7 +307,7 @@
     "shots": {
       "meteor": [
         "Escribe la respuesta y derriba el meteorito",
-        "Cada vez más rápido: combos y cofres con poderes"
+        "Cada vez más rápido: ¡busca el combo!"
       ],
       "menu": [
         "5 juegos para calcular más rápido",
@@ -313,7 +343,7 @@
       ],
       "boss": [
         "Vence al Jefe de Errores",
-        "Su vida son las operaciones que más fallas"
+        "Hecho de las operaciones que fallas, con cofres y misiles"
       ]
     }
   }

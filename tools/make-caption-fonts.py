@@ -10,7 +10,7 @@ from fontTools import subset
 src = sys.argv[1]; root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, 'store', 'fonts'); os.makedirs(out, exist_ok=True)
 L = json.load(open(os.path.join(root, 'store', 'listing.json'), encoding='utf-8'))
-def chars(langs): return ''.join(sorted({c for l in langs for v in L[l].get('shots', {}).values() for s in v for c in s})) + ' 0123456789'
+def chars(langs): return ''.join(sorted({c for l in langs for v in list(L[l].get('shots', {}).values()) + L[l].get('preview', []) for s in v for c in s})) + ' 0123456789'   # 截圖說明＋預覽影片字幕
 def sub(font, dst, text):
     o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['*']; o.notdef_outline = True; o.hinting = False
     ss = subset.Subsetter(o); ss.populate(text=text); ss.subset(font); font.flavor = 'woff2'; font.save(dst); print(dst, os.path.getsize(dst))

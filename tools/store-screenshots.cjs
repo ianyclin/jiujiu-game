@@ -31,7 +31,7 @@ const LANGS = {
   ko:        { who: '별이', pet: '몽실이' },
   es:        { who: 'Sol', pet: 'Copito' },
 };
-const SHOTS = ['meteor', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap', 'boss'];   // Apple 最多 10 張   // 五個遊戲都要出現；搜尋結果只顯示前三張：最好看的流星、五種遊戲、家長最在意的星圖
+const SHOTS = ['meteor', 'boss', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap'];   // Apple 最多 10 張；搜尋結果只看得到前三張：流星（好玩）、錯題魔王（好玩又會練錯題）、五種遊戲
 // 每張上面加一大一小兩行說明（store/listing.json 各語言的 shots），遊戲畫面縮小放在下面。--raw 只截遊戲畫面、不加說明
 const RAW = process.argv.includes('--raw');
 const CAP = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
@@ -89,8 +89,8 @@ function serve() {   // 小型靜態伺服器：不用 file://（字型與 local
   return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
 }
 
-async function newPage(browser, dev, lang, base, name, plat) {
-  const ctx = await browser.newContext({ viewport: { width: dev.w, height: dev.h }, deviceScaleFactor: dev.s, isMobile: dev.mobile, hasTouch: true, reducedMotion: 'no-preference' });
+async function newPage(browser, dev, lang, base, name, plat, extra) {   // extra：另外的 context 設定（預覽影片用 recordVideo）
+  const ctx = await browser.newContext({ viewport: { width: dev.w, height: dev.h }, deviceScaleFactor: dev.s, isMobile: dev.mobile, hasTouch: true, reducedMotion: 'no-preference', ...(extra || {}) });
   const page = await ctx.newPage(); const sd = seed(lang, name);
   if (name === 'menu') await page.addInitScript(([pl]) => {   // App 模式：付費遊戲顯示「免費試玩 N 次」（幽靈已經試玩過 1 次）
     window.Capacitor = { isNativePlatform: () => true, getPlatform: () => pl, nativePromise: (n, m) => m === 'getPurchases' ? Promise.resolve({ purchases: [] }) : Promise.resolve({}) };
@@ -156,7 +156,7 @@ async function shotMeteor(page, f) {
   });
   const onScreen = () => page.evaluate(() => {   // 一顆數列題流星有兩行「、」，算半顆
     const e = Object.entries(window.__mt).filter(([, t]) => performance.now() - t < 400).map(([k]) => k);
-    return e.filter(k => /^[\d?]+ × [\d?]+( = \d+)?$/.test(k)).length + Math.ceil(e.filter(k => /^[\d?]+、[\d?]+$/.test(k)).length / 2);
+    return e.filter(k => /^[\d?]+ × [\d?]+( = \d+)?$/.test(k)).length + Math.ceil(e.filter(k => /^[\d?]+(、|, ?)[\d?]+$/.test(k)).length / 2);
   });
   const num = async sel => +(/(\d+)/.exec((await page.textContent(sel).catch(() => '')) || '') || [0, 0])[1];
   await page.evaluate(() => {   // 可以停住的 requestAnimationFrame：__hold 為 true 時不再畫下一格
@@ -165,10 +165,13 @@ async function shotMeteor(page, f) {
   });
   await page.click('#go-meteor'); await page.click('[data-sd="0"]');
   await page.waitForTimeout(3600);   // 倒數
+  let waited = 0;
   for (let i = 0; i < 900; i++) {
+    if (await page.isVisible('#o-result').catch(() => false)) break;   // 輸掉了：重玩
     const q = await meteorQ(page); if (!q) { await page.waitForTimeout(200); continue; }
-    const wv = await num('#m-wave'); if (wv <= 4 && (await onScreen()) < (wv <= 1 ? 2 : wv <= 3 ? 3 : 4)) { await page.waitForTimeout(250); continue; }   // 等天上有 3 顆再打（只等前三波：之後流星本來就多，等太久會掉心）
-    const a = solveQ(q.s); if (a == null || !Number.isFinite(a)) { await page.waitForTimeout(200); continue; }
+    const wv = await num('#m-wave'); if (wv <= 4 && waited < 12 && (await onScreen()) < (wv <= 1 ? 2 : wv <= 3 ? 3 : 4)) { waited++; await page.waitForTimeout(250); continue; }   // 最多等 3 秒，不然最低那顆會掉下來
+    waited = 0;   // 等天上有 3 顆再打（只等前三波：之後流星本來就多，等太久會掉心）
+    const a = solveQ(q.s); if (a == null || !Number.isFinite(a)) { if (process.env.MET_LOG) console.error('  [meteor] ??', JSON.stringify(q.s)); await page.waitForTimeout(200); continue; }
     const d = String(a), ready = q.plain && (i > 700 || (await onScreen()) >= 4) && (await num('#m-combo')) >= 20 && (await num('#m-wave')) >= 4 && (await onScreen()) >= 2;
     if (ready) {   // 按最後一個數字後讓遊戲跑幾格（雷射 0.2 秒、爆炸火花），然後停住畫面再截：每次都截到雷射打中的那一格
       for (const ch of d.slice(0, -1)) { await page.keyboard.press(ch); await page.waitForTimeout(60); }
@@ -180,6 +183,7 @@ async function shotMeteor(page, f) {
     if (process.env.MET_LOG) console.error('  [meteor]', q.s, await num('#m-combo'), await num('#m-wave'), await onScreen());
     await page.waitForTimeout(350);
   }
+  if (!lastTry) throw new Error('RETRY');
   console.error('  [meteor] 等不到好時機，照現在的畫面截'); await snap(page, f);
 }
 // 錯題魔王：一路打到第 5 波，等魔王進到畫面（約 8 秒）；有飛彈就按「發射」截飛彈飛過去的那一刻，沒有就截雷射打中魔王
@@ -191,6 +195,7 @@ async function shotBoss(page, f) {
   const freeze = async ms => { await page.waitForTimeout(ms); await page.evaluate(() => { window.__hold = true; }); await page.waitForTimeout(50); await snap(page, f); };
   let bossAt = 0, lastAns = 0;
   for (let i = 0; i < 2000; i++) {
+    if (await page.isVisible('#o-result').catch(() => false)) break;
     const wv = await num('#m-wave');
     if (wv >= 5 && !bossAt) bossAt = Date.now();
     if (bossAt && Date.now() - bossAt > +(process.env.BOSS_WAIT || 14000)) {   // 等魔王掉到畫面中間
@@ -205,6 +210,7 @@ async function shotBoss(page, f) {
     for (const ch of String(a)) { await page.keyboard.press(ch); await page.waitForTimeout(70); }
     lastAns = Date.now(); await page.waitForTimeout(250);
   }
+  if (!lastTry) throw new Error('RETRY');
   console.error('  [boss] 等不到魔王，照現在的畫面截'); await snap(page, f);
 }
 async function shotMap(page, f) { await page.click('#go-map'); await page.waitForTimeout(800); await snap(page, f); }
@@ -265,6 +271,7 @@ async function shotCmp(page, f) {
   }
   await snap(page, f);
 }
+let lastTry = true;
 const SHOTFN = { boss: shotBoss, menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, ghost: shotGhost, bomb: shotBomb, cmp: shotCmp };
 
 async function feature(browser, base) {
@@ -332,22 +339,25 @@ async function caption(browser, base, dev, lang, name, raw, f) {
   await page.screenshot({ path: f, type: 'jpeg', quality: 88 }); await ctx.close();
 }
 
-(async () => {
+module.exports = { seed, serve, newPage, meteorQ, solveQ, LANGS };   // tools/store-preview.cjs 用
+if (require.main === module) (async () => {
   const srv = await serve(); const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   try {
     if (process.argv.includes('--feature')) { await feature(browser, base); return; }
     for (const dn of devices) for (const lang of langs) for (const name of shots) {
-      const { ctx, page } = await newPage(browser, DEVICES[dn], lang, base, name, dn.startsWith('apple') ? 'ios' : 'android');
       const n = SHOTS.indexOf(name) + 1;
-      try {
-        const f = out(dn, lang, n, name), raw = RAW ? f : path.join(rawDir, `${dn}-${lang}-${name}.jpg`);
-        if (FROM) fs.copyFileSync(path.join(FROM, `${dn}-${lang}-${name}.jpg`), raw); else await SHOTFN[name](page, raw);
-        if (!RAW) await caption(browser, base, DEVICES[dn], lang, name, raw, f);
-        console.log(dn, lang, name);
+      for (let attempt = 1; attempt <= 3; attempt++) {   // 流星、魔王靠機器人玩，偶爾輸掉（電腦忙的時候）：重玩，最多 3 次
+        const { ctx, page } = await newPage(browser, DEVICES[dn], lang, base, name, dn.startsWith('apple') ? 'ios' : 'android');
+        lastTry = attempt === 3;
+        try {
+          const f = out(dn, lang, n, name), raw = RAW ? f : path.join(rawDir, `${dn}-${lang}-${name}.jpg`);
+          if (FROM) fs.copyFileSync(path.join(FROM, `${dn}-${lang}-${name}.jpg`), raw); else await SHOTFN[name](page, raw);
+          if (!RAW) await caption(browser, base, DEVICES[dn], lang, name, raw, f);
+          console.log(dn, lang, name); await ctx.close(); break;
+        }
+        catch (e) { await ctx.close(); if (e.message === 'RETRY') { console.error('  retry', dn, lang, name); continue; } console.error('FAIL', dn, lang, name, e.message); process.exitCode = 1; break; }
       }
-      catch (e) { console.error('FAIL', dn, lang, name, e.message); process.exitCode = 1; }
-      await ctx.close();
     }
   } finally { await browser.close(); srv.close(); }
 })();
