@@ -307,6 +307,7 @@ async function feature(browser, base) {
   }
 }
 
+const capFont = n => 'data:font/woff2;base64,' + fs.readFileSync(path.join(root, 'store', 'fonts', n + '.woff2')).toString('base64');   // 用 data: 內嵌：setContent 的頁面是 about:blank，跨來源載字型會被擋（之前說明字都掉到系統字）
 // 說明文字：夜空底，上面大字（黃）＋小字，遊戲畫面縮成 78% 高、圓角放在下面；尺寸跟原本的截圖一樣
 async function caption(browser, base, dev, lang, name, raw, f) {
   const [t1, t2] = CAP[lang].shots[name];
@@ -314,10 +315,10 @@ async function caption(browser, base, dev, lang, name, raw, f) {
   const img = 'data:image/jpeg;base64,' + fs.readFileSync(raw).toString('base64');
   const fam = lang === 'ja' ? "'CapJa'" : "'Cap'", big = Math.min(dev.w * 0.08, 60);
   const html = `<!doctype html><html lang="${lang === 'zh-Hant' ? 'zh-Hant-TW' : lang}"><head><meta charset="utf-8"><style>
-    @font-face{font-family:'Cap';font-weight:900;src:url(${base}/store/fonts/cap-chiron-900.woff2) format('woff2')}
-    @font-face{font-family:'Cap';font-weight:700;src:url(${base}/store/fonts/cap-chiron-700.woff2) format('woff2')}
-    @font-face{font-family:'CapJa';font-weight:900;src:url(${base}/store/fonts/cap-zenmaru-900.woff2) format('woff2')}
-    @font-face{font-family:'CapJa';font-weight:700;src:url(${base}/store/fonts/cap-zenmaru-700.woff2) format('woff2')}
+    @font-face{font-family:'Cap';font-weight:900;src:url(${capFont('cap-chiron-900')}) format('woff2')}
+    @font-face{font-family:'Cap';font-weight:700;src:url(${capFont('cap-chiron-700')}) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:900;src:url(${capFont('cap-zenmaru-900')}) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:700;src:url(${capFont('cap-zenmaru-700')}) format('woff2')}
     html,body{margin:0;width:${dev.w}px;height:${dev.h}px;overflow:hidden}
     body{background:radial-gradient(120% 70% at 75% 0%,#24508f 0%,#142a4a 45%,#08111f 100%);font-family:${fam},system-ui,sans-serif;color:#f2f6fb;display:flex;flex-direction:column;align-items:center}
     .star{position:absolute;border-radius:50%;background:#fff}

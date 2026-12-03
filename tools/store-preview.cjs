@@ -14,6 +14,7 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ?
 const langs = arg('lang', ['zh-Hant', 'en', 'ja', 'ko', 'es']);
 const L = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jj-prev-'));
+const capFont = n => 'data:font/woff2;base64,' + fs.readFileSync(path.join(root, 'store', 'fonts', n + '.woff2')).toString('base64');   // 用 data: 內嵌：setContent 的頁面是 about:blank，跨來源載字型會被擋（之前說明字都掉到系統字）
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // 開一個會錄影的頁面：用 Chrome 的畫面串流（CDP screencast）收原解析度的 JPEG（Playwright 內建錄影只錄 CSS 像素，會糊）
@@ -51,9 +52,9 @@ async function meteor(browser, base, lang) {
   });
   const onScreen = () => page.evaluate(() => { const e = Object.entries(window.__mt).filter(([, t]) => performance.now() - t < 400).map(([k]) => k); return e.filter(k => /^[\d?]+ × [\d?]+( = \d+)?$/.test(k)).length + Math.ceil(e.filter(k => /^[\d?]+(、|, ?)[\d?]+$/.test(k)).length / 2); });
   await page.click('#go-meteor'); await page.click('[data-sd="0"]'); await wait(3600);
-  let bossAt = 0, lastAns = 0, waited = 0;
+  let bossAt = 0, lastAns = 0, waited = 0, over = false;
   for (let i = 0; i < 2500 && !ev.fire; i++) {
-    if (await page.isVisible('#o-result').catch(() => false)) break;
+    if (await page.isVisible('#o-result').catch(() => false)) { over = true; break; }   // 輸了：不拿這次（魔王段會拍到結果卡），外層重錄
     const wv = await num('#m-wave');
     if (wv >= 4 && !ev.w3) ev.w3 = r.t();   // 第 4 波：天上流星多
     if (wv >= 2 && !ev.drop && await page.evaluate(() => ['#m-freeze', '#m-dbl', '#m-inv'].some(s => !document.querySelector(s).hidden) || !document.querySelector('#m-fire').hidden)) ev.drop = r.t() - 0.4;
@@ -67,7 +68,7 @@ async function meteor(browser, base, lang) {
     for (const ch of String(a)) { await page.keyboard.press(ch); await wait(70); }
     lastAns = Date.now(); await wait(bossAt ? 200 : 450);
   }
-  if (!ev.fire && bossAt) ev.fire = r.t();   // 沒有飛彈：就用魔王出現後的畫面（打雷射）
+  if (!ev.fire && bossAt && !over) ev.fire = r.t();   // 沒有飛彈：就用魔王出現後的畫面（打雷射）
   // 魔王段：發射後再打幾題，讓魔王扣血
   for (let k = 0; k < 4; k++) { const q = await S.meteorQ(page), a = q && S.solveQ(q.s); if (a != null && Number.isFinite(a)) for (const ch of String(a)) { await page.keyboard.press(ch); await wait(80); } await wait(900); }
   return { file: await done(r), ev };
@@ -108,8 +109,8 @@ async function capPng(browser, base, lang, text, f) {
   const ctx = await browser.newContext({ viewport: { width: 886, height: 200 }, deviceScaleFactor: 1 }); const page = await ctx.newPage();
   const fam = lang === 'ja' ? 'CapJa' : 'Cap';
   await page.setContent(`<html><head><style>
-    @font-face{font-family:'Cap';font-weight:900;src:url(${base}/store/fonts/cap-chiron-900.woff2)}
-    @font-face{font-family:'CapJa';font-weight:900;src:url(${base}/store/fonts/cap-zenmaru-900.woff2)}
+    @font-face{font-family:'Cap';font-weight:900;src:url(${capFont('cap-chiron-900')})}
+    @font-face{font-family:'CapJa';font-weight:900;src:url(${capFont('cap-zenmaru-900')})}
     html,body{margin:0;background:transparent}
     div{margin:20px auto 0;width:fit-content;max-width:820px;box-sizing:border-box;padding:18px 34px;border-radius:40px;background:rgba(8,17,31,.82);border:3px solid rgba(255,210,63,.55);
       font:900 ${lang === 'en' || lang === 'es' ? 52 : 60}px/1.2 '${fam}',system-ui;color:#ffd23f;text-align:center;text-wrap:balance;text-shadow:0 3px 0 #a87a00}
