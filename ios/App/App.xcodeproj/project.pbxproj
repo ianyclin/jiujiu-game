@@ -36,6 +36,8 @@
 		A1B2C3D4E5F60718293A4B03 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B08 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B04 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B09 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B0A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B06 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -135,6 +137,8 @@
 				"zh-Hant",
 				"zh-Hans",
 				ja,
+				ko,
+				es,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
@@ -203,6 +207,8 @@
 				A1B2C3D4E5F60718293A4B03 /* zh-Hant */,
 				A1B2C3D4E5F60718293A4B08 /* zh-Hans */,
 				A1B2C3D4E5F60718293A4B04 /* ja */,
+				A1B2C3D4E5F60718293A4B09 /* ko */,
+				A1B2C3D4E5F60718293A4B0A /* es */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

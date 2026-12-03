@@ -1,0 +1,3 @@
+/* 桌面上的 app 名稱，跟著系統語言 */
+"CFBundleDisplayName" = "구구 유성대";
+"CFBundleName" = "구구 유성대";
