@@ -31,13 +31,14 @@ const LANGS = {
   ko:        { who: '별이', pet: '몽실이' },
   es:        { who: 'Sol', pet: 'Copito' },
 };
-const SHOTS = ['meteor', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap'];   // 五個遊戲都要出現；搜尋結果只顯示前三張：最好看的流星、五種遊戲、家長最在意的星圖
+const SHOTS = ['meteor', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap', 'boss'];   // Apple 最多 10 張   // 五個遊戲都要出現；搜尋結果只顯示前三張：最好看的流星、五種遊戲、家長最在意的星圖
 // 每張上面加一大一小兩行說明（store/listing.json 各語言的 shots），遊戲畫面縮小放在下面。--raw 只截遊戲畫面、不加說明
 const RAW = process.argv.includes('--raw');
 const CAP = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
-const os = require('os'), rawDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jj-shots-'));
+const os = require('os'), rawDir = process.env.RAW_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'jj-shots-'));   // 原始畫面留在這裡，改說明時用 --from 重用
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : (process.argv[i + 1] || '').split(','); };
+const FROM = (arg('from', [''])[0]) || '';   // --from <資料夾>：不重玩，只用之前截好的原始畫面重新加說明（改了說明文字時用）
 const devices = arg('device', Object.keys(DEVICES)), langs = arg('lang', Object.keys(LANGS)), shots = arg('shot', SHOTS);
 const outRoot = path.join(root, 'store', 'screenshots');
 
@@ -181,6 +182,31 @@ async function shotMeteor(page, f) {
   }
   console.error('  [meteor] 等不到好時機，照現在的畫面截'); await snap(page, f);
 }
+// 錯題魔王：一路打到第 5 波，等魔王進到畫面（約 8 秒）；有飛彈就按「發射」截飛彈飛過去的那一刻，沒有就截雷射打中魔王
+async function shotBoss(page, f) {
+  await page.evaluate(() => { const raf = window.requestAnimationFrame.bind(window); window.__hold = false; window.requestAnimationFrame = cb => window.__hold ? 0 : raf(cb); });
+  await page.click('#go-meteor'); await page.click('[data-sd="0"]');
+  await page.waitForTimeout(3600);
+  const num = async sel => +(/(\d+)/.exec((await page.textContent(sel).catch(() => '')) || '') || [0, 0])[1];
+  const freeze = async ms => { await page.waitForTimeout(ms); await page.evaluate(() => { window.__hold = true; }); await page.waitForTimeout(50); await snap(page, f); };
+  let bossAt = 0, lastAns = 0;
+  for (let i = 0; i < 2000; i++) {
+    const wv = await num('#m-wave');
+    if (wv >= 5 && !bossAt) bossAt = Date.now();
+    if (bossAt && Date.now() - bossAt > +(process.env.BOSS_WAIT || 14000)) {   // 等魔王掉到畫面中間
+      const bq = await meteorQ(page);
+      if (bq && /(^|\D)1 ×|× 1(\D|$)/.test(bq.s)) { const a = solveQ(bq.s); for (const ch of String(a)) await page.keyboard.press(ch); await page.waitForTimeout(600); continue; }   // ×1 的題目不好看，先打掉換一題
+      if (await page.isVisible('#m-fire2')) { await page.keyboard.press('Space'); return freeze(+(process.env.BOSS_DELAY || 450)); }
+      const q = await meteorQ(page), a = q && solveQ(q.s);
+      if (a != null && Number.isFinite(a)) { const d = String(a); for (const ch of d.slice(0, -1)) { await page.keyboard.press(ch); await page.waitForTimeout(60); } await page.keyboard.press(d.slice(-1)); return freeze(90); }
+    }
+    const q = await meteorQ(page); if (!q || (bossAt && Date.now() - lastAns < 7000)) { await page.waitForTimeout(200); continue; }   // 魔王來了就慢慢打（每 7 秒一題），不要太快打倒
+    const a = solveQ(q.s); if (a == null || !Number.isFinite(a)) { await page.waitForTimeout(200); continue; }
+    for (const ch of String(a)) { await page.keyboard.press(ch); await page.waitForTimeout(70); }
+    lastAns = Date.now(); await page.waitForTimeout(250);
+  }
+  console.error('  [boss] 等不到魔王，照現在的畫面截'); await snap(page, f);
+}
 async function shotMap(page, f) { await page.click('#go-map'); await page.waitForTimeout(800); await snap(page, f); }
 async function shotPet(page, f) { await page.click('#go-pet'); await page.waitForTimeout(1200); await snap(page, f); }
 async function shotVersus(page, f) {
@@ -239,7 +265,7 @@ async function shotCmp(page, f) {
   }
   await snap(page, f);
 }
-const SHOTFN = { menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, ghost: shotGhost, bomb: shotBomb, cmp: shotCmp };
+const SHOTFN = { boss: shotBoss, menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, ghost: shotGhost, bomb: shotBomb, cmp: shotCmp };
 
 async function feature(browser, base) {
   const L = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
@@ -316,7 +342,7 @@ async function caption(browser, base, dev, lang, name, raw, f) {
       const n = SHOTS.indexOf(name) + 1;
       try {
         const f = out(dn, lang, n, name), raw = RAW ? f : path.join(rawDir, `${dn}-${lang}-${name}.jpg`);
-        await SHOTFN[name](page, raw);
+        if (FROM) fs.copyFileSync(path.join(FROM, `${dn}-${lang}-${name}.jpg`), raw); else await SHOTFN[name](page, raw);
         if (!RAW) await caption(browser, base, DEVICES[dn], lang, name, raw, f);
         console.log(dn, lang, name);
       }

@@ -19,7 +19,7 @@
     "shots": {
       "meteor": [
         "打出答案，擊落流星",
-        "常錯的題目會多出幾次"
+        "越來越快，挑戰連擊、收集寶箱道具"
       ],
       "menu": [
         "五種遊戲，練心算速度",
@@ -52,6 +52,10 @@
       "addmap": [
         "也能練 20 以內加減",
         "進位、退位一起練"
+      ],
+      "boss": [
+        "打倒錯題魔王",
+        "魔王的血是你常錯的題目"
       ]
     }
   },
@@ -75,7 +79,7 @@
     "shots": {
       "meteor": [
         "Type the answer, blast the meteor",
-        "Missed facts come back more often"
+        "Faster and faster: chase combos, grab power-ups"
       ],
       "menu": [
         "5 games to build mental math speed",
@@ -108,6 +112,10 @@
       "addmap": [
         "Adding & subtracting within 20, too",
         "Carrying and borrowing, too"
+      ],
+      "boss": [
+        "Beat the Mistake Boss",
+        "Its health is made of the facts you miss most"
       ]
     }
   },
@@ -149,7 +157,7 @@
     "shots": {
       "meteor": [
         "答えを入れて、流れ星をうち落とせ",
-        "まちがえた問題は多めに出ます"
+        "だんだん速く！コンボと宝箱アイテム"
       ],
       "menu": [
         "5つのゲームで暗算スピードアップ",
@@ -182,6 +190,10 @@
       "addmap": [
         "20までのたし算・ひき算も",
         "くり上がり・くり下がりも練習"
+      ],
+      "boss": [
+        "まちがいボスをたおせ",
+        "ボスの体力は、よくまちがえる問題"
       ]
     }
   },
@@ -205,7 +217,7 @@
     "shots": {
       "meteor": [
         "답을 입력해 별똥별을 맞혀요",
-        "자주 틀린 문제는 더 자주 나와요"
+        "점점 빨라져요! 콤보와 보물상자 아이템"
       ],
       "menu": [
         "다섯 가지 게임으로 암산 속도 업",
@@ -238,6 +250,10 @@
       "addmap": [
         "20 이하 덧셈·뺄셈도",
         "받아올림·받아내림까지"
+      ],
+      "boss": [
+        "오답 보스를 물리쳐요",
+        "보스의 체력은 자주 틀리는 문제예요"
       ]
     }
   },
@@ -261,7 +277,7 @@
     "shots": {
       "meteor": [
         "Escribe la respuesta y derriba el meteorito",
-        "Lo que se falla vuelve a salir más seguido"
+        "Cada vez más rápido: combos y cofres con poderes"
       ],
       "menu": [
         "5 juegos para calcular más rápido",
@@ -294,6 +310,10 @@
       "addmap": [
         "También sumas y restas hasta 20",
         "Llevando y prestando"
+      ],
+      "boss": [
+        "Vence al Jefe de Errores",
+        "Su vida son las operaciones que más fallas"
       ]
     }
   }
