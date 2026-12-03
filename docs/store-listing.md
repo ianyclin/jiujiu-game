@@ -635,7 +635,7 @@ Hidden outfits (unlocked at 40 and 50 badges), the legendary egg and trading sta
 
 ## 四、截圖與圖形
 
-腳本：`node tools/store-screenshots.cjs`（需 `npm i --no-save playwright` 與系統 Chromium；`--feature` 產生 Google 主圖）。用真的遊戲（`index.html` 不改），種一份「玩了幾週」的存檔，固定亂數；流星那張由機器人打題目，每次略有不同。九張順序（五個遊戲都出現；搜尋結果只顯示前三張，遊戲畫面排前面）：**1 主選單、2 流星防衛戰、3 炸彈拆除、4 幽靈競速、5 雙人拔河**（對機器人）、**6 哪個大？哪個小？**（用加減題）、**7 寵物、8 星圖、9 加減星圖**（讓家長看得出也能練 20 以內加減）。主選單用 App 模式截（Apple 版假裝 iOS、Google 版假裝 Android），四個付費遊戲帶「免費試玩」牌子（Apple 2.3.2：截圖要看得出哪些要另外買）。三種語言各一套，輸出在 `store/screenshots/<裝置>/<語言>/`，JPEG（沒有透明度，Apple 不收有透明的圖）。
+腳本：`node tools/store-screenshots.cjs`（需 `npm i --no-save playwright` 與系統 Chromium；`--feature` 產生 Google 主圖）。用真的遊戲（`index.html` 不改），種一份「玩了幾週」的存檔，固定亂數；流星那張由機器人打題目，每次略有不同。十張順序（Apple 最多 10 張；搜尋結果只顯示前三張）：**1 流星防衛戰**（第 4 波雷射打中的瞬間）、**2 錯題魔王**、**3 主選單**（五種遊戲，App 模式）、**4 星圖、5 炸彈拆除、6 幽靈競速、7 雙人拔河、8 哪個大？哪個小？**（加減題，答對亮答案）、**9 寵物、10 加減星圖**。每張上面有大字＋小字說明（`listing.json` 的 `shots`，字型 `tools/make-caption-fonts.py` 切到 `store/fonts/`），遊戲畫面縮小放下面；`--raw` 只截畫面、`--from <資料夾>` 重用原始畫面只改說明。主選單用 App 模式截（Apple 版假裝 iOS、Google 版假裝 Android），四個付費遊戲帶「免費試玩」牌子（Apple 2.3.2：截圖要看得出哪些要另外買）。三種語言各一套，輸出在 `store/screenshots/<裝置>/<語言>/`，JPEG（沒有透明度，Apple 不收有透明的圖）。
 
 | 資料夾 | 像素 | 用在 | 備註 |
 |---|---|---|---|
