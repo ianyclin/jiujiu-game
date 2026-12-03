@@ -106,6 +106,15 @@ html{overflow-x:hidden}   /* 流星的波數橫幅放大時不撐出橫向捲動
 .m-tag{position:absolute;top:-10px;left:16px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:900;line-height:17px;background:#1d3555;color:var(--sun);border:1px solid rgba(255,210,63,.35);pointer-events:none;white-space:nowrap}   /* 練什麼的小標籤：跟試玩牌子一樣騎在卡片上緣，不佔高度，矮螢幕藏了說明也看得到 */
 .mode .m-lock svg{width:14px;height:14px;grid-row:auto}
 html:not(.app) .app-only{display:none!important}
+html.app .web-only,html.droidweb .web-only{display:none!important}
+/* 網頁版提醒卡：App 上架、搬紀錄、優惠碼（給大人看） */
+.web-steps{margin:4px 0 10px;padding-left:1.5em;text-align:left;line-height:1.45;font-size:15px}
+.web-steps li{margin:5px 0}
+.web-code{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 4px;padding:8px 10px;border:2px dashed var(--sun);border-radius:14px;background:rgba(255,210,63,.08)}
+.web-code b{font-family:var(--f-num);font-size:24px;letter-spacing:.08em;color:var(--sun);-webkit-user-select:all;user-select:all}
+.web-code .link-btn{flex:none}
+.web-codeL{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.web-droid{font-size:13px;color:var(--muted);margin:8px 0 4px}
 .buy-msg{min-height:1.4em;color:var(--ice);font-size:14px;text-align:center}
 @media (max-height:600px){#o-buy .card{gap:8px;padding:16px}#o-buy .card>p{display:none}#o-buy .btn{padding:9px 14px;font-size:16px;min-height:44px}#o-buy .rules{font-size:13px;line-height:1.45;gap:2px}#o-buy .buy-msg:empty{display:none}}   /* 320×568（iPhone SE 一代）：「之後再說」不用捲就看得到；「謝謝支持」那句省掉 */
 .pick{display:grid;gap:10px}
@@ -1021,6 +1030,22 @@ html,body{overscroll-behavior:none}
     </div>
   </div>
 
+  <div class="overlay web-only" id="o-web" hidden>
+    <div class="card">
+      <h3 data-t="web.title"></h3>
+      <p data-t="web.p"></p>
+      <ol class="web-steps"><li id="web-s1"></li><li id="web-s2"></li><li id="web-s3"></li><li id="web-s4"></li></ol>
+      <p class="web-codeL" data-t="web.codeL"></p>
+      <div class="web-code"><b id="web-code"></b><button class="link-btn" type="button" id="web-copy" data-t="web.copy"></button></div>
+      <div class="btn-col">
+        <button class="btn" type="button" id="web-store" data-t="web.store"></button>
+        <button class="btn alt" type="button" id="web-bk" data-t="set.backup"></button>
+      </div>
+      <p class="web-droid"><span data-t="web.droid"></span> <a href="#" class="about-fb" data-t="web.fb"></a></p>
+      <div class="btn-col"><button class="btn alt" type="button" id="web-ok" data-t="web.ok"></button></div>
+    </div>
+  </div>
+
   <div class="overlay" id="o-buy" hidden style="z-index:7">
     <div class="card">
       <h3 data-t="buy.title"></h3>
@@ -1087,6 +1112,7 @@ html,body{overscroll-behavior:none}
       <h4 class="set-h" data-t="set.parents"></h4>
       <div class="setlist">
         <div class="setrow app-only"><div><b data-t="set.unlock"></b><small id="set-unlockD"></small></div><button class="link-btn" type="button" id="set-unlock" data-t="set.unlockGo"></button></div>
+        <div class="setrow web-only"><div><b data-t="set.web"></b><small data-t="set.webD"></small></div><button class="link-btn" type="button" id="go-web" data-t="set.webGo"></button></div>
         <div class="setrow"><div><b data-t="set.backup"></b><small data-t="set.backupD"></small></div><button class="link-btn" type="button" id="go-backup" data-t="set.backupGo"></button></div>
         <div class="setrow" id="set-petrow"><div><b data-t="set.pet"></b><small data-t="set.petD"></small></div><button class="link-btn" type="button" id="go-petdel" data-t="set.petGo"></button></div>
         <div class="setrow" id="set-delrow"><div><b data-t="set.del"></b><small id="set-delD"></small></div><button class="link-btn danger" type="button" id="set-del" data-t="set.delGo"></button></div>
@@ -1331,6 +1357,7 @@ const STR = {
     'pdel.title': '刪除寵物', 'pdel.p': '刪掉的寵物不會回來。星塵和配件會留著。', 'pdel.cur': '{stage}・現在的夥伴', 'pdel.go': '刪除', 'pdel.aria': '刪除{name}', 'pdel.why': '要永遠刪除「{name}」，請大人先回答這一題。', 'pdel.done': '「{name}」刪掉了',
     'lock.trialN': '免費試玩 {n} 次', 'lock.locked': '試玩用完了', 'lock.title': '{name}的試玩用完囉！', 'lock.p': '{m}、星圖和寵物都可以一直玩喔！', 'lock.ask': '給大人看', 'lock.ok': '好',
     'trial.start': '免費試玩！還可以再試玩 {n} 次', 'trial.last': '免費試玩！', 'nudge.title': '還有別的遊戲喔！', 'nudge.p': '{games}都可以免費試玩。在主選單點點看！',
+    'web.title': '九九流星隊 App 上架了！', 'web.p': 'iPhone、iPad 可以下載 App 版了。網頁版之後會關閉，請大人幫忙把紀錄搬過去：', 'web.s1': '在這裡按「{bk}」，選「{file}」或「{copy}」。', 'web.s2': '到 App Store 下載「九九流星隊」。', 'web.s3': '打開 App，到「{set} → {par} → {bk}」匯入。', 'web.s4': '在 App 的「{set} → {par} → {unlock}」算完家長題，按「{code}」輸入下面的優惠碼，四個遊戲就全部解鎖。', 'web.codeL': '網頁版朋友的優惠碼', 'web.copy': '複製', 'web.copied': '優惠碼複製好了', 'web.store': '到 App Store 下載', 'web.droid': '使用 Android 的朋友，很抱歉 Android 版目前還沒有上架，再麻煩私訊我，謝謝！', 'web.fb': '到粉專私訊', 'web.ok': '知道了', 'set.web': 'App 版', 'set.webD': '搬到 iPhone、iPad，還有網頁版朋友的優惠碼', 'set.webGo': '看看',
     'gate.buy': '要購買或使用優惠碼，請大人先回答這一題。', 'buy.title': '解鎖全部遊戲',
     'buy.list': '<li>{g}，四個遊戲都可以一直玩。</li><li><b>一次購買，永久使用</b>：不是訂閱，沒有廣告，也沒有其他要買的東西。</li><li>這台裝置上的每個玩家都能玩。</li>',
     'buy.thanks': '你的支持，讓作者能繼續做新的練習遊戲。謝謝！', 'buy.go': '購買 {p}', 'buy.goNoP': '購買', 'buy.restore': '恢復購買', 'buy.code': '使用優惠碼', 'buy.later': '之後再說',
@@ -1482,6 +1509,7 @@ const STR = {
     'pdel.title': 'Delete pets', 'pdel.p': 'A deleted pet can\'t come back. Your stardust and outfits stay.', 'pdel.cur': '{stage} · your pet now', 'pdel.go': 'Delete', 'pdel.aria': 'Delete {name}', 'pdel.why': 'This deletes {name} for good. A grown-up needs to answer this first.', 'pdel.done': '{name} was deleted',
     'lock.trialN': v => `${v.n} free ${v.n === 1 ? 'try' : 'tries'}`, 'lock.locked': 'No free tries left', 'lock.title': 'No more free tries of {name}!', 'lock.p': 'You can always play {m}, the Star Map and your pet!', 'lock.ask': 'For grown-ups', 'lock.ok': 'OK',
     'trial.start': v => `Free try! ${v.n} more ${v.n === 1 ? 'try' : 'tries'} left`, 'trial.last': 'Free try!', 'nudge.title': 'There are more games!', 'nudge.p': '{games}: you can try them for free. Tap one on the menu!',
+    'web.title': 'The 9×9 Meteor Squad app is here!', 'web.p': 'The app is now on iPhone and iPad. This web version will close at some point, so please move your records over:', 'web.s1': 'Here, tap "{bk}", then "{file}" or "{copy}".', 'web.s2': 'Download "9×9 Meteor Squad" from the App Store.', 'web.s3': 'In the app, go to {set} → {par} → {bk} and import.', 'web.s4': 'In the app, go to {set} → {par} → {unlock}, answer the grown-up question, tap "{code}" and enter the code below. All four games unlock.', 'web.codeL': 'Promo code for web players', 'web.copy': 'Copy', 'web.copied': 'Code copied', 'web.store': 'Open the App Store', 'web.droid': 'On Android? Sorry, there is no Android version yet. Please send me a message. Thank you!', 'web.fb': 'Message me on Facebook', 'web.ok': 'Got it', 'set.web': 'App version', 'set.webD': 'Move to iPhone or iPad, plus a promo code for web players', 'set.webGo': 'View',
     'gate.buy': 'To buy or use a promo code, a grown-up needs to answer this first.', 'buy.title': 'Unlock all games',
     'buy.list': '<li>Play all four games ({g}) as much as you like.</li><li><b>One purchase, yours to keep</b>: no subscription, no ads, nothing else to buy.</li><li>Every player on this device can play.</li>',
     'buy.thanks': 'Your support helps the author keep making new practice games. Thank you!', 'buy.go': 'Buy for {p}', 'buy.goNoP': 'Buy', 'buy.restore': 'Restore purchase', 'buy.code': 'Use a promo code', 'buy.later': 'Not now',
@@ -1632,6 +1660,7 @@ const STR = {
     'pdel.title': 'ペットをけす', 'pdel.p': 'けしたペットはもどってこないよ。星くずときせかえはのこるよ。', 'pdel.cur': '{stage}・今のなかま', 'pdel.go': 'けす', 'pdel.aria': '{name}をけす', 'pdel.why': '「{name}」を完全に消去します。大人の方がこの問題に答えてください。', 'pdel.done': '「{name}」をけしたよ',
     'lock.trialN': 'おためし{n}回', 'lock.locked': 'おためしはおしまい', 'lock.title': '{name}のおためしはおしまい！', 'lock.p': '{m}、星マップ、ペットは、いつでもあそべるよ！', 'lock.ask': 'おうちの人むけ', 'lock.ok': 'わかった',
     'trial.start': 'おためし！あと{n}回ためせるよ', 'trial.last': 'おためし！', 'nudge.title': 'ほかのゲームもあるよ！', 'nudge.p': '{games}は、ただでためせるよ。メニューでえらんでみてね！',
+    'web.title': 'アプリ版が出ました！', 'web.p': 'iPhone・iPadでアプリ版が使えるようになりました。ウェブ版はいずれ終了しますので、記録をアプリに移してください：', 'web.s1': 'ここで「{bk}」を押し、「{file}」か「{copy}」を選びます。', 'web.s2': 'App Storeで「九九流星隊」をダウンロードします。', 'web.s3': 'アプリの「{set} → {par} → {bk}」で読み込みます。', 'web.s4': 'アプリの「{set} → {par} → {unlock}」で大人向けの問題に答え、「{code}」で下のコードを入れると、4つのゲームがすべて遊べます。', 'web.codeL': 'ウェブ版の方へのプロモーションコード', 'web.copy': 'コピー', 'web.copied': 'コードをコピーしました', 'web.store': 'App Storeを開く', 'web.droid': 'Androidをお使いの方へ：申し訳ありませんが、Android版はまだありません。お手数ですがメッセージをお送りください。', 'web.fb': 'Facebookでメッセージ', 'web.ok': 'わかりました', 'set.web': 'アプリ版', 'set.webD': 'iPhone・iPadへの移行、ウェブ版の方へのコード', 'set.webGo': 'みる',
     'gate.buy': '購入やコードの入力には、大人の方がこの問題に答えてください。', 'buy.title': 'すべてのゲームを解除',
     'buy.list': '<li>{g}の4つのゲームが、いつでも遊べるようになります。</li><li><b>1回の購入でずっと使えます</b>：サブスクリプションではなく、広告もほかの課金もありません。</li><li>この端末のすべてのプレイヤーが遊べます。</li>',
     'buy.thanks': 'ご支援が、新しい練習ゲームづくりの力になります。ありがとうございます！', 'buy.go': '{p}で購入', 'buy.goNoP': '購入', 'buy.restore': '購入を復元', 'buy.code': 'コードを使う', 'buy.later': 'あとで',
@@ -1783,6 +1812,7 @@ const STR = {
     'pdel.title': '펫 삭제', 'pdel.p': '삭제한 펫은 다시 돌아올 수 없습니다. 별가루와 꾸미기는 남습니다.', 'pdel.cur': '{stage} · 지금 펫', 'pdel.go': '삭제', 'pdel.aria': '{name} 삭제', 'pdel.why': '{name} 삭제는 되돌릴 수 없습니다. 먼저 어른이 이 문제를 풀어 주세요.', 'pdel.done': '{name} 삭제 완료',
     'lock.trialN': '무료 체험 {n}번', 'lock.locked': '무료 체험 끝', 'lock.title': '{name} 무료 체험이 끝났어요!', 'lock.p': '{m}, 별 지도, 펫은 언제든 할 수 있어요!', 'lock.ask': '어른용', 'lock.ok': '좋아요',
     'trial.start': '무료 체험! {n}번 더 할 수 있어요', 'trial.last': '무료 체험!', 'nudge.title': '게임이 더 있어요!', 'nudge.p': '{games}: 무료로 해 볼 수 있어요. 메뉴에서 눌러 봐요!',
+    'web.title': '구구 유성대 앱이 나왔습니다!', 'web.p': '이제 iPhone·iPad에서 앱을 받을 수 있습니다. 웹 버전은 나중에 종료되니 기록을 앱으로 옮겨 주세요:', 'web.s1': '여기서 ‘{bk}’를 누르고 ‘{file}’ 또는 ‘{copy}’를 선택합니다.', 'web.s2': 'App Store에서 ‘구구 유성대’를 내려받습니다.', 'web.s3': '앱의 {set} → {par} → {bk}에서 가져옵니다.', 'web.s4': '앱의 {set} → {par} → {unlock}에서 어른 문제를 풀고 ‘{code}’를 눌러 아래 코드를 입력하면 게임 4개가 모두 열립니다.', 'web.codeL': '웹 버전 사용자용 프로모션 코드', 'web.copy': '복사', 'web.copied': '코드를 복사했습니다', 'web.store': 'App Store 열기', 'web.droid': 'Android 사용자께: 죄송하지만 Android 버전은 아직 없습니다. 메시지를 보내 주시면 감사하겠습니다.', 'web.fb': 'Facebook으로 메시지 보내기', 'web.ok': '확인', 'set.web': '앱 버전', 'set.webD': 'iPhone·iPad로 옮기기, 웹 사용자용 코드', 'set.webGo': '보기',
     'gate.buy': '구매하거나 프로모션 코드를 쓰려면 먼저 어른이 이 문제를 풀어 주세요.', 'buy.title': '모든 게임 열기',
     'buy.list': '<li>네 게임({g})을 마음껏 할 수 있습니다.</li><li><b>한 번 구매로 계속 이용</b>: 구독 없음, 광고 없음, 추가 구매 없음.</li><li>이 기기의 모든 플레이어가 이용할 수 있습니다.</li>',
     'buy.thanks': '구매해 주시면 제작자가 새 연습 게임을 계속 만드는 데 큰 힘이 됩니다. 감사합니다!', 'buy.go': '{p}에 구매', 'buy.goNoP': '구매', 'buy.restore': '구매 복원', 'buy.code': '프로모션 코드 사용', 'buy.later': '다음에',
@@ -1934,6 +1964,7 @@ const STR = {
     'pdel.title': 'Borrar mascotas', 'pdel.p': 'Una mascota borrada no puede volver. Tu polvo estelar y tus accesorios se quedan.', 'pdel.cur': '{stage} · tu mascota ahora', 'pdel.go': 'Borrar', 'pdel.aria': 'Borrar a {name}', 'pdel.why': 'Esto borra a {name} para siempre. Primero un adulto debe responder esto.', 'pdel.done': 'Se borró a {name}',
     'lock.trialN': v => `${v.n} ${v.n === 1 ? 'prueba' : 'pruebas'} gratis`, 'lock.locked': 'Sin pruebas gratis', 'lock.title': '¡Ya probaste {name}!', 'lock.p': '¡Siempre puedes jugar {m}, el Mapa y tu mascota!', 'lock.ask': 'Para adultos', 'lock.ok': 'OK',
     'trial.start': v => `¡Gratis! ${v.n === 1 ? 'Te queda' : 'Te quedan'} ${v.n}`, 'trial.last': '¡Prueba gratis!', 'nudge.title': '¡Hay más juegos!', 'nudge.p': '{games}: puedes probarlos gratis. ¡Toca uno en el menú!',
+    'web.title': '¡Ya salió la app de Escuadrón Meteoro!', 'web.p': 'Ya puede descargar la app en iPhone y iPad. La versión web cerrará más adelante; por favor, pase sus registros a la app:', 'web.s1': 'Aquí, toque «{bk}» y elija «{file}» o «{copy}».', 'web.s2': 'Descargue «Escuadrón Meteoro» en el App Store.', 'web.s3': 'En la app, vaya a {set} → {par} → {bk} e importe.', 'web.s4': 'En la app, vaya a {set} → {par} → {unlock}, responda la pregunta para adultos, toque «{code}» e ingrese el código de abajo. Se desbloquean los cuatro juegos.', 'web.codeL': 'Código promocional para usuarios web', 'web.copy': 'Copiar', 'web.copied': 'Código copiado', 'web.store': 'Abrir el App Store', 'web.droid': '¿Usa Android? Lo sentimos, todavía no hay versión para Android. Por favor, envíeme un mensaje. ¡Gracias!', 'web.fb': 'Escribirme en Facebook', 'web.ok': 'Entendido', 'set.web': 'Versión app', 'set.webD': 'Pasar a iPhone o iPad, y código para usuarios web', 'set.webGo': 'Ver',
     'gate.buy': 'Para comprar o usar un código promocional, primero un adulto debe responder esto.', 'buy.title': 'Desbloquear todo',
     'buy.list': '<li>Juegue los cuatro juegos ({g}) todo lo que quiera.</li><li><b>Una sola compra, para siempre</b>: sin suscripción, sin anuncios, nada más que comprar.</li><li>Todos los jugadores de este dispositivo pueden jugar.</li>',
     'buy.thanks': 'Su apoyo ayuda al autor a seguir creando juegos de práctica. ¡Gracias!', 'buy.go': 'Comprar por {p}', 'buy.goNoP': 'Comprar', 'buy.restore': 'Restaurar compra', 'buy.code': 'Usar código promocional', 'buy.later': 'Ahora no',
@@ -4539,6 +4570,44 @@ function maybeNudge() {
 $('#lock-ok').addEventListener('click', () => { $('#o-lock').hidden = true; });
 $('#lock-ask').addEventListener('click', () => { $('#o-lock').hidden = true; askBuy(); });
 $('#nudge-ok').addEventListener('click', () => { $('#o-nudge').hidden = true; });
+
+/* ---- 網頁版提醒卡：iOS App 上架了、怎麼把紀錄搬過去、網頁版朋友的優惠碼（只在網頁版；給大人看） ---- */
+// 打開網頁版、在主選單而且沒有別的視窗時跳出來，一台裝置一天最多一次；設定 → 家長區「App 版」可以再打開
+// 優惠碼是 App Store Connect 的自訂代碼（unlock_all 底下「網頁版朋友轉 App」，500 次、無結束日期）；App Store 連結走家長關卡
+// Android 朋友用的網頁版放在 jiujiuandroid.sanbaofang.com（Cloudflare Pages，tools/build-android-web.sh）：那裡不提 iPhone App
+const DROID_WEB = /^jiujiuandroid\./.test(location.hostname);
+if (DROID_WEB) document.documentElement.classList.add('droidweb');
+const APPSTORE_URL = 'https://apps.apple.com/app/id6833805364', WEB_CODE = 'JIUJIUWEB', WN_KEY = 'jiujiu-meteor-webnote';
+let webFrom = '';
+function openWebNote(from) {
+  webFrom = from || '';
+  $('#web-s1').textContent = tx('web.s1', { bk: tx('set.backup'), file: tx('bk.file'), copy: tx('bk.copy') });
+  $('#web-s2').textContent = tx('web.s2');
+  $('#web-s3').textContent = tx('web.s3', { set: tx('menu.set'), par: tx('set.parents'), bk: tx('set.backup') });
+  $('#web-s4').textContent = tx('web.s4', { set: tx('menu.set'), par: tx('set.parents'), unlock: tx('set.unlock'), code: tx('buy.code') });
+  $('#web-code').textContent = WEB_CODE;
+  $('#o-set').hidden = true; $('#o-web').hidden = false;
+}
+function closeWebNote() { $('#o-web').hidden = true; if (webFrom === 'set') $('#o-set').hidden = false; webFrom = ''; }
+if (!APP && !DROID_WEB) {
+  let tries = 0;
+  const tryWeb = () => {
+    let last = ''; try { last = localStorage.getItem(WN_KEY) || ''; } catch (e) {}
+    if (last === today()) return;
+    if (mode !== 'menu' || document.documentElement.classList.contains('intro') || $$('.overlay').some(o => !o.hidden && o.offsetParent)) { if (++tries < 60) setTimeout(tryWeb, 1500); return; }   // 開場動畫、取名卡、遊戲中都先等
+    try { localStorage.setItem(WN_KEY, today()); } catch (e) {}
+    openWebNote();
+  };
+  setTimeout(tryWeb, 1500);
+}
+$('#web-ok').addEventListener('click', closeWebNote);
+$('#web-store').addEventListener('click', () => openGate(APPSTORE_URL));
+$('#web-bk').addEventListener('click', () => { $('#o-web').hidden = true; openBackup(); bkFrom = 'web'; });
+$('#web-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(WEB_CODE); toast(tx('web.copied')); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('#web-code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }   // 不能複製就選起來讓大人長按
+});
+$('#go-web').addEventListener('click', () => openWebNote('set'));
 $('#buy-close').addEventListener('click', () => { $('#o-buy').hidden = true; });
 $('#buy-go').addEventListener('click', iapBuy);
 $('#buy-restore').addEventListener('click', iapRestore);
@@ -4587,8 +4656,9 @@ function bkParse(text) {
     return { at: typeof o.at === 'string' ? o.at.slice(0, 10) : '', who: { cur: list.some(x => x.id === o.who.cur) ? o.who.cur : list[0].id, list, asked: true }, saves };
   } catch (e) { return null; }
 }
+let bkFrom = '';   // 'web'：從網頁版提醒卡打開，✕ 回到提醒卡
 function openBackup() {
-  bkGated = false;
+  bkGated = false; bkFrom = '';
   bkPending = null; $('#bk-out').hidden = true; $('#bk-out').value = ''; $('#bk-in').value = ''; $('#bk-confirm').hidden = true; bkMsg('');
   $('#o-set').hidden = true; $('#o-backup').hidden = false;
 }
@@ -4633,7 +4703,7 @@ $('#bk-in-file').addEventListener('change', e => { const f = e.target.files && e
 $('#bk-paste').addEventListener('click', () => bkCheck($('#bk-in').value));
 $('#bk-yes').addEventListener('click', () => { const b = bkPending; if (!b) return; openGate(() => { if (!bkApply(b)) bkMsg(tx('bk.fail'), true); }, tx('bk.why')); });
 $('#bk-no').addEventListener('click', () => { bkPending = null; $('#bk-confirm').hidden = true; bkMsg(''); });
-$('#bk-close2').addEventListener('click', () => { $('#o-backup').hidden = true; refreshMenu(); $('#o-set').hidden = false; });   // 從設定打開的，關掉回到設定
+$('#bk-close2').addEventListener('click', () => { $('#o-backup').hidden = true; refreshMenu(); if (bkFrom === 'web') { bkFrom = ''; $('#o-web').hidden = false; } else $('#o-set').hidden = false; });   // 從設定打開的，關掉回到設定
 try { if (sessionStorage.getItem(BK_DONE)) { sessionStorage.removeItem(BK_DONE); setTimeout(() => toast(tx('bk.done')), 400); } } catch (e) {}
 
 addEventListener('keydown', e => {

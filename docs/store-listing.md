@@ -13,7 +13,7 @@
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 13／30 | 九九流星隊：九九乘法表練習 |
 | 副標題（Apple Subtitle） | 19／30 | 打流星練心算，錯題自動多練，也能練加減 |
-| 宣傳文字（Apple Promotional Text） | 42／170 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告、不用網路、不收集任何資料。 |
+| 宣傳文字（Apple Promotional Text） | 68／170 | 練心算速度：九九乘法和 20 以內加減，答對還要夠快才算會。常錯、想很久的題目會自動多練。五種遊戲，沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 35／80 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 76／100 | 背九九,99乘法,乘法,乘法遊戲,數學遊戲,算術,小學,國小,二年級,三年級,心算,速算,加法,減法,加減法,20以內加減,進位,退位,湊十,兒童,親子 |
 | 新功能（What's New） | 67／4000 | 1.4：可以改練 20 以內加減（答錯會教湊十、雙倍）；寵物可以照顧，星塵能換徽章；四種付費玩法各可試玩 3 次；遊戲說明多了簡單版。 |
@@ -109,7 +109,7 @@
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 30／30 | 9×9 Meteor Squad: Times Tables |
 | 副標題（Apple Subtitle） | 29／30 | Multiply, add & subtract game |
-| 宣傳文字（Apple Promotional Text） | 125／170 | Shoot down meteors, light up the star map, and get your times tables fast and right. No ads, plays offline, collects no data. |
+| 宣傳文字（Apple Promotional Text） | 167／170 | Build mental math speed: times tables plus adding and subtracting within 20. Missed and slow facts come back more often. Five games, no ads, offline, collects no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplication,math,kids,practice,grade 2,grade 3,learn,school,drill,addition,subtraction,math facts |
 | 新功能（What's New） | 229／4000 | 1.4: Practice adding and subtracting within 20, with make-10 and doubles tips when you miss. Care for your pet and trade stardust for badges. Each of the four paid games can be tried 3 times. How to Play now has a simple version. |
@@ -205,7 +205,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 30／30 | 9×9 Meteor Squad: Times Tables |
 | 副標題（Apple Subtitle） | 29／30 | Maths practice for Year 3 & 4 |
-| 宣傳文字（Apple Promotional Text） | 157／170 | Shoot down meteors, light up the star map, and get your times tables quick and accurate, ready for the Year 4 check. No ads, works offline, collects no data. |
+| 宣傳文字（Apple Promotional Text） | 169／170 | Build mental maths speed for the Year 4 times tables check, plus adding and subtracting to 20. Slow or missed facts come back more often. No ads, works offline, no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 99／100 | maths,multiplication check,MTC,year 3,year 4,KS2,primary,practice,addition,subtraction,number bonds |
 | 新功能（What's New） | 229／4000 | 1.4: Practise adding and subtracting within 20, with make-10 and doubles tips when you miss. Care for your pet and trade stardust for badges. Each of the four paid games can be tried 3 times. How to Play now has a simple version. |
@@ -305,7 +305,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 13／30 | 九九流星隊：九九れんしゅう |
 | 副標題（Apple Subtitle） | 20／30 | 九九とたし算ひき算、まちがいを自動で復習 |
-| 宣傳文字（Apple Promotional Text） | 64／170 | 流星をうって、星マップをひからせよう。九九を「はやく、まちがえずに」言えるように。広告なし、オフラインOK、データは集めません。 |
+| 宣傳文字（Apple Promotional Text） | 90／170 | 暗算のスピードをきたえよう：九九と20までのたし算・ひき算。まちがえた問題や時間がかかった問題は、自動でくり返し出ます。5つのゲーム、広告なし、オフラインOK、データは集めません。 |
 | 簡短說明（Google Short description） | 42／80 | 流星をうって星マップを光らせよう。九九を楽しくれんしゅう。広告なし・オフラインOK。 |
 | 關鍵字（Apple Keywords） | 57／100 | かけ算,九九表,算数,小学生,2年生,3年生,練習,暗記,学習,知育,計算,たし算,ひき算,くり上がり,くり下がり |
 | 新功能（What's New） | 114／4000 | 1.4：20までのたし算・ひき算も練習できるようになりました（まちがえると「10をつくる」「おなじ数」のヒントが出ます）。ペットのお世話、星くずとバッジの交換、有料の4つのゲームのお試し3回、かんたんな遊び方説明を追加しました。 |
@@ -401,7 +401,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 17／30 | 구구 유성대: 구구단 연습 게임 |
 | 副標題（Apple Subtitle） | 14／30 | 곱셈·덧셈·뺄셈 수학 놀이 |
-| 宣傳文字（Apple Promotional Text） | 66／170 | 유성을 쏘아 떨어뜨리고 별 지도를 밝히며, 구구단을 빠르고 정확하게! 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
+| 宣傳文字（Apple Promotional Text） | 91／170 | 암산 속도를 키우는 구구단·덧셈·뺄셈 게임. 틀리거나 오래 걸린 문제는 자동으로 더 자주 나옵니다. 게임 5가지, 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 34／80 | 유성을 쏘고 별 지도를 밝히며 구구단을 완벽하게. 광고 없음. |
 | 關鍵字（Apple Keywords） | 52／100 | 초등,2학년,3학년,어린이,연산,암산,받아올림,받아내림,학습,공부,초등수학,수학게임,교육,두뇌 |
 | 新功能（What's New） | 138／4000 | 1.4: 20까지의 덧셈·뺄셈을 연습할 수 있어요. 틀리면 10 만들기, 두 배 같은 요령을 알려 줍니다. 펫을 돌봐 주고 별가루를 배지로 바꿀 수 있어요. 유료 게임 네 개는 각각 3번씩 체험할 수 있습니다. 게임 방법에 간단한 버전이 생겼어요. |
@@ -497,7 +497,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 29／30 | Escuadrón Meteoro: Tablas 9×9 |
 | 副標題（Apple Subtitle） | 24／30 | Multiplica, suma y resta |
-| 宣傳文字（Apple Promotional Text） | 156／170 | Derriba meteoros, enciende el mapa estelar y domina las tablas de multiplicar rápido y sin errores. Sin anuncios, funciona sin conexión y no recopila datos. |
+| 宣傳文字（Apple Promotional Text） | 166／170 | Entrena el cálculo mental rápido: tablas de multiplicar, sumas y restas hasta 20. Lo que falla o tarda más vuelve más seguido. Cinco juegos, sin anuncios ni conexión. |
 | 簡短說明（Google Short description） | 77／80 | Derriba meteoros y enciende el mapa estelar. Domina las tablas. Sin anuncios. |
 | 關鍵字（Apple Keywords） | 95／100 | multiplicar,matemáticas,niños,práctica,segundo grado,tercer grado,aprender,escuela,sumas,restas |
 | 新功能（What's New） | 245／4000 | 1.4: Practica sumas y restas hasta 20, con trucos de hacer 10 y dobles cuando fallas. Cuida a tu mascota y cambia polvo estelar por medallas. Los cuatro juegos de pago se pueden probar 3 veces cada uno. Cómo jugar ahora tiene una versión simple. |

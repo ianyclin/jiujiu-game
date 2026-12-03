@@ -7,3 +7,4 @@ www/
 *.jks
 !android/app/debug.keystore
 keystore.properties
+site-android/
