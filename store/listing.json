@@ -15,6 +15,44 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
+    },
+    "shots": {
+      "meteor": [
+        "打出答案，擊落流星",
+        "常錯的題目會多出幾次"
+      ],
+      "menu": [
+        "五種遊戲，練心算速度",
+        "乘法、20 以內加減都能練"
+      ],
+      "map": [
+        "一眼看出哪幾題不熟",
+        "又對又快，星星才會亮"
+      ],
+      "bomb": [
+        "找出倍數，拆掉炸彈",
+        "提早熟悉因數與倍數"
+      ],
+      "ghost": [
+        "跟最快的自己賽跑",
+        "越練越快，看得見進步"
+      ],
+      "versus": [
+        "跟爸媽或機器人拔河",
+        "大人可以選比較難的題目"
+      ],
+      "cmp": [
+        "比大小，練反應",
+        "估算、比較一起練"
+      ],
+      "pet": [
+        "答對得星塵，養寵物",
+        "沒有廣告，不用網路"
+      ],
+      "addmap": [
+        "也能練 20 以內加減",
+        "進位、退位一起練"
+      ]
     }
   },
   "en": {
@@ -33,6 +71,44 @@
     "stores": {
       "apple": "the App Store",
       "google": "Google Play"
+    },
+    "shots": {
+      "meteor": [
+        "Type the answer, blast the meteor",
+        "Missed facts come back more often"
+      ],
+      "menu": [
+        "5 games to build mental math speed",
+        "Times tables, plus adding & subtracting within 20"
+      ],
+      "map": [
+        "See which facts need work",
+        "A star lights up only when right and fast"
+      ],
+      "bomb": [
+        "Find the multiples, defuse the bomb",
+        "A head start on factors and multiples"
+      ],
+      "ghost": [
+        "Race your fastest self",
+        "See yourself getting faster"
+      ],
+      "versus": [
+        "Tug of war with a grown-up or robot",
+        "Grown-ups can pick harder problems"
+      ],
+      "cmp": [
+        "Which is bigger? Think fast",
+        "Practice estimating and comparing"
+      ],
+      "pet": [
+        "Earn stardust, raise a pet",
+        "No ads, no internet needed"
+      ],
+      "addmap": [
+        "Adding & subtracting within 20, too",
+        "Carrying and borrowing, too"
+      ]
     }
   },
   "en-GB": {
@@ -69,6 +145,44 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
+    },
+    "shots": {
+      "meteor": [
+        "答えを入れて、流れ星をうち落とせ",
+        "まちがえた問題は多めに出ます"
+      ],
+      "menu": [
+        "5つのゲームで暗算スピードアップ",
+        "かけ算と、20までのたし算・ひき算"
+      ],
+      "map": [
+        "にがてな問題が一目でわかる",
+        "正しく速く答えると星が光ります"
+      ],
+      "bomb": [
+        "倍数を見つけて、ばくだん解除",
+        "約数と倍数に早めに親しめる"
+      ],
+      "ghost": [
+        "いちばん速い自分と競争",
+        "速くなったのが目に見える"
+      ],
+      "versus": [
+        "大人やロボットと綱引き",
+        "大人はむずかしい問題も選べます"
+      ],
+      "cmp": [
+        "どれが大きい？すばやく判断",
+        "見積もりと比べる力を練習"
+      ],
+      "pet": [
+        "正解で星くずをためてペットを育てる",
+        "広告なし・ネット不要"
+      ],
+      "addmap": [
+        "20までのたし算・ひき算も",
+        "くり上がり・くり下がりも練習"
+      ]
     }
   },
   "ko": {
@@ -87,6 +201,44 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
+    },
+    "shots": {
+      "meteor": [
+        "답을 입력해 별똥별을 맞혀요",
+        "자주 틀린 문제는 더 자주 나와요"
+      ],
+      "menu": [
+        "다섯 가지 게임으로 암산 속도 업",
+        "구구단과 20 이하 덧셈·뺄셈"
+      ],
+      "map": [
+        "어떤 문제가 약한지 한눈에",
+        "맞고 빨라야 별이 켜져요"
+      ],
+      "bomb": [
+        "배수를 찾아 폭탄 해체",
+        "약수와 배수를 미리 익혀요"
+      ],
+      "ghost": [
+        "가장 빠른 나와 경주",
+        "빨라지는 게 눈에 보여요"
+      ],
+      "versus": [
+        "어른이나 로봇과 줄다리기",
+        "어른은 더 어려운 문제를 고를 수 있어요"
+      ],
+      "cmp": [
+        "어느 게 클까? 빠르게 판단",
+        "어림하고 비교하는 힘"
+      ],
+      "pet": [
+        "맞히면 별가루, 펫을 키워요",
+        "광고 없음, 인터넷 필요 없음"
+      ],
+      "addmap": [
+        "20 이하 덧셈·뺄셈도",
+        "받아올림·받아내림까지"
+      ]
     }
   },
   "es": {
@@ -105,6 +257,44 @@
     "stores": {
       "apple": "el App Store",
       "google": "Google Play"
+    },
+    "shots": {
+      "meteor": [
+        "Escribe la respuesta y derriba el meteorito",
+        "Lo que se falla vuelve a salir más seguido"
+      ],
+      "menu": [
+        "5 juegos para calcular más rápido",
+        "Tablas de multiplicar, sumas y restas hasta 20"
+      ],
+      "map": [
+        "Mira qué operaciones cuestan más",
+        "La estrella se enciende si es correcta y rápida"
+      ],
+      "bomb": [
+        "Encuentra los múltiplos y desactiva la bomba",
+        "Un primer paso hacia factores y múltiplos"
+      ],
+      "ghost": [
+        "Compite contra tu mejor tiempo",
+        "Se nota cuánto mejoras"
+      ],
+      "versus": [
+        "Tira y afloja con un adulto o un robot",
+        "Los adultos pueden elegir problemas más difíciles"
+      ],
+      "cmp": [
+        "¿Cuál es mayor? Piensa rápido",
+        "Practica estimar y comparar"
+      ],
+      "pet": [
+        "Gana polvo de estrellas y cuida una mascota",
+        "Sin anuncios, sin internet"
+      ],
+      "addmap": [
+        "También sumas y restas hasta 20",
+        "Llevando y prestando"
+      ]
     }
   }
 }

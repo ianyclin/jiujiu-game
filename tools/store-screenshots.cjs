@@ -31,7 +31,11 @@ const LANGS = {
   ko:        { who: '별이', pet: '몽실이' },
   es:        { who: 'Sol', pet: 'Copito' },
 };
-const SHOTS = ['menu', 'meteor', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'map', 'addmap'];   // 五個遊戲都要出現；搜尋結果只顯示前三張，遊戲畫面排前面
+const SHOTS = ['meteor', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap'];   // 五個遊戲都要出現；搜尋結果只顯示前三張：最好看的流星、五種遊戲、家長最在意的星圖
+// 每張上面加一大一小兩行說明（store/listing.json 各語言的 shots），遊戲畫面縮小放在下面。--raw 只截遊戲畫面、不加說明
+const RAW = process.argv.includes('--raw');
+const CAP = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
+const os = require('os'), rawDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jj-shots-'));
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : (process.argv[i + 1] || '').split(','); };
 const devices = arg('device', Object.keys(DEVICES)), langs = arg('lang', Object.keys(LANGS)), shots = arg('shot', SHOTS);
@@ -131,20 +135,51 @@ function solveQ(t) {
   return null;
 }
 async function shotMenu(page, f) { await page.waitForTimeout(2600); await snap(page, f); }   // 開場動畫（.intro）3 秒才拿掉，等它播完再截
+// 流星防衛戰：截「打中的那一瞬間」——天上至少 3 顆流星、連擊 ×3 以上、雷射正打中一般的乘法題（數列題、反向題第一次看的人看不懂）
+const meteorQ = page => page.evaluate(() => {   // 讀目前瞄準的題目，答案格換成 ?
+  const a = document.querySelector('#m-answer .aq'); if (!a || a.classList.contains('dim')) return null;
+  let s = '', slot = false;
+  for (const n of a.childNodes) {
+    if (n.classList && n.classList.contains('qlab')) continue;
+    if (n.classList && n.classList.contains('slot')) { if (!slot) s += ' ? '; slot = true; continue; }
+    slot = false; s += n.textContent;
+  }
+  s = s.replace(/\s+/g, ' ').trim();
+  return { s, plain: !a.querySelector('.qlab') && /^\d+ × \d+ = \?$/.test(s) };
+});
 async function shotMeteor(page, f) {
   // 數畫面上有幾顆流星：流星的算式是用 canvas fillText 畫的，記下最近 60ms 內畫過的不同算式
   await page.evaluate(() => {
     window.__mt = {}; const ft = CanvasRenderingContext2D.prototype.fillText;
-    CanvasRenderingContext2D.prototype.fillText = function (t) { if (/×/.test(String(t))) window.__mt[String(t)] = performance.now(); return ft.apply(this, arguments); };
+    CanvasRenderingContext2D.prototype.fillText = function (t) { if (/×|、/.test(String(t))) window.__mt[String(t)] = performance.now(); return ft.apply(this, arguments); };
   });
-  const onScreen = () => page.evaluate(() => Object.values(window.__mt).filter(t => performance.now() - t < 60).length);
+  const onScreen = () => page.evaluate(() => {   // 一顆數列題流星有兩行「、」，算半顆
+    const e = Object.entries(window.__mt).filter(([, t]) => performance.now() - t < 400).map(([k]) => k);
+    return e.filter(k => /^[\d?]+ × [\d?]+( = \d+)?$/.test(k)).length + Math.ceil(e.filter(k => /^[\d?]+、[\d?]+$/.test(k)).length / 2);
+  });
+  const num = async sel => +(/(\d+)/.exec((await page.textContent(sel).catch(() => '')) || '') || [0, 0])[1];
+  await page.evaluate(() => {   // 可以停住的 requestAnimationFrame：__hold 為 true 時不再畫下一格
+    const raf = window.requestAnimationFrame.bind(window); window.__hold = false;
+    window.requestAnimationFrame = cb => window.__hold ? 0 : raf(cb);
+  });
   await page.click('#go-meteor'); await page.click('[data-sd="0"]');
   await page.waitForTimeout(3600);   // 倒數
-  const combo = async () => { const c = await page.textContent('#m-combo').catch(() => ''); return +(/(\d+)/.exec(c || '') || [0, 0])[1]; };
-  await meteorBot(page, async () => (await combo()) >= 6 && (await onScreen()) >= 2);   // 不停手：連擊夠高、畫面上同時有 2 顆以上就截
-  const t = await page.textContent('#m-answer'); const m = /(\d+)\s*×\s*(\d+)/.exec(t || '');
-  if (m) { const a = String(+m[1] * +m[2]); await page.keyboard.press(a[0]); await page.waitForTimeout(150); }   // 打到一半，畫面有「正在作答」的感覺
-  await snap(page, f);
+  for (let i = 0; i < 900; i++) {
+    const q = await meteorQ(page); if (!q) { await page.waitForTimeout(200); continue; }
+    const wv = await num('#m-wave'); if (wv <= 4 && (await onScreen()) < (wv <= 1 ? 2 : wv <= 3 ? 3 : 4)) { await page.waitForTimeout(250); continue; }   // 等天上有 3 顆再打（只等前三波：之後流星本來就多，等太久會掉心）
+    const a = solveQ(q.s); if (a == null || !Number.isFinite(a)) { await page.waitForTimeout(200); continue; }
+    const d = String(a), ready = q.plain && (i > 700 || (await onScreen()) >= 4) && (await num('#m-combo')) >= 20 && (await num('#m-wave')) >= 4 && (await onScreen()) >= 2;
+    if (ready) {   // 按最後一個數字後讓遊戲跑幾格（雷射 0.2 秒、爆炸火花），然後停住畫面再截：每次都截到雷射打中的那一格
+      for (const ch of d.slice(0, -1)) { await page.keyboard.press(ch); await page.waitForTimeout(60); }
+      await page.keyboard.press(d.slice(-1)); await page.waitForTimeout(+(process.env.MET_DELAY || 90));
+      await page.evaluate(() => { window.__hold = true; }); await page.waitForTimeout(50);
+      await snap(page, f); return;
+    }
+    for (const ch of d) { await page.keyboard.press(ch); await page.waitForTimeout(90); }
+    if (process.env.MET_LOG) console.error('  [meteor]', q.s, await num('#m-combo'), await num('#m-wave'), await onScreen());
+    await page.waitForTimeout(350);
+  }
+  console.error('  [meteor] 等不到好時機，照現在的畫面截'); await snap(page, f);
 }
 async function shotMap(page, f) { await page.click('#go-map'); await page.waitForTimeout(800); await snap(page, f); }
 async function shotPet(page, f) { await page.click('#go-pet'); await page.waitForTimeout(1200); await snap(page, f); }
@@ -189,8 +224,21 @@ async function shotBomb(page, f) {
   await page.waitForTimeout(1500);
   await snap(page, f);
 }
-// 哪個大？哪個小？：加減題，第一題還沒作答
-async function shotCmp(page, f) { await page.click('#go-cmp'); await page.waitForTimeout(3600 + 1200); await snap(page, f); }
+// 哪個大？哪個小？：加減題，答對兩題，第三題點對、三個答案亮出來的那一刻
+async function shotCmp(page, f) {
+  await page.click('#go-cmp'); await page.waitForTimeout(3600 + 800);
+  for (let i = 0; i < 3; i++) {
+    const k = await page.evaluate(() => {
+      const big = document.querySelector('#c-ask').classList.contains('big');
+      const v = [...document.querySelectorAll('#c-opts button')].map(b => { const m = /(\d+)\s*([+−×-])\s*(\d+)/.exec(b.textContent); return !m ? NaN : m[2] === '+' ? +m[1] + +m[3] : m[2] === '×' ? m[1] * m[3] : m[1] - m[3]; });
+      return v.indexOf(big ? Math.max(...v) : Math.min(...v));
+    });
+    await page.click(`#c-opts button >> nth=${k}`);
+    if (i === 2) { await page.waitForTimeout(350); break; }
+    await page.waitForTimeout(1400 + i * 300);
+  }
+  await snap(page, f);
+}
 const SHOTFN = { menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, ghost: shotGhost, bomb: shotBomb, cmp: shotCmp };
 
 async function feature(browser, base) {
@@ -226,6 +274,38 @@ async function feature(browser, base) {
   }
 }
 
+// 說明文字：夜空底，上面大字（黃）＋小字，遊戲畫面縮成 78% 高、圓角放在下面；尺寸跟原本的截圖一樣
+async function caption(browser, base, dev, lang, name, raw, f) {
+  const [t1, t2] = CAP[lang].shots[name];
+  const ctx = await browser.newContext({ viewport: { width: dev.w, height: dev.h }, deviceScaleFactor: dev.s }); const page = await ctx.newPage();
+  const img = 'data:image/jpeg;base64,' + fs.readFileSync(raw).toString('base64');
+  const fam = lang === 'ja' ? "'CapJa'" : "'Cap'", big = Math.min(dev.w * 0.08, 60);
+  const html = `<!doctype html><html lang="${lang === 'zh-Hant' ? 'zh-Hant-TW' : lang}"><head><meta charset="utf-8"><style>
+    @font-face{font-family:'Cap';font-weight:900;src:url(${base}/store/fonts/cap-chiron-900.woff2) format('woff2')}
+    @font-face{font-family:'Cap';font-weight:700;src:url(${base}/store/fonts/cap-chiron-700.woff2) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:900;src:url(${base}/store/fonts/cap-zenmaru-900.woff2) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:700;src:url(${base}/store/fonts/cap-zenmaru-700.woff2) format('woff2')}
+    html,body{margin:0;width:${dev.w}px;height:${dev.h}px;overflow:hidden}
+    body{background:radial-gradient(120% 70% at 75% 0%,#24508f 0%,#142a4a 45%,#08111f 100%);font-family:${fam},system-ui,sans-serif;color:#f2f6fb;display:flex;flex-direction:column;align-items:center}
+    .star{position:absolute;border-radius:50%;background:#fff}
+    .cap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 ${Math.round(dev.w * 0.06)}px;box-sizing:border-box;width:100%;position:relative}
+    h1{margin:0;font-size:${big}px;line-height:1.2;font-weight:900;color:#ffd23f;text-shadow:0 3px 0 #a87a00,0 6px 18px rgba(0,0,0,.45);text-wrap:balance;word-break:keep-all}
+    p{margin:${Math.round(big * 0.3)}px 0 0;font-size:${Math.round(big * 0.56)}px;line-height:1.3;font-weight:700;color:#cfe8ff;text-wrap:balance;word-break:keep-all}
+    .shot{height:${Math.round(dev.h * 0.78)}px;border-radius:${Math.round(dev.w * 0.05)}px ${Math.round(dev.w * 0.05)}px 0 0;border:2px solid rgba(255,255,255,.18);border-bottom:0;box-shadow:0 -6px 40px rgba(95,242,208,.18),0 0 0 6px rgba(8,17,31,.6);display:block;position:relative}
+  </style></head><body>
+    ${Array.from({ length: 30 }, (_, i) => `<i class="star" style="left:${(i * 137) % dev.w}px;top:${(i * 53) % Math.round(dev.h * 0.22)}px;width:${1 + i % 3}px;height:${1 + i % 3}px;opacity:${0.25 + (i % 5) * 0.12}"></i>`).join('')}
+    <div class="cap"><h1>${t1}</h1><p>${t2}</p></div>
+    <img class="shot" src="${img}">
+  </body></html>`;
+  await page.setContent(html); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+  await page.evaluate(() => {   // 大字最多兩行、小字一行為主：放不下就縮
+    const h1 = document.querySelector('h1'), p = document.querySelector('p'), lh = e => parseFloat(getComputedStyle(e).lineHeight);
+    for (let i = 0; i < 30 && h1.offsetHeight > lh(h1) * 2.1; i++) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * 0.95 + 'px';
+    for (let i = 0; i < 30 && p.offsetHeight > lh(p) * 2.1; i++) p.style.fontSize = parseFloat(getComputedStyle(p).fontSize) * 0.95 + 'px';
+  });
+  await page.screenshot({ path: f, type: 'jpeg', quality: 88 }); await ctx.close();
+}
+
 (async () => {
   const srv = await serve(); const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
@@ -234,7 +314,12 @@ async function feature(browser, base) {
     for (const dn of devices) for (const lang of langs) for (const name of shots) {
       const { ctx, page } = await newPage(browser, DEVICES[dn], lang, base, name, dn.startsWith('apple') ? 'ios' : 'android');
       const n = SHOTS.indexOf(name) + 1;
-      try { await SHOTFN[name](page, out(dn, lang, n, name)); console.log(dn, lang, name); }
+      try {
+        const f = out(dn, lang, n, name), raw = RAW ? f : path.join(rawDir, `${dn}-${lang}-${name}.jpg`);
+        await SHOTFN[name](page, raw);
+        if (!RAW) await caption(browser, base, DEVICES[dn], lang, name, raw, f);
+        console.log(dn, lang, name);
+      }
       catch (e) { console.error('FAIL', dn, lang, name, e.message); process.exitCode = 1; }
       await ctx.close();
     }
