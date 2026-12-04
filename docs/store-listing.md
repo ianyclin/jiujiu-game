@@ -12,16 +12,16 @@
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 13／30 | 九九流星隊：九九乘法表練習 |
-| 副標題（Apple Subtitle） | 19／30 | 打流星練心算，錯題自動多練，也能練加減 |
+| 副標題（Apple Subtitle） | 18／30 | 練心算速度：九九乘法、20 以內加減 |
 | 宣傳文字（Apple Promotional Text） | 68／170 | 練心算速度：九九乘法和 20 以內加減，答對還要夠快才算會。常錯、想很久的題目會自動多練。五種遊戲，沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 35／80 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 76／100 | 背九九,99乘法,乘法,乘法遊戲,數學遊戲,算術,小學,國小,二年級,三年級,心算,速算,加法,減法,加減法,20以內加減,進位,退位,湊十,兒童,親子 |
-| 新功能（What's New） | 67／4000 | 1.4：可以改練 20 以內加減（答錯會教湊十、雙倍）；寵物可以照顧，星塵能換徽章；四種付費玩法各可試玩 3 次；遊戲說明多了簡單版。 |
+| 新功能（What's New） | 74／4000 | 1.5：新增韓文、西班牙文介面；拔河的繩子換成兩種顏色，星星會發光轉圈；家長區可以到 App Store 評分；修正 iPad 的設定頁會左右滑動。 |
 
-**完整說明：Apple 版（App Store Connect）**（1267／4000）
+**完整說明：Apple 版（App Store Connect）**（1281／4000）
 
 ```text
-九九流星隊是給小學生（約二、三年級）練九九乘法的遊戲。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
+九九流星隊是給小學生（約二、三年級）練心算速度的遊戲：九九乘法和 20 以內加減。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
 
 【作者的話】
 我是三個孩子的爸爸，家裡有個小三生。
@@ -61,10 +61,10 @@
 ```
 
 
-**完整說明：Google 版（Play Console）**（1269／4000）
+**完整說明：Google 版（Play Console）**（1283／4000）
 
 ```text
-九九流星隊是給小學生（約二、三年級）練九九乘法的遊戲。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
+九九流星隊是給小學生（約二、三年級）練心算速度的遊戲：九九乘法和 20 以內加減。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
 
 【作者的話】
 我是三個孩子的爸爸，家裡有個小三生。
@@ -108,16 +108,16 @@
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 30／30 | 9×9 Meteor Squad: Times Tables |
-| 副標題（Apple Subtitle） | 29／30 | Multiply, add & subtract game |
+| 副標題（Apple Subtitle） | 23／30 | Build mental math speed |
 | 宣傳文字（Apple Promotional Text） | 167／170 | Build mental math speed: times tables plus adding and subtracting within 20. Missed and slow facts come back more often. Five games, no ads, offline, collects no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
-| 關鍵字（Apple Keywords） | 100／100 | multiplication,math,kids,practice,grade 2,grade 3,learn,school,drill,addition,subtraction,math facts |
-| 新功能（What's New） | 229／4000 | 1.4: Practice adding and subtracting within 20, with make-10 and doubles tips when you miss. Care for your pet and trade stardust for badges. Each of the four paid games can be tried 3 times. How to Play now has a simple version. |
+| 關鍵字（Apple Keywords） | 100／100 | multiplication,times tables,mental math,math facts,fluency,kids,grade 2,grade 3,addition,subtraction |
+| 新功能（What's New） | 222／4000 | 1.5: Korean and Spanish are now available. The tug-of-war rope now has two colors and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
-**完整說明：Apple 版（App Store Connect）**（3953／4000）
+**完整說明：Apple 版（App Store Connect）**（3997／4000）
 
 ```text
-9×9 Meteor Squad is a times-tables practice game for kids in about 2nd to 3rd grade. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
+9×9 Meteor Squad is a mental math speed game for kids in 2nd and 3rd grade: times tables, plus adding and subtracting within 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
 
 A NOTE FROM THE AUTHOR
 I'm a dad of three, and one of my kids is in third grade.
@@ -157,10 +157,10 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3951／4000）
+**完整說明：Google 版（Play Console）**（3995／4000）
 
 ```text
-9×9 Meteor Squad is a times-tables practice game for kids in about 2nd to 3rd grade. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
+9×9 Meteor Squad is a mental math speed game for kids in 2nd and 3rd grade: times tables, plus adding and subtracting within 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
 
 A NOTE FROM THE AUTHOR
 I'm a dad of three, and one of my kids is in third grade.
@@ -204,16 +204,16 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 30／30 | 9×9 Meteor Squad: Times Tables |
-| 副標題（Apple Subtitle） | 29／30 | Maths practice for Year 3 & 4 |
+| 副標題（Apple Subtitle） | 30／30 | Mental maths speed, Year 3 & 4 |
 | 宣傳文字（Apple Promotional Text） | 169／170 | Build mental maths speed for the Year 4 times tables check, plus adding and subtracting to 20. Slow or missed facts come back more often. No ads, works offline, no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 99／100 | maths,multiplication check,MTC,year 3,year 4,KS2,primary,practice,addition,subtraction,number bonds |
-| 新功能（What's New） | 229／4000 | 1.4: Practise adding and subtracting within 20, with make-10 and doubles tips when you miss. Care for your pet and trade stardust for badges. Each of the four paid games can be tried 3 times. How to Play now has a simple version. |
+| 新功能（What's New） | 223／4000 | 1.5: Korean and Spanish are now available. The tug-of-war rope now has two colours and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
-**完整說明：Apple 版（App Store Connect）**（3964／4000）
+**完整說明：Apple 版（App Store Connect）**（3987／4000）
 
 ```text
-9×9 Meteor Squad is a times-tables practice game for children in about Year 3 and Year 4. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
+9×9 Meteor Squad is a mental maths speed game for Year 3 and 4: times tables, plus adding and subtracting to 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
 
 A NOTE FROM THE AUTHOR
 I'm a dad of three, and one of my children is in Year 4.
@@ -255,10 +255,10 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3962／4000）
+**完整說明：Google 版（Play Console）**（3985／4000）
 
 ```text
-9×9 Meteor Squad is a times-tables practice game for children in about Year 3 and Year 4. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
+9×9 Meteor Squad is a mental maths speed game for Year 3 and 4: times tables, plus adding and subtracting to 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
 
 A NOTE FROM THE AUTHOR
 I'm a dad of three, and one of my children is in Year 4.
@@ -304,16 +304,16 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 13／30 | 九九流星隊：九九れんしゅう |
-| 副標題（Apple Subtitle） | 20／30 | 九九とたし算ひき算、まちがいを自動で復習 |
+| 副標題（Apple Subtitle） | 19／30 | 暗算スピードアップ：九九とたし算ひき算 |
 | 宣傳文字（Apple Promotional Text） | 90／170 | 暗算のスピードをきたえよう：九九と20までのたし算・ひき算。まちがえた問題や時間がかかった問題は、自動でくり返し出ます。5つのゲーム、広告なし、オフラインOK、データは集めません。 |
 | 簡短說明（Google Short description） | 42／80 | 流星をうって星マップを光らせよう。九九を楽しくれんしゅう。広告なし・オフラインOK。 |
-| 關鍵字（Apple Keywords） | 57／100 | かけ算,九九表,算数,小学生,2年生,3年生,練習,暗記,学習,知育,計算,たし算,ひき算,くり上がり,くり下がり |
-| 新功能（What's New） | 114／4000 | 1.4：20までのたし算・ひき算も練習できるようになりました（まちがえると「10をつくる」「おなじ数」のヒントが出ます）。ペットのお世話、星くずとバッジの交換、有料の4つのゲームのお試し3回、かんたんな遊び方説明を追加しました。 |
+| 關鍵字（Apple Keywords） | 54／100 | かけ算,九九表,算数,暗算,計算力,スピード,小学生,2年生,3年生,練習,知育,たし算,ひき算,くり上がり |
+| 新功能（What's New） | 111／4000 | 1.5：韓国語とスペイン語に対応しました。綱引きのロープが2色になり、星が光って回ります。設定の「おうちの人むけ」からApp Storeで評価できるようになりました。iPadで設定画面が左右に動いてしまう問題を直しました。 |
 
-**完整說明：Apple 版（App Store Connect）**（1915／4000）
+**完整說明：Apple 版（App Store Connect）**（1941／4000）
 
 ```text
-九九流星隊は、小学生（2〜3年生くらい）が九九をれんしゅうするゲームです。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
+九九流星隊は、小学生（2〜3年生くらい）が暗算のスピードをきたえるゲームです。九九と、20までのたし算・ひき算を練習できます。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
 
 【作者より】
 私は3人の子どもの父親で、うちには小学3年生がいます。
@@ -353,10 +353,10 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（1917／4000）
+**完整說明：Google 版（Play Console）**（1943／4000）
 
 ```text
-九九流星隊は、小学生（2〜3年生くらい）が九九をれんしゅうするゲームです。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
+九九流星隊は、小学生（2〜3年生くらい）が暗算のスピードをきたえるゲームです。九九と、20までのたし算・ひき算を練習できます。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
 
 【作者より】
 私は3人の子どもの父親で、うちには小学3年生がいます。
@@ -400,16 +400,16 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 17／30 | 구구 유성대: 구구단 연습 게임 |
-| 副標題（Apple Subtitle） | 14／30 | 곱셈·덧셈·뺄셈 수학 놀이 |
+| 副標題（Apple Subtitle） | 19／30 | 구구단·덧셈·뺄셈 암산 속도 키우기 |
 | 宣傳文字（Apple Promotional Text） | 91／170 | 암산 속도를 키우는 구구단·덧셈·뺄셈 게임. 틀리거나 오래 걸린 문제는 자동으로 더 자주 나옵니다. 게임 5가지, 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 34／80 | 유성을 쏘고 별 지도를 밝히며 구구단을 완벽하게. 광고 없음. |
 | 關鍵字（Apple Keywords） | 52／100 | 초등,2학년,3학년,어린이,연산,암산,받아올림,받아내림,학습,공부,초등수학,수학게임,교육,두뇌 |
-| 新功能（What's New） | 138／4000 | 1.4: 20까지의 덧셈·뺄셈을 연습할 수 있어요. 틀리면 10 만들기, 두 배 같은 요령을 알려 줍니다. 펫을 돌봐 주고 별가루를 배지로 바꿀 수 있어요. 유료 게임 네 개는 각각 3번씩 체험할 수 있습니다. 게임 방법에 간단한 버전이 생겼어요. |
+| 新功能（What's New） | 127／4000 | 1.5: 한국어와 스페인어를 지원합니다. 줄다리기 줄이 두 가지 색이 되고, 별이 빛나며 돌아갑니다. 설정의 ‘어른용’에서 App Store 평가를 남길 수 있습니다. iPad에서 설정 화면이 좌우로 움직이던 문제를 고쳤습니다. |
 
-**完整說明：Apple 版（App Store Connect）**（2156／4000）
+**完整說明：Apple 版（App Store Connect）**（2180／4000）
 
 ```text
-구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 구구단 연습 게임입니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
+구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 암산 속도 게임입니다. 구구단과 20까지의 덧셈·뺄셈을 연습합니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
 
 제작자의 말
 저는 세 아이의 아빠이고, 그중 한 아이가 초등학교 3학년입니다.
@@ -449,10 +449,10 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（2158／4000）
+**完整說明：Google 版（Play Console）**（2182／4000）
 
 ```text
-구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 구구단 연습 게임입니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
+구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 암산 속도 게임입니다. 구구단과 20까지의 덧셈·뺄셈을 연습합니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
 
 제작자의 말
 저는 세 아이의 아빠이고, 그중 한 아이가 초등학교 3학년입니다.
@@ -496,16 +496,16 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 欄位 | 字數／上限 | 內容 |
 |---|---|---|
 | 名稱（Apple Name／Google 標題） | 29／30 | Escuadrón Meteoro: Tablas 9×9 |
-| 副標題（Apple Subtitle） | 24／30 | Multiplica, suma y resta |
+| 副標題（Apple Subtitle） | 25／30 | Cálculo mental más rápido |
 | 宣傳文字（Apple Promotional Text） | 166／170 | Entrena el cálculo mental rápido: tablas de multiplicar, sumas y restas hasta 20. Lo que falla o tarda más vuelve más seguido. Cinco juegos, sin anuncios ni conexión. |
 | 簡短說明（Google Short description） | 77／80 | Derriba meteoros y enciende el mapa estelar. Domina las tablas. Sin anuncios. |
-| 關鍵字（Apple Keywords） | 95／100 | multiplicar,matemáticas,niños,práctica,segundo grado,tercer grado,aprender,escuela,sumas,restas |
-| 新功能（What's New） | 245／4000 | 1.4: Practica sumas y restas hasta 20, con trucos de hacer 10 y dobles cuando fallas. Cuida a tu mascota y cambia polvo estelar por medallas. Los cuatro juegos de pago se pueden probar 3 veces cada uno. Cómo jugar ahora tiene una versión simple. |
+| 關鍵字（Apple Keywords） | 100／100 | multiplicar,tablas,cálculo mental,matemáticas,niños,práctica,segundo grado,tercer grado,sumas,restas |
+| 新功能（What's New） | 257／4000 | 1.5: Ahora en coreano y español. La cuerda del tira y afloja tiene dos colores y una estrella que brilla y gira. Los adultos pueden calificar la app desde «Para adultos» en Ajustes. Se corrigió que la tarjeta de ajustes se deslizara hacia los lados en iPad. |
 
-**完整說明：Apple 版（App Store Connect）**（3967／4000）
+**完整說明：Apple 版（App Store Connect）**（3983／4000）
 
 ```text
-Escuadrón Meteoro 9×9 es un juego para practicar las tablas de multiplicar, para niños de 2.º a 3.º grado, aproximadamente. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
+Escuadrón Meteoro 9×9 es un juego de cálculo mental rápido para niños de 2.º y 3.º grado: tablas de multiplicar, y sumas y restas hasta 20. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
 
 UNA NOTA DEL AUTOR
 Soy papá de tres, y uno de mis hijos está en tercer grado.
@@ -545,10 +545,10 @@ Política de privacidad: https://jiujiu.sanbaofang.com/privacy/es.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3966／4000）
+**完整說明：Google 版（Play Console）**（3982／4000）
 
 ```text
-Escuadrón Meteoro 9×9 es un juego para practicar las tablas de multiplicar, para niños de 2.º a 3.º grado, aproximadamente. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
+Escuadrón Meteoro 9×9 es un juego de cálculo mental rápido para niños de 2.º y 3.º grado: tablas de multiplicar, y sumas y restas hasta 20. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
 
 UNA NOTA DEL AUTOR
 Soy papá de tres, y uno de mis hijos está en tercer grado.

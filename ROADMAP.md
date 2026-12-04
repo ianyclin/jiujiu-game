@@ -19,16 +19,15 @@
   3. 範本 repo（家長關卡、語言切換、截圖腳本、隱私權頁）等第三個 App 開工時再做。
   - Ian 另外建了「App 開發」專案（2026-11-27），能直接開工作改各 repo、開 PR。九九 iOS 1.4 的審查留在「九九流星隊上架」session；審查以外的事（含九九之後改程式）都可以在專案裡做。
 - **下一版（1.4.1 或 1.5）**：
-  - repo 的 iOS build 號改成 9 以上（`CURRENT_PROJECT_VERSION`，送審的 1.4 是 8，只在 Xcode 改過）。
   - 商店文案主打「練心算速度」（Ian 2026-12-03）：宣傳文字已改（不用送審）；下一版一起改英、日、韓、西的副標題、關鍵字（例如 mental math）、描述第一段。
   - **1.5 一起送**（Ian 2026-12-03 定；2026-12-04 Ian 說「整理打包，之後更新 1.5」，進度停在這裡）：
     - ✅ 新截圖：十張（流星、錯題魔王、主選單、星圖、炸彈、幽靈、拔河、哪個大、寵物、加減星圖），每張上面大字＋小字（`store/listing.json` 的 `shots`，五語），說明字用遊戲的圓體（`tools/make-caption-fonts.py` 切 `store/fonts/cap-*.woff2`，內嵌 data:）。Apple 五種尺寸 × 五語已產生在 `store/screenshots/apple-*`（PR #109）。
     - ✅ 商店頁列出韓文、西班牙文：App 裡宣告 ko、es（Info.plist、`ko.lproj`／`es.lproj`、Android `values-ko`／`values-es`）。1.5 的 TestFlight 出來後請 Ian 看手機桌面上的名字。
     - ✅ iPad Pro 10.5 設定卡會左右滑：`.card` 加 `overflow-x:hidden;touch-action:pan-y`（Chromium 量不到左右溢出，沒在真的 iPad 驗證；1.5 TestFlight 請 Ian 再試）。另外發現平板的 `.card{max-width:480px}` 被後面的 400px 蓋掉，還沒修。
     - ✅ 預覽影片（App Preview，886×1920、28 秒）：五種語言都在 `store/preview/<語言>/preview-886x1920.mp4`（中文 Ian 2026-12-04 看過說可以）。重錄：`node tools/store-preview.cjs --lang …`（字幕在 `listing.json` 的 `preview`；改了字要先跑 `tools/make-caption-fonts.py`；每種約 5 分鐘）。上傳到 App Store Connect 6.9 吋 iPhone 的「App 預覽」。
-    - ○ 評價：不用系統自動跳出的評分視窗（要多一個外掛、拿手機的多半是孩子），只放設定家長區一列「幫我們評分」（Ian 2026-12-04：不放購買完成卡），走家長關卡（簡單的）；字寫「評分」，不寫「給五星」，開 `https://apps.apple.com/app/id6833805364?action=write-review`。字串五語都要加。
-    - ○ 副標題、關鍵字、描述第一段改主打心算速度（`store/listing.json` 五語，跑 `python3 tools/make-listing.py`）。
-    - ○ 發版：版本號 1.5（`about.ver` 五語、`package.json`、`build.gradle`、`MARKETING_VERSION`）、build 號 9 以上、`npm run sync`、遊戲說明與 CLAUDE.md 跟著改；送審前 3 週送「強化版 App」精選推選。
+    - ✅ 評價：不用系統自動跳出的評分視窗（要多一個外掛、拿手機的多半是孩子），只放設定家長區一列「幫我們評分」（Ian 2026-12-04：不放購買完成卡），走家長關卡（簡單的）；字寫「評分」，不寫「給五星」，開 `https://apps.apple.com/app/id6833805364?action=write-review`。字串五語都要加。
+    - ✅ 副標題、關鍵字、描述第一段改主打心算速度；「新功能」寫好了（`store/listing.json` 五語，跑 `python3 tools/make-listing.py`）。
+    - ✅ 發版準備：版本號 1.5（`about.ver` 五語、`package.json`、`build.gradle`、`MARKETING_VERSION`）、build 號 9、CLAUDE.md 已改。剩 Ian 在 Mac 上做：拉最新 main、`npm run sync`、Xcode Archive 上傳、App Store Connect 填 1.5（截圖、預覽影片、副標題、關鍵字、描述、新功能照 `docs/store-listing.md`）；想上精選的話送審前 3 週送「強化版 App」推選。
   - 已合併待發：拔河繩子左右兩色、星星發光轉圈（#104），商店的拔河截圖要重截。
   - 候選：寵物當砲手（見下）、簡體中文商店頁（新加坡、馬來西亞；只加商店頁不用改程式）。
   - iPhone Duo 截圖：2027 年 4 月起送審要附（外 1398×2034、內 2007×2853）。
