@@ -147,7 +147,37 @@
         "Beat the Mistake Boss",
         "Built from the facts you miss, plus power-ups and missiles"
       ]
-    }
+    },
+    "preview": [
+      [
+        "meteor",
+        "Type the answer, blast the meteor"
+      ],
+      [
+        "drop",
+        "Grab power-ups"
+      ],
+      [
+        "boss",
+        "Beat the Mistake Boss"
+      ],
+      [
+        "bomb",
+        "Find multiples, defuse the bomb"
+      ],
+      [
+        "versus",
+        "Tug of war with a grown-up or robot"
+      ],
+      [
+        "map",
+        "Stars light up when right and fast"
+      ],
+      [
+        "pet",
+        "Earn stardust, raise a pet"
+      ]
+    ]
   },
   "en-GB": {
     "name": "9×9 Meteor Squad: Times Tables",
@@ -225,7 +255,37 @@
         "まちがいボスをたおせ",
         "よくまちがえる問題がボスに。宝箱やミサイルも"
       ]
-    }
+    },
+    "preview": [
+      [
+        "meteor",
+        "答えを入れて流れ星をうち落とせ"
+      ],
+      [
+        "drop",
+        "宝箱のアイテムを集めよう"
+      ],
+      [
+        "boss",
+        "まちがいボスをたおせ"
+      ],
+      [
+        "bomb",
+        "倍数を見つけてばくだん解除"
+      ],
+      [
+        "versus",
+        "大人やロボットと綱引き"
+      ],
+      [
+        "map",
+        "正しく速いと星が光る"
+      ],
+      [
+        "pet",
+        "星くずをためてペットを育てる"
+      ]
+    ]
   },
   "ko": {
     "name": "구구 유성대: 구구단 연습 게임",
@@ -285,7 +345,37 @@
         "오답 보스를 물리쳐요",
         "자주 틀린 문제가 보스로! 보물상자와 미사일도"
       ]
-    }
+    },
+    "preview": [
+      [
+        "meteor",
+        "답을 입력해 별똥별을 맞혀요"
+      ],
+      [
+        "drop",
+        "보물상자 아이템을 모아요"
+      ],
+      [
+        "boss",
+        "오답 보스를 물리쳐요"
+      ],
+      [
+        "bomb",
+        "배수를 찾아 폭탄 해체"
+      ],
+      [
+        "versus",
+        "어른이나 로봇과 줄다리기"
+      ],
+      [
+        "map",
+        "맞고 빨라야 별이 켜져요"
+      ],
+      [
+        "pet",
+        "별가루로 펫을 키워요"
+      ]
+    ]
   },
   "es": {
     "name": "Escuadrón Meteoro: Tablas 9×9",
@@ -345,6 +435,36 @@
         "Vence al Jefe de Errores",
         "Hecho de las operaciones que fallas, con cofres y misiles"
       ]
-    }
+    },
+    "preview": [
+      [
+        "meteor",
+        "Escribe la respuesta y derriba el meteorito"
+      ],
+      [
+        "drop",
+        "Atrapa los cofres de poder"
+      ],
+      [
+        "boss",
+        "Vence al Jefe de Errores"
+      ],
+      [
+        "bomb",
+        "Encuentra múltiplos, desactiva la bomba"
+      ],
+      [
+        "versus",
+        "Tira y afloja con un adulto o un robot"
+      ],
+      [
+        "map",
+        "La estrella brilla si es correcta y rápida"
+      ],
+      [
+        "pet",
+        "Gana polvo de estrellas y cuida tu mascota"
+      ]
+    ]
   }
 }
