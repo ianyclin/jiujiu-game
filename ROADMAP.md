@@ -26,7 +26,7 @@
     - ✅ 商店頁列出韓文、西班牙文：App 裡宣告 ko、es（Info.plist、`ko.lproj`／`es.lproj`、Android `values-ko`／`values-es`）。1.5 的 TestFlight 出來後請 Ian 看手機桌面上的名字。
     - ✅ iPad Pro 10.5 設定卡會左右滑：`.card` 加 `overflow-x:hidden;touch-action:pan-y`（Chromium 量不到左右溢出，沒在真的 iPad 驗證；1.5 TestFlight 請 Ian 再試）。另外發現平板的 `.card{max-width:480px}` 被後面的 400px 蓋掉，還沒修。
     - 🟡 預覽影片（App Preview，886×1920、28 秒）：`node tools/store-preview.cjs --lang zh-Hant`（流星 7 秒、寶箱 4、魔王 6、炸彈、拔河、星圖、寵物；字幕在畫面下方、錄遊戲自己的音樂與音效）。中文版 v2 給 Ian 看了、**還沒回覆**（請他聽背景音樂會不會太小聲）。Ian 說好之後：在 `listing.json` 的 en、ja、ko、es 加 `preview`（照 zh-Hant 的七段），重跑 `python3 tools/make-caption-fonts.py`，再跑 `--lang en,ja,ko,es`（每種約 5 分鐘，流星機器人偶爾會輸，腳本會自己重錄 3 次）。
-    - ○ 評價：不用系統自動跳出的評分視窗（要多一個外掛、拿手機的多半是孩子），改成購買卡買完後一顆「幫我們評分」＋設定家長區一列，都走家長關卡（簡單的），開 `https://apps.apple.com/app/id6833805364?action=write-review`。字串五語都要加。
+    - ○ 評價：不用系統自動跳出的評分視窗（要多一個外掛、拿手機的多半是孩子），只放設定家長區一列「幫我們評分」（Ian 2026-12-04：不放購買完成卡），走家長關卡（簡單的）；字寫「評分」，不寫「給五星」，開 `https://apps.apple.com/app/id6833805364?action=write-review`。字串五語都要加。
     - ○ 副標題、關鍵字、描述第一段改主打心算速度（`store/listing.json` 五語，跑 `python3 tools/make-listing.py`）。
     - ○ 發版：版本號 1.5（`about.ver` 五語、`package.json`、`build.gradle`、`MARKETING_VERSION`）、build 號 9 以上、`npm run sync`、遊戲說明與 CLAUDE.md 跟著改；送審前 3 週送「強化版 App」精選推選。
   - 已合併待發：拔河繩子左右兩色、星星發光轉圈（#104），商店的拔河截圖要重截。
