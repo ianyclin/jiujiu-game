@@ -72,7 +72,7 @@ function seed(lang, name) {
     save: {
       facts, retest: [],
       bests: { std: { meteor: 1840, sudden: 920, ghost, cmpT: 27800, bomb: 58200, ghostLoss: 0 } },
-      set: { what: name === 'addmap' || name === 'cmp' ? 'add' : 'mul', sound: false, music: false, sudden: false, seqLabel: true, tables: [1, 2, 3, 4, 5, 6, 7, 8, 9], lang },
+      set: { what: name === 'addmap' || name === 'cmp' ? 'add' : 'mul', sound: !!process.env.JJ_SOUND, music: !!process.env.JJ_SOUND,   /* 預覽影片要錄聲音 */ sudden: false, seqLabel: true, tables: [1, 2, 3, 4, 5, 6, 7, 8, 9], lang },
       daily: { date: '', tasks: [], badges: 15, streak: 4, lastDone: '', starBase: 40, ans: 38, wrong: 3, log: {} },
       pet: { kind: 'cute', name: LANGS[lang].pet, dust: 126, fed: 380, wear: { head: 'star', face: 'glasses', neck: 'bowtie', side: 'balloon', back: '' }, released: [], sent: 0 },
     },
@@ -89,7 +89,7 @@ function serve() {   // 小型靜態伺服器：不用 file://（字型與 local
   return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
 }
 
-async function newPage(browser, dev, lang, base, name, plat, extra) {   // extra：另外的 context 設定（預覽影片用 recordVideo）
+async function newPage(browser, dev, lang, base, name, plat, extra, init) {   // init：要在遊戲載入前先跑的程式（預覽影片錄聲音用）   // extra：另外的 context 設定（預覽影片用 recordVideo）
   const ctx = await browser.newContext({ viewport: { width: dev.w, height: dev.h }, deviceScaleFactor: dev.s, isMobile: dev.mobile, hasTouch: true, reducedMotion: 'no-preference', ...(extra || {}) });
   const page = await ctx.newPage(); const sd = seed(lang, name);
   if (name === 'menu') await page.addInitScript(([pl]) => {   // App 模式：付費遊戲顯示「免費試玩 N 次」（幽靈已經試玩過 1 次）
@@ -104,6 +104,7 @@ async function newPage(browser, dev, lang, base, name, plat, extra) {   // extra
     localStorage.setItem('jiujiu-meteor-v1', JSON.stringify(sd.save));
     let s = 20261013; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // 固定亂數：流星位置、星空、走動的寵物每次一樣
   }, [sd]);
+  if (init) await page.addInitScript(init);
   await page.goto(base + '/index.html'); await page.waitForTimeout(1200);
   await page.evaluate(() => document.fonts && document.fonts.ready);
   return { ctx, page };
