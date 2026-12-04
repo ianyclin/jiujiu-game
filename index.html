@@ -106,6 +106,7 @@ html{overflow-x:hidden}   /* 流星的波數橫幅放大時不撐出橫向捲動
 .m-tag{position:absolute;top:-10px;left:16px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:900;line-height:17px;background:#1d3555;color:var(--sun);border:1px solid rgba(255,210,63,.35);pointer-events:none;white-space:nowrap}   /* 練什麼的小標籤：跟試玩牌子一樣騎在卡片上緣，不佔高度，矮螢幕藏了說明也看得到 */
 .mode .m-lock svg{width:14px;height:14px;grid-row:auto}
 html:not(.app) .app-only{display:none!important}
+html:not(.ios) .ios-only{display:none!important}   /* 評分：只有 iPhone／iPad 的 App（Android 沒上架、網頁版沒有商店頁可評） */
 html.app .web-only,html.droidweb .web-only{display:none!important}
 /* 網頁版提醒卡：App 上架、搬紀錄、優惠碼（給大人看） */
 .web-steps{margin:4px 0 10px;padding-left:1.5em;text-align:left;line-height:1.45;font-size:15px}
@@ -512,7 +513,7 @@ html,body{overscroll-behavior:none}
 
 /* ---------- 覆蓋層 ---------- */
 .overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(4,9,18,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.card{width:100%;max-width:400px;background:linear-gradient(180deg,#152a45,#0e1d31);border:1px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;text-align:center;max-height:100%;overflow-y:auto}
+.card{width:100%;max-width:400px;background:linear-gradient(180deg,#152a45,#0e1d31);border:1px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;text-align:center;max-height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}   /* iPad Pro 10.5 的設定卡可以被左右拖（Ian 2026-12-03 回報）：只准上下捲 */
 .card h3{margin:0;font-size:24px;font-weight:900}
 .card p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
 .btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:18px;cursor:pointer;background:var(--sun);color:#2a1d00;box-shadow:0 5px 0 #a87a00;transition:transform .06s,box-shadow .06s}
@@ -1112,6 +1113,7 @@ html,body{overscroll-behavior:none}
       <h4 class="set-h" data-t="set.parents"></h4>
       <div class="setlist">
         <div class="setrow app-only"><div><b data-t="set.unlock"></b><small id="set-unlockD"></small></div><button class="link-btn" type="button" id="set-unlock" data-t="set.unlockGo"></button></div>
+        <div class="setrow ios-only"><div><b data-t="set.rate"></b><small data-t="set.rateD"></small></div><button class="link-btn" type="button" id="go-rate" data-t="set.rateGo"></button></div>
         <div class="setrow web-only"><div><b data-t="set.web"></b><small data-t="set.webD"></small></div><button class="link-btn" type="button" id="go-web" data-t="set.webGo"></button></div>
         <div class="setrow"><div><b data-t="set.backup"></b><small data-t="set.backupD"></small></div><button class="link-btn" type="button" id="go-backup" data-t="set.backupGo"></button></div>
         <div class="setrow" id="set-petrow"><div><b data-t="set.pet"></b><small data-t="set.petD"></small></div><button class="link-btn" type="button" id="go-petdel" data-t="set.petGo"></button></div>
@@ -1335,7 +1337,7 @@ const STR = {
     'about.author': '作者：<a href="#" class="about-fb">指數三寶飯</a>（就是一個三寶爸）。',
     privacy: '隱私權政策', 'about.priv': '<a href="#" class="about-priv">隱私權政策</a>：我們不收集任何資料（要大人解一題才會打開）。',
     'about.credits': '寵物與配件插畫由 AI 生成。字型是 Chiron GoRound TC、Zen Maru Gothic 與 Lilita One（SIL 開源字型授權），跟遊戲放在一起，不會連到外面。音樂和音效都是程式即時合成的。',
-    'about.ver': '版本 1.4。© 2026 指數三寶飯 保留所有權利。', 'about.ded': '獻給一直支持我的老婆和三個寶貝', 'about.env': '　畫面 {w}×{h}，畫布 {cw}×{ch} @{d}',
+    'about.ver': '版本 1.5。© 2026 指數三寶飯 保留所有權利。', 'about.ded': '獻給一直支持我的老婆和三個寶貝', 'about.env': '　畫面 {w}×{h}，畫布 {cw}×{ch} @{d}',
     'gate.title': '請大人來一下', 'gate.why': '要打開外面的網頁，請大人先回答這一題。', 'gate.go': '前往', 'gate.ok': '答對了！', 'gate.wait': '答錯太多次了，30 秒後再試。', 'gate.no': '不對喔，換一題',
     rotate: '請把手機轉直',
     // 遊戲說明（每段是一串 <li>）
@@ -1363,7 +1365,7 @@ const STR = {
     'buy.thanks': '你的支持，讓作者能繼續做新的練習遊戲。謝謝！', 'buy.go': '購買 {p}', 'buy.goNoP': '購買', 'buy.restore': '恢復購買', 'buy.code': '使用優惠碼', 'buy.later': '之後再說',
     'buy.codeAnd': '按「購買」後，在 Google Play 付款畫面點付款方式，選「兌換代碼」輸入優惠碼。', 'buy.wait': '跟商店連線中…', 'buy.done': '解鎖了！四個遊戲都可以一直玩囉！', 'buy.owned': '已經解鎖了，謝謝你的支持！',
     'buy.noProd': '現在讀不到商店的商品，請稍後再試。', 'buy.codeOld': '這台裝置不能在 App 裡兌換，請到 App Store 的帳號頁面兌換代碼。', 'buy.pending': '付款還在處理中，完成後就會解鎖。', 'buy.fail': '購買沒有完成，可以再試一次。', 'buy.none': '這個帳號沒有找到購買紀錄。', 'buy.offline': '連不上商店，等一下再試。',
-    'set.unlock': '解鎖全部遊戲', 'set.unlockD': '流星防衛戰免費，另外四個遊戲一次購買解鎖（要請大人）', 'set.unlockOk': '四個遊戲都解鎖了', 'set.unlockGo': '看看',
+    'set.unlock': '解鎖全部遊戲', 'set.unlockD': '流星防衛戰免費，另外四個遊戲一次購買解鎖（要請大人）', 'set.unlockOk': '四個遊戲都解鎖了', 'set.unlockGo': '看看', 'set.rate': '幫我們評分', 'set.rateD': '在 App Store 寫下評分和心得（要請大人）', 'set.rateGo': '去評分',
     'help.unlockT': '解鎖遊戲', 'help.unlock': '<li>{m}、星圖、寵物和每日任務，都可以一直玩。</li><li>另外四個遊戲，<b>每一種都可以免費玩 3 次</b>。之後要不要解鎖，由大人決定。</li><li>還沒解鎖時，每日任務只會出你玩得到的遊戲。</li>',
     'about.buyT': '費用', 'about.storeI': 'App Store', 'about.storeA': 'Google Play', 'about.storeW': 'App Store／Google Play', 'about.buyL': '<li>{m}、星圖、寵物與每日任務免費；另外四個遊戲各可試玩 3 次，在「設定 → 家長區」<b>一次購買</b>就全部解鎖（不是訂閱），這台裝置的每個玩家都能玩。</li><li>付款由 {s} 處理，我們收不到任何付款或帳號資料。購買和優惠碼都要先請大人解一題。</li>',
     'bk.again': '可以了，再按一次「{b}」。', 'bk.exWhy': '要把紀錄傳到 App 外面，請大人先回答這一題。', 'bk.why': '匯入會取代這台裝置上所有人的紀錄，請大人先回答這一題。', 'bk.title': '備份紀錄',
@@ -1488,7 +1490,7 @@ const STR = {
     'about.author': 'Made by <a href="#" class="about-fb">指數三寶飯</a> (a dad of three).',
     privacy: 'Privacy Policy', 'about.priv': '<a href="#" class="about-priv">Privacy Policy</a>: we collect no data at all (a grown-up solves a problem first to open it).',
     'about.credits': 'Pet and outfit art is AI-generated. Fonts are Chiron GoRound TC, Zen Maru Gothic and Lilita One (SIL Open Font License), bundled with the game, so nothing loads from outside. Music and sound effects are synthesized live in code.',
-    'about.ver': 'Version 1.4. © 2026 指數三寶飯. All rights reserved.', 'about.ded': 'For my wife and our three kids, who always cheer me on.', 'about.env': '  Screen {w}×{h}, canvas {cw}×{ch} @{d}',
+    'about.ver': 'Version 1.5. © 2026 指數三寶飯. All rights reserved.', 'about.ded': 'For my wife and our three kids, who always cheer me on.', 'about.env': '  Screen {w}×{h}, canvas {cw}×{ch} @{d}',
     'gate.title': 'Grown-up check', 'gate.why': 'To open an outside web page, a grown-up needs to answer this first.', 'gate.go': 'Open', 'gate.ok': 'Correct!', 'gate.wait': 'Too many tries. Wait 30 seconds and try again.', 'gate.no': 'Not quite. Try a new one.',
     rotate: 'Please turn your phone upright',
     'help.simple': 'Simple', 'help.full': 'Full', 'hs.meteor': '<li>Each meteor has a math problem. Type the answer to zap it.</li><li>Wrong answer? The meteor shows the answer. Type it in. A meteor that hits the town costs 1 heart. No hearts left, game over.</li><li>Every 5 waves a <b>boss</b> comes. Get it right on the first try to hit it.</li>', 'hs.ghost': '<li>Answer 20 problems and race <b>the fastest you</b>.</li><li>Finish first for a new record!</li>', 'hs.versus': '<li>Two players face each other. Each right answer pulls the star one step toward you.</li><li>Pull it all the way to win. No one to play with? Pick the <b>Robot</b>.</li>', 'hs.cmp': '<li>You see three problems. Tap the one with the <b>biggest</b> answer, or the <b>smallest</b>, as asked.</li><li>A round is 10 questions. Get all 10 right to save your time.</li>', 'hs.bomb': '<li>If the bomb says 7, tap every answer in the 7 times table. With + and −, tap the <b>problems that equal the number</b>.</li><li>A wrong tap or a burned-out fuse makes it explode. Defuse all 5 bombs to win!</li>', 'hs.other': '<li><b>Star Map</b>: problems you answer right and fast light up as stars.</li><li><b>Pet</b>: right answers give stardust. Feed it to your pet and it grows.</li><li><b>Daily missions</b>: 3 a day. Finish all 3 for a badge.</li>',
@@ -1515,7 +1517,7 @@ const STR = {
     'buy.thanks': 'Your support helps the author keep making new practice games. Thank you!', 'buy.go': 'Buy for {p}', 'buy.goNoP': 'Buy', 'buy.restore': 'Restore purchase', 'buy.code': 'Use a promo code', 'buy.later': 'Not now',
     'buy.codeAnd': 'Tap "Buy", then on the Google Play payment screen tap the payment method and choose "Redeem code".', 'buy.wait': 'Talking to the store…', 'buy.done': 'Unlocked! Play all four games anytime!', 'buy.owned': 'All unlocked. Thank you for your support!',
     'buy.noProd': "The store item isn't available right now. Please try again later.", 'buy.codeOld': "This device can't redeem codes in the app. Please redeem it from your account page in the App Store.", 'buy.pending': 'The payment is still processing. The games unlock when it goes through.', 'buy.fail': 'The purchase did not go through. You can try again.', 'buy.none': 'No purchase found for this account.', 'buy.offline': 'Cannot reach the store. Try again later.',
-    'set.unlock': 'Unlock all games', 'set.unlockD': 'Meteor Defense is free. One purchase unlocks the other four (ask a grown-up)', 'set.unlockOk': 'All four games are unlocked', 'set.unlockGo': 'View',
+    'set.unlock': 'Unlock all games', 'set.unlockD': 'Meteor Defense is free. One purchase unlocks the other four (ask a grown-up)', 'set.unlockOk': 'All four games are unlocked', 'set.unlockGo': 'View', 'set.rate': 'Rate this app', 'set.rateD': 'Leave a rating or review on the App Store (ask a grown-up)', 'set.rateGo': 'Rate',
     'help.unlockT': 'Unlocking games', 'help.unlock': '<li>{m}, the Star Map, your pet and daily missions are always free.</li><li>You can <b>try each of the other four games 3 times for free</b>. After that, unlocking them is up to a grown-up.</li><li>Until then, daily missions only use games you can play.</li>',
     'about.buyT': 'Price', 'about.storeI': 'the App Store', 'about.storeA': 'Google Play', 'about.storeW': 'the App Store / Google Play', 'about.buyL': '<li>{m}, the Star Map, pets and daily missions are free. Each of the other four games can be tried 3 times, and <b>one purchase</b> in Settings → For grown-ups unlocks them all (not a subscription) for every player on this device.</li><li>Payment is handled by {s}. We never receive any payment or account details. Buying and promo codes are behind a grown-up check.</li>',
     'bk.again': 'OK. Tap “{b}” again.', 'bk.exWhy': 'To send records out of the app, a grown-up needs to answer this first.', 'bk.why': 'Importing replaces every player\'s records on this device. A grown-up needs to answer this first.', 'bk.title': 'Back up records',
@@ -1639,7 +1641,7 @@ const STR = {
     'about.author': '作者：<a href="#" class="about-fb">指數三寶飯</a>（3人の子のパパです）。',
     privacy: 'プライバシーポリシー', 'about.priv': '<a href="#" class="about-priv">プライバシーポリシー</a>：データはいっさい集めません（大人が問題を1問解くと開きます）。',
     'about.credits': 'ペットときせかえのイラストはAIで生成しています。フォントは Zen Maru Gothic、Chiron GoRound TC、Lilita One（SIL Open Font License）で、ゲームといっしょに配布しているため外部には接続しません。音楽と効果音はプログラムでリアルタイムに合成しています。',
-    'about.ver': 'バージョン 1.4。© 2026 指數三寶飯 All rights reserved.', 'about.ded': 'いつも応援してくれる妻と、<br>3人の子どもたちへ', 'about.env': '　画面 {w}×{h}、キャンバス {cw}×{ch} @{d}',
+    'about.ver': 'バージョン 1.5。© 2026 指數三寶飯 All rights reserved.', 'about.ded': 'いつも応援してくれる妻と、<br>3人の子どもたちへ', 'about.env': '　画面 {w}×{h}、キャンバス {cw}×{ch} @{d}',
     'gate.title': 'おうちの人をよんでね', 'gate.why': '外部のウェブページを開くには、大人の方がこの問題に答えてください。', 'gate.go': 'ひらく', 'gate.ok': '正解です！', 'gate.wait': 'まちがいが多いので、30秒たってからもう一度どうぞ。', 'gate.no': 'ちがいます。べつの問題をどうぞ',
     rotate: 'スマホをたてにしてね',
     'help.simple': 'かんたん', 'help.full': 'くわしく', 'hs.meteor': '<li>流星に計算の問題がのっているよ。答えを打つと、うちおとせるよ。</li><li>まちがえると答えが出るから、そのまま打ってね。流星が町に落ちるとハートが1つへって、なくなったらおしまい。</li><li>5ウェーブごとに<b>ボス</b>が来るよ。1回で正かいすると、こうげきできるよ。</li>', 'hs.ghost': '<li>20問で、<b>いちばん速いきみ</b>ときょうそうするよ。</li><li>先に答えおわったら、新記ろく！</li>', 'hs.versus': '<li>2人でむかい合って、早く答えよう。正かいすると星を1マス引っぱれるよ。</li><li>さいごまで引っぱったら勝ち。あいてがいないときは<b>ロボット</b>をえらんでね。</li>', 'hs.cmp': '<li>3つの式から、答えが<b>いちばん大きい</b>もの（または<b>いちばん小さい</b>もの）をタップしよう。</li><li>1回10問。ぜんぶ正かいすると、タイムが記ろくされるよ。</li>', 'hs.bomb': '<li>ばくだんに「7」と書いてあったら、7のだんの答えをぜんぶタップ。たし算・ひき算のときは、<b>答えがその数になる式</b>をタップ。</li><li>まちがえたり、どうか線がもえつきたりすると、ばくはつ！5こぜんぶかいじょできたらクリア！</li>', 'hs.other': '<li><b>星マップ</b>：速く正かいできた問題が、星になって光るよ。</li><li><b>ペット</b>：正かいすると星くずがもらえるよ。あげると大きくなるよ。</li><li><b>毎日のミッション</b>：毎日3つ。ぜんぶクリアでバッジ1こ。</li>',
@@ -1666,7 +1668,7 @@ const STR = {
     'buy.thanks': 'ご支援が、新しい練習ゲームづくりの力になります。ありがとうございます！', 'buy.go': '{p}で購入', 'buy.goNoP': '購入', 'buy.restore': '購入を復元', 'buy.code': 'コードを使う', 'buy.later': 'あとで',
     'buy.codeAnd': '「購入」をタップし、Google Play の支払い画面で支払い方法をタップして「コードを利用」を選んでください。', 'buy.wait': 'ストアに接続中…', 'buy.done': 'ひらいたよ！4つのゲームがいつでもあそべるよ！', 'buy.owned': '解除済みです。ご支援ありがとうございます！',
     'buy.noProd': 'いまストアの商品を読み込めません。しばらくしてからお試しください。', 'buy.codeOld': 'この端末ではアプリ内でコードを使えません。App Store のアカウントページから引き換えてください。', 'buy.pending': 'お支払いを処理中です。完了するとゲームが解除されます。', 'buy.fail': '購入が完了しませんでした。もう一度お試しください。', 'buy.none': 'このアカウントの購入履歴が見つかりません。', 'buy.offline': 'ストアに接続できません。しばらくしてからお試しください。',
-    'set.unlock': 'ぜんぶのゲームをひらく', 'set.unlockD': '流星ディフェンスはむりょう。ほかの4つは1回の購入でひらくよ（大人の人にきいてね）', 'set.unlockOk': '4つのゲームがぜんぶあそべるよ', 'set.unlockGo': 'みる',
+    'set.unlock': 'ぜんぶのゲームをひらく', 'set.unlockD': '流星ディフェンスはむりょう。ほかの4つは1回の購入でひらくよ（大人の人にきいてね）', 'set.unlockOk': '4つのゲームがぜんぶあそべるよ', 'set.unlockGo': 'みる', 'set.rate': 'アプリを評価する', 'set.rateD': 'App Storeで評価やレビューを書く（大人の方へ）', 'set.rateGo': '評価する',
     'help.unlockT': 'ゲームをひらく', 'help.unlock': '<li>{m}、星マップ、ペット、毎日のミッションは、いつでもあそべるよ。</li><li>ほかの4つのゲームは、<b>3回ずつただであそべる</b>よ。そのあとどうするかは、おうちの人がきめるよ。</li><li>ひらくまでは、毎日のミッションはあそべるゲームからだけ出るよ。</li>',
     'about.buyT': '料金', 'about.storeI': 'App Store', 'about.storeA': 'Google Play', 'about.storeW': 'App Store／Google Play', 'about.buyL': '<li>{m}・星マップ・ペット・毎日のミッションは無料です。ほかの4つのゲームはそれぞれ3回お試しでき、「設定 → おうちの人むけ」で<b>1回購入</b>するとすべて解除されます（サブスクリプションではありません）。この端末のすべてのプレイヤーが遊べます。</li><li>お支払いは {s} が行い、支払い情報やアカウント情報が私たちに届くことはありません。購入とコードの入力には、大人向けの確認問題があります。</li>',
     'bk.again': 'OK です。もう一度「{b}」をおしてください。', 'bk.exWhy': '記録をアプリの外に送るには、大人の方がこの問題に答えてください。', 'bk.why': '読み込むと、この端末の全員の記録が置き換わります。大人の方がこの問題に答えてください。', 'bk.title': '記録のバックアップ',
@@ -1791,7 +1793,7 @@ const STR = {
     'about.author': '<a href="#" class="about-fb">指數三寶飯</a>(세 아이의 아빠)가 만들었습니다.',
     privacy: '개인정보 처리방침', 'about.priv': '<a href="#" class="about-priv">개인정보 처리방침</a>: 어떤 데이터도 수집하지 않습니다(열려면 어른이 먼저 문제를 풉니다).',
     'about.credits': '펫과 꾸미기 그림은 AI로 만들었습니다. 글꼴은 Chiron GoRound TC, Zen Maru Gothic, Lilita One(SIL Open Font License)이며 게임 안에 들어 있어 외부에서 아무것도 불러오지 않습니다. 음악과 효과음은 코드로 실시간 합성합니다.',
-    'about.ver': '버전 1.4. © 2026 指數三寶飯. All rights reserved.', 'about.ded': '언제나 응원해 주는 아내와 세 아이에게.', 'about.env': '  화면 {w}×{h}, 캔버스 {cw}×{ch} @{d}',
+    'about.ver': '버전 1.5. © 2026 指數三寶飯. All rights reserved.', 'about.ded': '언제나 응원해 주는 아내와 세 아이에게.', 'about.env': '  화면 {w}×{h}, 캔버스 {cw}×{ch} @{d}',
     'gate.title': '어른 확인', 'gate.why': '바깥 웹페이지를 열려면 먼저 어른이 이 문제를 풀어 주세요.', 'gate.go': '열기', 'gate.ok': '정답입니다!', 'gate.wait': '너무 많이 틀렸습니다. 30초 후에 다시 해 주세요.', 'gate.no': '틀렸습니다. 새 문제를 풀어 주세요.',
     rotate: '휴대폰을 세로로 돌려 주세요',
     'help.simple': '간단히', 'help.full': '자세히', 'hs.meteor': '<li>유성마다 문제가 있어요. 답을 입력하면 유성을 쏴서 떨어뜨려요.</li><li>틀리면 유성에 답이 보여요. 그대로 입력해요. 유성이 마을에 떨어지면 하트 1개가 줄어요. 하트가 없으면 끝나요.</li><li>5웨이브마다 <b>보스</b>가 와요. 한 번에 맞혀야 공격이 돼요.</li>', 'hs.ghost': '<li>20문제를 풀며 <b>가장 빨랐던 나</b>와 경주해요.</li><li>먼저 들어오면 신기록!</li>', 'hs.versus': '<li>두 사람이 마주 보고 해요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요.</li><li>끝까지 당기면 이겨요. 같이 할 사람이 없으면 <b>로봇</b>을 골라요.</li>', 'hs.cmp': '<li>문제 3개가 나와요. 묻는 대로 답이 <b>가장 큰</b> 것이나 <b>가장 작은</b> 것을 눌러요.</li><li>한 판은 10문제예요. 10개 다 맞히면 시간이 기록돼요.</li>', 'hs.bomb': '<li>폭탄에 7이 있으면 7단의 답을 모두 눌러요. 덧셈·뺄셈일 때는 <b>그 수가 되는 식</b>을 눌러요.</li><li>잘못 누르거나 심지가 다 타면 펑! 폭탄 5개를 모두 해체하면 성공!</li>', 'hs.other': '<li><b>별 지도</b>: 빠르고 정확하게 맞힌 문제가 별로 켜져요.</li><li><b>펫</b>: 맞히면 별가루가 생겨요. 펫에게 주면 자라요.</li><li><b>오늘의 미션</b>: 하루 3개. 다 하면 배지를 받아요.</li>',
@@ -1818,7 +1820,7 @@ const STR = {
     'buy.thanks': '구매해 주시면 제작자가 새 연습 게임을 계속 만드는 데 큰 힘이 됩니다. 감사합니다!', 'buy.go': '{p}에 구매', 'buy.goNoP': '구매', 'buy.restore': '구매 복원', 'buy.code': '프로모션 코드 사용', 'buy.later': '다음에',
     'buy.codeAnd': '"구매"를 누른 뒤 Google Play 결제 화면에서 결제 수단을 누르고 "코드 사용"을 선택하세요.', 'buy.wait': '스토어에 연결 중…', 'buy.done': '열렸어요! 네 게임을 언제든 할 수 있어요!', 'buy.owned': '모두 열려 있습니다. 응원해 주셔서 감사합니다!',
     'buy.noProd': '지금은 스토어 상품을 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'buy.codeOld': '이 기기에서는 앱 안에서 코드를 사용할 수 없습니다. App Store의 계정 페이지에서 사용해 주세요.', 'buy.pending': '결제가 아직 처리 중입니다. 완료되면 게임이 열립니다.', 'buy.fail': '구매가 완료되지 않았습니다. 다시 시도할 수 있습니다.', 'buy.none': '이 계정의 구매 내역이 없습니다.', 'buy.offline': '스토어에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-    'set.unlock': '모든 게임 열기', 'set.unlockD': '유성 방어전은 무료예요. 한 번 구매하면 나머지 네 게임이 열려요 (어른에게 물어봐요)', 'set.unlockOk': '네 게임이 모두 열렸어요', 'set.unlockGo': '보기',
+    'set.unlock': '모든 게임 열기', 'set.unlockD': '유성 방어전은 무료예요. 한 번 구매하면 나머지 네 게임이 열려요 (어른에게 물어봐요)', 'set.unlockOk': '네 게임이 모두 열렸어요', 'set.unlockGo': '보기', 'set.rate': '앱 평가하기', 'set.rateD': 'App Store에 별점과 후기 남기기 (어른에게 물어봐요)', 'set.rateGo': '평가하기',
     'help.unlockT': '게임 열기', 'help.unlock': '<li>{m}, 별 지도, 펫, 오늘의 미션은 언제나 무료예요.</li><li>나머지 네 게임은 <b>각각 3번까지 무료로 해 볼 수 있어요</b>. 그다음 여는 것은 어른이 정해요.</li><li>그때까지 오늘의 미션은 할 수 있는 게임으로만 나와요.</li>',
     'about.buyT': '가격', 'about.storeI': 'App Store', 'about.storeA': 'Google Play', 'about.storeW': 'App Store / Google Play', 'about.buyL': '<li>{m}, 별 지도, 펫, 오늘의 미션은 무료입니다. 나머지 네 게임은 각각 3번 체험할 수 있으며, 설정 → 어른용에서 <b>한 번 구매</b>하면(구독 아님) 이 기기의 모든 플레이어가 모두 이용할 수 있습니다.</li><li>결제는 {s}에서 처리합니다. 저희는 결제 정보나 계정 정보를 전혀 받지 않습니다. 구매와 프로모션 코드는 어른 확인을 거쳐야 합니다.</li>',
     'bk.again': '확인됐습니다. “{b}” 버튼을 한 번 더 눌러 주세요.', 'bk.exWhy': '기록을 앱 밖으로 보내려면 먼저 어른이 이 문제를 풀어 주세요.', 'bk.why': '가져오면 이 기기의 모든 플레이어 기록이 바뀝니다. 먼저 어른이 이 문제를 풀어 주세요.', 'bk.title': '기록 백업',
@@ -1943,7 +1945,7 @@ const STR = {
     'about.author': 'Hecho por <a href="#" class="about-fb">指數三寶飯</a> (papá de tres).',
     privacy: 'Política de privacidad', 'about.priv': '<a href="#" class="about-priv">Política de privacidad</a>: no recopilamos ningún dato (un adulto resuelve una operación para abrirla).',
     'about.credits': 'Los dibujos de las mascotas y los accesorios fueron generados con IA. Las fuentes son Chiron GoRound TC, Zen Maru Gothic y Lilita One (SIL Open Font License), incluidas en el juego, así que nada se descarga de fuera. La música y los efectos de sonido se generan en vivo con código.',
-    'about.ver': 'Versión 1.4. © 2026 指數三寶飯. Todos los derechos reservados.', 'about.ded': 'Para mi esposa y nuestros tres hijos, que siempre me apoyan.', 'about.env': '  Pantalla {w}×{h}, lienzo {cw}×{ch} @{d}',
+    'about.ver': 'Versión 1.5. © 2026 指數三寶飯. Todos los derechos reservados.', 'about.ded': 'Para mi esposa y nuestros tres hijos, que siempre me apoyan.', 'about.env': '  Pantalla {w}×{h}, lienzo {cw}×{ch} @{d}',
     'gate.title': 'Para un adulto', 'gate.why': 'Para abrir una página web externa, primero un adulto debe responder esto.', 'gate.go': 'Abrir', 'gate.ok': '¡Correcto!', 'gate.wait': 'Demasiados intentos. Espere 30 segundos y vuelva a intentarlo.', 'gate.no': 'No es correcto. Intente con otra.',
     rotate: 'Pon tu teléfono en vertical',
     'help.simple': 'Simple', 'help.full': 'Completa', 'hs.meteor': '<li>Cada meteoro trae una operación. Escribe la respuesta para derribarlo.</li><li>¿Te equivocaste? El meteoro muestra la respuesta. Escríbela. Si un meteoro cae en el pueblo, pierdes 1 corazón. Sin corazones, se acaba el juego.</li><li>Cada 5 oleadas llega un <b>jefe</b>. Acierta a la primera para golpearlo.</li>', 'hs.ghost': '<li>Responde 20 operaciones y compite contra <b>tu mejor tiempo</b>.</li><li>¡Si llegas primero, es un nuevo récord!</li>', 'hs.versus': '<li>Dos jugadores, frente a frente. Cada respuesta correcta jala la estrella un paso hacia ti.</li><li>Llévala hasta tu lado para ganar. ¿No hay con quién jugar? Elige el <b>Robot</b>.</li>', 'hs.cmp': '<li>Ves tres operaciones. Toca la de respuesta <b>mayor</b> o la <b>menor</b>, según lo que pida.</li><li>Una ronda tiene 10 preguntas. Acierta las 10 para guardar tu tiempo.</li>', 'hs.bomb': '<li>Si la bomba dice 7, toca todos los resultados de la tabla del 7. Con + y −, toca las <b>operaciones que dan ese número</b>.</li><li>Si tocas uno que no va o se acaba la mecha, explota. ¡Desactiva las 5 bombas para ganar!</li>', 'hs.other': '<li><b>Mapa Estelar</b>: las operaciones que respondes bien y rápido se encienden como estrellas.</li><li><b>Mascota</b>: las respuestas correctas dan polvo estelar. Dáselo a tu mascota y crece.</li><li><b>Misiones diarias</b>: 3 al día. Termina las 3 para ganar una medalla.</li>',
@@ -1970,7 +1972,7 @@ const STR = {
     'buy.thanks': 'Su apoyo ayuda al autor a seguir creando juegos de práctica. ¡Gracias!', 'buy.go': 'Comprar por {p}', 'buy.goNoP': 'Comprar', 'buy.restore': 'Restaurar compra', 'buy.code': 'Usar código promocional', 'buy.later': 'Ahora no',
     'buy.codeAnd': 'Toque "Comprar" y, en la pantalla de pago de Google Play, toque el método de pago y elija "Canjear código".', 'buy.wait': 'Conectando con la tienda…', 'buy.done': '¡Desbloqueado! Los cuatro juegos ya están disponibles.', 'buy.owned': 'Todo desbloqueado. ¡Gracias por su apoyo!',
     'buy.noProd': 'El artículo no está disponible en la tienda en este momento. Inténtelo más tarde.', 'buy.codeOld': 'Este dispositivo no puede canjear códigos en la app. Canjéelo desde la página de su cuenta en el App Store.', 'buy.pending': 'El pago aún se está procesando. Los juegos se desbloquean cuando se complete.', 'buy.fail': 'La compra no se completó. Puede intentarlo de nuevo.', 'buy.none': 'No se encontró ninguna compra en esta cuenta.', 'buy.offline': 'No se puede conectar con la tienda. Inténtelo más tarde.',
-    'set.unlock': 'Desbloquear todo', 'set.unlockD': 'Defensa Meteoro es gratis. Una compra desbloquea los otros cuatro (pídele a un adulto)', 'set.unlockOk': 'Los cuatro juegos están desbloqueados', 'set.unlockGo': 'Ver',
+    'set.unlock': 'Desbloquear todo', 'set.unlockD': 'Defensa Meteoro es gratis. Una compra desbloquea los otros cuatro (pídele a un adulto)', 'set.unlockOk': 'Los cuatro juegos están desbloqueados', 'set.unlockGo': 'Ver', 'set.rate': 'Califica la app', 'set.rateD': 'Deja una calificación o reseña en el App Store (pídele a un adulto)', 'set.rateGo': 'Calificar',
     'help.unlockT': 'Desbloquear juegos', 'help.unlock': '<li>{m}, el Mapa Estelar, tu mascota y las misiones diarias siempre son gratis.</li><li>Puedes <b>probar gratis cada uno de los otros cuatro juegos 3 veces</b>. Después, desbloquearlos le toca a un adulto.</li><li>Mientras tanto, las misiones diarias solo usan los juegos que puedes jugar.</li>',
     'about.buyT': 'Precio', 'about.storeI': 'el App Store', 'about.storeA': 'Google Play', 'about.storeW': 'el App Store / Google Play', 'about.buyL': '<li>{m}, el Mapa Estelar, las mascotas y las misiones diarias son gratis. Cada uno de los otros cuatro juegos se puede probar 3 veces, y <b>una sola compra</b> en Ajustes → Para adultos los desbloquea todos (no es una suscripción) para todos los jugadores de este dispositivo.</li><li>El pago lo procesa {s}. Nunca recibimos datos de pago ni de su cuenta. La compra y los códigos promocionales están detrás de una pregunta para adultos.</li>',
     'bk.again': 'Listo. Toque “{b}” otra vez.', 'bk.exWhy': 'Para enviar el progreso fuera de la app, primero un adulto debe responder esto.', 'bk.why': 'Importar reemplaza el progreso de todos los jugadores de este dispositivo. Primero un adulto debe responder esto.', 'bk.title': 'Copia de seguridad',
@@ -2117,6 +2119,7 @@ const famOK = f => unlocked() || !PAID.includes(f);   // 每日任務只出玩�
 const trialLeft = m => Math.max(0, TRIALS - (UL.trial[m] || 0));   // 還能試玩幾次（0 就鎖）
 const mustBuy = m => PAID.includes(m) && !unlocked() && !trialLeft(m);
 document.documentElement.classList.toggle('app', APP);
+document.documentElement.classList.toggle('ios', IOS);
 function renderLocks() {
   PAID.forEach(m => {
     const e = $('#go-' + m + ' .m-lock'); if (!e) return;
@@ -4608,6 +4611,7 @@ $('#web-copy').addEventListener('click', async () => {
   catch (e) { const r = document.createRange(); r.selectNodeContents($('#web-code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }   // 不能複製就選起來讓大人長按
 });
 $('#go-web').addEventListener('click', () => openWebNote('set'));
+$('#go-rate').addEventListener('click', () => openGate(APPSTORE_URL + '?action=write-review'));   // 評分只放在家長區（Ian 2026-12-04：購買完成卡不放），走家長關卡；不寫「給五星」（Apple 不喜歡要求好評）
 $('#buy-close').addEventListener('click', () => { $('#o-buy').hidden = true; });
 $('#buy-go').addEventListener('click', iapBuy);
 $('#buy-restore').addEventListener('click', iapRestore);
