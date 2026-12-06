@@ -238,6 +238,13 @@ html.app .web-only,html.droidweb .web-only{display:none!important}
 .card .hhead{position:sticky;top:-22px;z-index:2;margin:-22px -20px 0;padding:16px 20px 8px;background:#152a45;border-bottom:1px solid var(--line)}
 .card .hhead h3{margin:0;padding:0 40px;text-wrap:balance}
 .set-h{margin:4px 0 -6px;font-size:16px;color:var(--sun);text-align:left}
+.promo{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(12,24,41,.5);border-radius:16px;padding:10px 12px;text-align:left}
+.promo img{width:56px;height:56px;border-radius:13px}
+.promo small{display:block;font-size:12px;color:var(--muted)}
+.promo b{display:block;font-size:15px;line-height:1.3}
+.promo span{display:block;font-size:13px;color:var(--muted);line-height:1.35;text-wrap:pretty}
+.promo .soon{font-size:13px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;white-space:nowrap}
+@media (max-width:380px){.promo{grid-template-columns:56px minmax(0,1fr)}.promo .link-btn,.promo .soon{grid-column:1/-1;justify-self:end}}
 .card .hhead .xbtn{position:absolute;top:10px;right:12px;margin:0}
 .brand-t{color:var(--sun);text-shadow:0 2px 0 #a87a00}
 .help h4{margin:8px 0 0;font-size:15px;color:var(--sun);letter-spacing:.08em}
@@ -1160,6 +1167,7 @@ html,body{overscroll-behavior:none}
         <div class="setrow" id="set-petrow"><div><b data-t="set.pet"></b><small data-t="set.petD"></small></div><button class="link-btn" type="button" id="go-petdel" data-t="set.petGo"></button></div>
         <div class="setrow" id="set-delrow"><div><b data-t="set.del"></b><small id="set-delD"></small></div><button class="link-btn danger" type="button" id="set-del" data-t="set.delGo"></button></div>
       </div>
+      <div class="promo" id="promo-tt"><img src="assets/promo/ticktown.webp" alt=""><div><small data-t="promo.t"></small><b data-t="promo.name"></b><span data-t="promo.d"></span></div><span class="soon" id="promo-soon" data-t="promo.soon"></span><button class="link-btn" type="button" id="promo-go" data-t="promo.go" hidden></button></div>
       <div class="btn-col"><button class="btn alt" type="button" id="go-about" data-th="about.title"></button></div>
       <p class="legal">© 2026 <a href="#" id="legal-fb" data-t="author"></a><span data-t="legal.id"></span><span style="white-space:nowrap" data-t="legal.rights"></span></p>
       <p class="legal"><a href="#" class="legal-priv" data-t="privacy"></a></p>
@@ -1325,7 +1333,7 @@ const STR = {
     'names.cute': ['毛毛', '布丁', '棉花糖', '小粉'], 'names.cool': ['小龍', '閃電', '藍波', '阿鋼'], 'names.funny': ['呱呱', '皮皮', '大嘴', '豆豆'], 'names.legend': ['星狐', '流火', '小隕', '彗彗'],
     'pet.intro': '答對題目會掉<b>星塵</b>，用星塵買點心給寵物，牠就會慢慢長大。',
     'pet.byeQ': '要讓{name}回{home}嗎？', 'pet.byeNote': '回家以後，在寵物頁下面點牠，就能再請牠回來。', 'pet.byeStay': '再陪我一下', 'pet.byeGo': '讓牠回家', 'pet.bye': '放{name}回{home}', 'pet.byeToast': '{name}回到{home}了，謝謝你把牠養大！',
-    'name.titleRe': '幫牠改名字', 'name.keep': '不改了', 'pet.renOk': '好聽的新名字：{name}！', 'pet.renAria': '幫{name}改名字', 'pet.grow': '{name}長大了！變成{stage}', 'pet.hello': '{name}來了！答對題目就能餵牠',
+    'name.titleRe': '幫牠改名字', 'name.keep': '不改了', 'pet.renOk': '好聽的新名字：{name}！', 'pet.renAria': '幫{name}改名字', 'promo.t': '同一位作者的另一個遊戲', 'promo.name': '滴答小鎮', 'promo.d': '看時鐘練習：烏龜兔子帶你看時鐘', 'promo.soon': '即將上架', 'promo.go': '看看', 'pet.grow': '{name}長大了！變成{stage}', 'pet.hello': '{name}來了！答對題目就能餵牠',
     'pet.legendAria': '傳說蛋，還沒解鎖', 'pet.unknown': '？？？', 'pet.needBadges': '徽章 {n}/{m}', 'pet.needBye': '送一隻回家', 'pet.canPick': '可以選了', 'pet.soon': '即將登場',
     'pet.alumni': '回家的夥伴（點一下去看牠）', 'alum.aria': '去看{name}', 'alum.sub': '{stage}・住在{home}', 'alum.back': '請牠回來', 'alum.swap': '跟{cur}換',
     'alum.swapNote': '{cur}會先回{home}休息，長大的進度都會留著，想牠的時候再換回來。', 'alum.backToast': '{name}回來了！',
@@ -1479,7 +1487,7 @@ const STR = {
     'names.cute': ['Fuzzy', 'Pudding', 'Mallow', 'Pinky'], 'names.cool': ['Draki', 'Bolt', 'Blue', 'Steel'], 'names.funny': ['Croaky', 'Pip', 'Gulp', 'Bean'], 'names.legend': ['Nova', 'Blaze', 'Comet', 'Twinkle'],
     'pet.intro': 'Right answers drop <b>stardust</b>. Spend it on treats for your pet and watch it grow.',
     'pet.byeQ': 'Let {name} go home to {home}?', 'pet.byeNote': 'You can bring it back anytime: just tap it at the bottom of the pet page.', 'pet.byeStay': 'Stay a bit longer', 'pet.byeGo': 'Let it go home', 'pet.bye': 'Let {name} go home to {home}', 'pet.byeToast': '{name} went home to {home}. Thanks for taking such good care of them!',
-    'name.titleRe': 'Give your pet a new name', 'name.keep': 'Keep the old name', 'pet.renOk': 'Nice new name: {name}!', 'pet.renAria': 'Rename {name}', 'pet.grow': '{name} grew! Now: {stage}', 'pet.hello': '{name} is here! Answer questions to feed it',
+    'name.titleRe': 'Give your pet a new name', 'name.keep': 'Keep the old name', 'pet.renOk': 'Nice new name: {name}!', 'pet.renAria': 'Rename {name}', 'promo.t': 'Another game by the same maker', 'promo.name': 'Tick-Tock Town', 'promo.d': 'Learn to tell time with a tortoise and a bunny', 'promo.soon': 'Coming soon', 'promo.go': 'Look', 'pet.grow': '{name} grew! Now: {stage}', 'pet.hello': '{name} is here! Answer questions to feed it',
     'pet.legendAria': 'Legendary egg, still locked', 'pet.unknown': '???', 'pet.needBadges': 'Badges {n}/{m}', 'pet.needBye': 'Send a pet home', 'pet.canPick': 'Ready to pick!', 'pet.soon': 'Coming soon',
     'pet.alumni': 'Back home (tap to visit)', 'alum.aria': 'Visit {name}', 'alum.sub': '{stage} · lives in {home}', 'alum.back': 'Bring it back', 'alum.swap': 'Swap with {cur}',
     'alum.swapNote': '{cur} will rest in {home} and keep its progress. You can swap back anytime.', 'alum.backToast': '{name} is back!',
@@ -1626,7 +1634,7 @@ const STR = {
     'names.cute': ['モフモフ', 'プリン', 'マシュマロ', 'ピンキー'], 'names.cool': ['リュウ', 'イナズマ', 'アオ', 'ハガネ'], 'names.funny': ['ケロケロ', 'ピピ', 'パクパク', 'マメ'], 'names.legend': ['ホシギツネ', 'ホムラ', 'コメット', 'キララ'],
     'pet.intro': '問題に正かいすると<b>星くず</b>がもらえるよ。星くずをペットにあげると、少しずつ大きくなるよ。',
     'pet.byeQ': '{name}を{home}にかえす？', 'pet.byeNote': 'かえしたあとも、ペットのページの下でタップすれば、またよびもどせるよ。', 'pet.byeStay': 'もう少しいっしょにいる', 'pet.byeGo': '家にかえす', 'pet.bye': '{name}を{home}にかえす', 'pet.byeToast': '{name}は{home}に帰っていったよ。大きく育ててくれてありがとう！',
-    'name.titleRe': '新しい名前をつけてね', 'name.keep': 'やっぱりやめる', 'pet.renOk': 'すてきな名前：{name}！', 'pet.renAria': '{name}の名前をかえる', 'pet.grow': '{name}が大きくなった！{stage}になったよ', 'pet.hello': '{name}が来たよ！正かいすると星くずをあげられるよ',
+    'name.titleRe': '新しい名前をつけてね', 'name.keep': 'やっぱりやめる', 'pet.renOk': 'すてきな名前：{name}！', 'pet.renAria': '{name}の名前をかえる', 'promo.t': '同じ作者のべつのゲーム', 'promo.name': 'とけいタウン', 'promo.d': 'カメとウサギの針で、時計が読めるようになる', 'promo.soon': 'もうすぐ登場', 'promo.go': '見る', 'pet.grow': '{name}が大きくなった！{stage}になったよ', 'pet.hello': '{name}が来たよ！正かいすると星くずをあげられるよ',
     'pet.legendAria': 'でんせつのたまご、まだえらべない', 'pet.unknown': '？？？', 'pet.needBadges': 'バッジ {n}/{m}', 'pet.needBye': '1ぴき家にかえす', 'pet.canPick': 'えらべるよ', 'pet.soon': 'もうすぐ',
     'pet.alumni': '家に帰ったなかま（タップで会いに行けるよ）', 'alum.aria': '{name}に会いに行く', 'alum.sub': '{stage}・{home}にすんでいる', 'alum.back': 'よびもどす', 'alum.swap': '{cur}とこうたい',
     'alum.swapNote': '{cur}は{home}で休むよ。大きくなったところはそのままで、いつでもまたこうたいできるよ。', 'alum.backToast': '{name}がもどってきた！',
@@ -1774,7 +1782,7 @@ const STR = {
     'names.cute': ['복실이', '푸딩', '말랑이', '핑키'], 'names.cool': ['용용이', '번개', '파랑이', '강철이'], 'names.funny': ['개굴이', '콩콩이', '꿀꺽이', '콩알이'], 'names.legend': ['노바', '불꽃이', '혜성이', '반짝이'],
     'pet.intro': '답을 맞히면 <b>별가루</b>가 나와요. 펫에게 주면 쑥쑥 자라요.',
     'pet.byeQ': '{name}, {home}에 돌려보낼까요?', 'pet.byeNote': '언제든 다시 데려올 수 있어요. 펫 화면 아래에서 누르면 돼요.', 'pet.byeStay': '조금만 더 같이 있기', 'pet.byeGo': '집에 보내 주기', 'pet.bye': '{name} {home}에 보내 주기', 'pet.byeToast': '{name}(이)가 {home}에 돌아갔어요. 잘 돌봐 줘서 고마워요!',
-    'name.titleRe': '새 이름 지어 주기', 'name.keep': '그대로 할래요', 'pet.renOk': '멋진 새 이름: {name}!', 'pet.renAria': '{name} 이름 바꾸기', 'pet.grow': '{name}(이)가 자랐어요! 이제 {stage}', 'pet.hello': '{name}(이)가 왔어요! 문제를 풀어서 먹이를 줘요',
+    'name.titleRe': '새 이름 지어 주기', 'name.keep': '그대로 할래요', 'pet.renOk': '멋진 새 이름: {name}!', 'pet.renAria': '{name} 이름 바꾸기', 'promo.t': '같은 만든이의 다른 게임', 'promo.name': '시계 마을', 'promo.d': '거북이·토끼 바늘로 시계 보기 연습', 'promo.soon': '곧 나와요', 'promo.go': '보기', 'pet.grow': '{name}(이)가 자랐어요! 이제 {stage}', 'pet.hello': '{name}(이)가 왔어요! 문제를 풀어서 먹이를 줘요',
     'pet.legendAria': '전설의 알, 아직 잠겨 있어요', 'pet.unknown': '???', 'pet.needBadges': '배지 {n}/{m}', 'pet.needBye': '펫 한 마리 집에 보내기', 'pet.canPick': '고를 수 있어요!', 'pet.soon': '곧 만나요',
     'pet.alumni': '집에 간 친구들 (눌러서 만나기)', 'alum.aria': '{name} 만나기', 'alum.sub': '{stage} · {home}에 살아요', 'alum.back': '다시 데려오기', 'alum.swap': '{cur} 대신 데려오기',
     'alum.swapNote': '{cur}(은)는 {home}에서 쉬어요. 자란 만큼 그대로 남아서 언제든 다시 바꿀 수 있어요.', 'alum.backToast': '{name}(이)가 돌아왔어요!',
@@ -1922,7 +1930,7 @@ const STR = {
     'names.cute': ['Peludín', 'Flan', 'Malvavisco', 'Rosita'], 'names.cool': ['Draki', 'Rayo', 'Azul', 'Acero'], 'names.funny': ['Croac', 'Pipo', 'Glup', 'Frijol'], 'names.legend': ['Nova', 'Llama', 'Cometa', 'Chispa'],
     'pet.intro': 'Las respuestas correctas dan <b>polvo estelar</b>. Dáselo a tu mascota y mírala crecer.',
     'pet.byeQ': '¿Dejar que {name} vuelva a su casa en {home}?', 'pet.byeNote': 'Puedes traerla de vuelta cuando quieras: tócala abajo en la página de la mascota.', 'pet.byeStay': 'Quédate un poco más', 'pet.byeGo': 'Que vuelva a casa', 'pet.bye': 'Que {name} vuelva a casa en {home}', 'pet.byeToast': '{name} volvió a casa en {home}. ¡Gracias por cuidarla tan bien!',
-    'name.titleRe': 'Ponle un nombre nuevo', 'name.keep': 'Dejarlo así', 'pet.renOk': '¡Lindo nombre nuevo: {name}!', 'pet.renAria': 'Cambiar el nombre de {name}', 'pet.grow': '¡{name} creció! Ahora: {stage}', 'pet.hello': '¡Llegó {name}! Responde preguntas para alimentarla',
+    'name.titleRe': 'Ponle un nombre nuevo', 'name.keep': 'Dejarlo así', 'pet.renOk': '¡Lindo nombre nuevo: {name}!', 'pet.renAria': 'Cambiar el nombre de {name}', 'promo.t': 'Otro juego del mismo autor', 'promo.name': 'Pueblo Tictac', 'promo.d': 'Aprende la hora con una tortuga y un conejo', 'promo.soon': 'Muy pronto', 'promo.go': 'Ver', 'pet.grow': '¡{name} creció! Ahora: {stage}', 'pet.hello': '¡Llegó {name}! Responde preguntas para alimentarla',
     'pet.legendAria': 'Huevo legendario, aún bloqueado', 'pet.unknown': '???', 'pet.needBadges': 'Medallas {n}/{m}', 'pet.needBye': 'Envía una mascota a casa', 'pet.canPick': '¡Ya puedes elegirlo!', 'pet.soon': 'Muy pronto',
     'pet.alumni': 'De vuelta en casa (toca para visitar)', 'alum.aria': 'Visitar a {name}', 'alum.sub': '{stage} · vive en {home}', 'alum.back': 'Traerla de vuelta', 'alum.swap': 'Cambiar por {cur}',
     'alum.swapNote': '{cur} descansará en {home} y guardará su progreso. Puedes cambiar otra vez cuando quieras.', 'alum.backToast': '¡{name} volvió!',
@@ -4677,6 +4685,11 @@ $('#nudge-ok').addEventListener('click', () => { $('#o-nudge').hidden = true; })
 const DROID_WEB = /^jiujiuandroid\./.test(location.hostname);
 if (DROID_WEB) document.documentElement.classList.add('droidweb');
 const APPSTORE_URL = 'https://apps.apple.com/app/id6833805364', WEB_CODE = 'JIUJIUWEB', WN_KEY = 'jiujiu-meteor-webnote';
+// 滴答小鎮（同一位作者，給小一到小三看時鐘）：設定家長區的介紹卡 #promo-tt。還沒上架時網址留空，只顯示「即將上架」；上架後填 App Store 網址（網頁版填網頁版），「看看」走簡單的家長關卡。
+const TICKTOWN_URL = '';
+if (TICKTOWN_URL) { $('#promo-soon').hidden = true; $('#promo-go').hidden = false; }
+$('#promo-go').addEventListener('pointerdown', e => { e.preventDefault(); openGate(TICKTOWN_URL); });
+$('#promo-go').addEventListener('click', e => { if (kbClick(e)) openGate(TICKTOWN_URL); });
 let webFrom = '';
 function openWebNote(from) {
   webFrom = from || '';
