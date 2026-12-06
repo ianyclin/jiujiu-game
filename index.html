@@ -314,6 +314,7 @@ html,body{overscroll-behavior:none}
 #mm-p1 b{color:#ffd2a1}
 .mm-p.on{opacity:1;border-color:var(--mint);box-shadow:0 0 0 3px rgba(95,242,208,.25)}
 #mm-p1.on{border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,174,87,.25)}
+@media (min-width:700px) and (min-height:700px){.mm-grid{max-width:600px;gap:16px}.mcard{height:clamp(104px,13vh,150px)}.mcard .fr{font-size:46px}.mcard .fr.eq{font-size:38px}.mcard .f{border-radius:22px}.mm-say{font-size:30px}}   /* 平板：牌放大，不要縮在中間一小塊 */
 @media (max-height:620px){.mcard{height:clamp(54px,12.4vh,90px)}.mm-in{gap:6px;padding-bottom:8px}}
 @media (max-width:360px){.mm-p{padding:0 10px 0 6px;font-size:13px;gap:6px}}
 @media (max-height:600px){#v-setup .card p{font-size:13px;margin-block:2px}#v-setup .card p+p{display:none}#v-opp{gap:6px}#v-opp button{padding:8px 12px;font-size:14px}}   /* 拔河多了「上次的自己」：320×568 開始鈕也要看得到 */
