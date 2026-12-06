@@ -16,9 +16,9 @@
 | 宣傳文字（Apple Promotional Text） | 68／170 | 練心算速度：九九乘法和 20 以內加減，答對還要夠快才算會。常錯、想很久的題目會自動多練。五種遊戲，沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 35／80 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 76／100 | 背九九,99乘法,乘法,乘法遊戲,數學遊戲,算術,小學,國小,二年級,三年級,心算,速算,加法,減法,加減法,20以內加減,進位,退位,湊十,兒童,親子 |
-| 新功能（What's New） | 74／4000 | 1.5：新增韓文、西班牙文介面；拔河的繩子換成兩種顏色，星星會發光轉圈；家長區可以到 App Store 評分；修正 iPad 的設定頁會左右滑動。 |
+| 新功能（What's New） | 103／4000 | 1.6：新遊戲「記憶翻牌」取代幽靈競速：同一個數的不同樣子配成一對，可以自己玩，也能跟機器人或朋友輪流翻。雙人拔河多了新對手「上次的自己」，跟最快的你比速度。寵物還沒長到究極時，照顧牠花的星塵也會讓牠長大。 |
 
-**完整說明：Apple 版（App Store Connect）**（1281／4000）
+**完整說明：Apple 版（App Store Connect）**（1348／4000）
 
 ```text
 九九流星隊是給小學生（約二、三年級）練心算速度的遊戲：九九乘法和 20 以內加減。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
@@ -35,8 +35,8 @@
 
 【五種玩法，各練不同的能力】（流星防衛戰免費，另外四種各可免費試玩 3 次）
 ● 流星防衛戰（全部都練）：算出答案就發射雷射，打下往小鎮掉的流星。答錯的題會換個方式再考：反過來問（? × 7 = 56）、數列（7、14、?、28），還有每 5 波的錯題魔王。也有寶箱和追蹤飛彈。
-● 幽靈競速（練速度）：20 題計時賽，追過上次的自己。把會的題練到不用想。
-● 雙人拔河（一起比）：面對面搶答，跟大人比，或跟會配合孩子速度的機器人比，有輸有贏。
+● 記憶翻牌（找相等）：翻牌配對，同一個數的不同樣子配成一對（12、3 × 4、2 × 6），看到算式就想到答案。可以自己挑戰翻最少次，也能跟機器人或朋友輪流翻。
+● 雙人拔河（一起比）：面對面搶答，跟大人比，或跟會配合孩子速度的機器人比，有輸有贏。也可以跟「上次的自己」比快，把會的題練到不用想。
 ● 哪個大？哪個小？（比大小）：三個算式，不一定要算出來，用估的找出最大或最小，練數感與估算。
 ● 炸彈拆除（找倍數）：在一堆數字裡認出某個乘法表的倍數，為之後學因數、倍數打底。練加減時則是找出答案等於某個數的算式，練數的分解。
 
@@ -61,7 +61,7 @@
 ```
 
 
-**完整說明：Google 版（Play Console）**（1283／4000）
+**完整說明：Google 版（Play Console）**（1350／4000）
 
 ```text
 九九流星隊是給小學生（約二、三年級）練心算速度的遊戲：九九乘法和 20 以內加減。目標不是「學會」，而是把「都會，但偶爾會背錯」練到又快又不會錯。
@@ -78,8 +78,8 @@
 
 【五種玩法，各練不同的能力】（流星防衛戰免費，另外四種各可免費試玩 3 次）
 ● 流星防衛戰（全部都練）：算出答案就發射雷射，打下往小鎮掉的流星。答錯的題會換個方式再考：反過來問（? × 7 = 56）、數列（7、14、?、28），還有每 5 波的錯題魔王。也有寶箱和追蹤飛彈。
-● 幽靈競速（練速度）：20 題計時賽，追過上次的自己。把會的題練到不用想。
-● 雙人拔河（一起比）：面對面搶答，跟大人比，或跟會配合孩子速度的機器人比，有輸有贏。
+● 記憶翻牌（找相等）：翻牌配對，同一個數的不同樣子配成一對（12、3 × 4、2 × 6），看到算式就想到答案。可以自己挑戰翻最少次，也能跟機器人或朋友輪流翻。
+● 雙人拔河（一起比）：面對面搶答，跟大人比，或跟會配合孩子速度的機器人比，有輸有贏。也可以跟「上次的自己」比快，把會的題練到不用想。
 ● 哪個大？哪個小？（比大小）：三個算式，不一定要算出來，用估的找出最大或最小，練數感與估算。
 ● 炸彈拆除（找倍數）：在一堆數字裡認出某個乘法表的倍數，為之後學因數、倍數打底。練加減時則是找出答案等於某個數的算式，練數的分解。
 
@@ -112,9 +112,9 @@
 | 宣傳文字（Apple Promotional Text） | 167／170 | Build mental math speed: times tables plus adding and subtracting within 20. Missed and slow facts come back more often. Five games, no ads, offline, collects no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplication,times tables,mental math,math facts,fluency,kids,grade 2,grade 3,addition,subtraction |
-| 新功能（What's New） | 222／4000 | 1.5: Korean and Spanish are now available. The tug-of-war rope now has two colors and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
+| 新功能（What's New） | 301／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so kids can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too. |
 
-**完整說明：Apple 版（App Store Connect）**（3997／4000）
+**完整說明：Apple 版（App Store Connect）**（3970／4000）
 
 ```text
 9×9 Meteor Squad is a mental math speed game for kids in 2nd and 3rd grade: times tables, plus adding and subtracting within 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
@@ -131,8 +131,8 @@ The free game, Meteor Defense, already gives you almost the full practice experi
 
 FIVE GAMES, EACH BUILDS A DIFFERENT SKILL (Meteor Defense is free; try each of the other four 3 times for free)
 ● Meteor Defense (all skills): type the answer to fire a laser and shoot down meteors falling on the little town. Missed facts come back in new forms: asked backwards (? × 7 = 56), as a pattern (7, 14, ?, 28), and as a boss every 5 waves. Plus treasure chests and homing missiles.
-● Ghost Race (speed): 20 questions against the clock. Beat your own last run, until known facts come without thinking.
-● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some.
+● Memory Match (match): pair different forms of the same number (12, 3 × 4, 2 × 6). Play alone, or take turns with the robot or a friend.
+● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some. Or race their own past self.
 ● Biggest? Smallest? (compare): three problems. No need to work every one out: estimate to find the biggest or smallest. Builds number sense.
 ● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers, a head start on factors and multiples. When practicing addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
 
@@ -147,7 +147,7 @@ FOR PARENTS
 ● Purchases sit behind a parental gate, so kids can't buy by accident. Payment is handled by the App Store.
 ● No ads, no sign-in, and no personal data collected.
 ● Plays fully offline (only purchases need to reach the store). Progress is saved only on this device, and we can't see it.
-● Getting a new phone or tablet? A grown-up can use "Back up records" in Settings to move progress over with a backup file or code. You keep it wherever you like; the game never uploads it.
+● New phone or tablet? A grown-up can move progress with "Back up records" in Settings; the game never uploads it.
 ● Up to 4 kids, each with their own progress. In Settings you can pick which times tables to practice (1 to 12).
 ● You can also switch to adding and subtracting within 20 (with regrouping), or practice both. All five games work with adding and subtracting, and missed problems show tricks like making 10 and doubles.
 ● A grown-up has to answer a question before any link opens outside the game.
@@ -157,7 +157,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3995／4000）
+**完整說明：Google 版（Play Console）**（3968／4000）
 
 ```text
 9×9 Meteor Squad is a mental math speed game for kids in 2nd and 3rd grade: times tables, plus adding and subtracting within 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
@@ -174,8 +174,8 @@ The free game, Meteor Defense, already gives you almost the full practice experi
 
 FIVE GAMES, EACH BUILDS A DIFFERENT SKILL (Meteor Defense is free; try each of the other four 3 times for free)
 ● Meteor Defense (all skills): type the answer to fire a laser and shoot down meteors falling on the little town. Missed facts come back in new forms: asked backwards (? × 7 = 56), as a pattern (7, 14, ?, 28), and as a boss every 5 waves. Plus treasure chests and homing missiles.
-● Ghost Race (speed): 20 questions against the clock. Beat your own last run, until known facts come without thinking.
-● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some.
+● Memory Match (match): pair different forms of the same number (12, 3 × 4, 2 × 6). Play alone, or take turns with the robot or a friend.
+● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some. Or race their own past self.
 ● Biggest? Smallest? (compare): three problems. No need to work every one out: estimate to find the biggest or smallest. Builds number sense.
 ● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers, a head start on factors and multiples. When practicing addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
 
@@ -190,7 +190,7 @@ FOR PARENTS
 ● Purchases sit behind a parental gate, so kids can't buy by accident. Payment is handled by Google Play.
 ● No ads, no sign-in, and no personal data collected.
 ● Plays fully offline (only purchases need to reach the store). Progress is saved only on this device, and we can't see it.
-● Getting a new phone or tablet? A grown-up can use "Back up records" in Settings to move progress over with a backup file or code. You keep it wherever you like; the game never uploads it.
+● New phone or tablet? A grown-up can move progress with "Back up records" in Settings; the game never uploads it.
 ● Up to 4 kids, each with their own progress. In Settings you can pick which times tables to practice (1 to 12).
 ● You can also switch to adding and subtracting within 20 (with regrouping), or practice both. All five games work with adding and subtracting, and missed problems show tricks like making 10 and doubles.
 ● A grown-up has to answer a question before any link opens outside the game.
@@ -208,9 +208,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 169／170 | Build mental maths speed for the Year 4 times tables check, plus adding and subtracting to 20. Slow or missed facts come back more often. No ads, works offline, no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 99／100 | maths,multiplication check,MTC,year 3,year 4,KS2,primary,practice,addition,subtraction,number bonds |
-| 新功能（What's New） | 223／4000 | 1.5: Korean and Spanish are now available. The tug-of-war rope now has two colours and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
+| 新功能（What's New） | 305／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so children can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too. |
 
-**完整說明：Apple 版（App Store Connect）**（3987／4000）
+**完整說明：Apple 版（App Store Connect）**（3996／4000）
 
 ```text
 9×9 Meteor Squad is a mental maths speed game for Year 3 and 4: times tables, plus adding and subtracting to 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
@@ -229,10 +229,10 @@ Great practice for the Year 4 multiplication tables check: quick, accurate recal
 
 FIVE GAMES, EACH BUILDS A DIFFERENT SKILL (Meteor Defense is free; try each of the other four 3 times for free)
 ● Meteor Defense (all skills): type the answer to fire a laser and shoot down meteors falling on the little town. Missed facts come back in new forms: asked backwards (? × 7 = 56), as a pattern (7, 14, ?, 28), and as a boss every 5 waves.
-● Ghost Race (speed): 20 questions against the clock. Beat your own last run, until known facts come without thinking.
-● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some.
+● Memory Match (match): pair different forms of the same number (12, 3 × 4, 2 × 6). Play alone, or take turns with the robot or a friend.
+● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some. Or race their own past self.
 ● Biggest? Smallest? (compare): three problems. No need to work every one out: estimate to find the biggest or smallest. Builds number sense.
-● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers, a head start on factors and multiples. When practising addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
+● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers. When practising addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
 
 THE MORE THEY PLAY, THE BETTER THEY KNOW IT
 ● Facts your child misses quietly show up more often, and come back for another try a little later. To the child, it just feels like playing.
@@ -255,7 +255,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3985／4000）
+**完整說明：Google 版（Play Console）**（3994／4000）
 
 ```text
 9×9 Meteor Squad is a mental maths speed game for Year 3 and 4: times tables, plus adding and subtracting to 20. The goal isn't just "learning" the facts. It's turning "I know it, but I sometimes slip" into fast and correct, even when it feels rushed.
@@ -274,10 +274,10 @@ Great practice for the Year 4 multiplication tables check: quick, accurate recal
 
 FIVE GAMES, EACH BUILDS A DIFFERENT SKILL (Meteor Defense is free; try each of the other four 3 times for free)
 ● Meteor Defense (all skills): type the answer to fire a laser and shoot down meteors falling on the little town. Missed facts come back in new forms: asked backwards (? × 7 = 56), as a pattern (7, 14, ?, 28), and as a boss every 5 waves.
-● Ghost Race (speed): 20 questions against the clock. Beat your own last run, until known facts come without thinking.
-● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some.
+● Memory Match (match): pair different forms of the same number (12, 3 × 4, 2 × 6). Play alone, or take turns with the robot or a friend.
+● Tug of War (face off): face-to-face for two players. Play a grown-up, or a robot that matches your child's pace, so they win some and lose some. Or race their own past self.
 ● Biggest? Smallest? (compare): three problems. No need to work every one out: estimate to find the biggest or smallest. Builds number sense.
-● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers, a head start on factors and multiples. When practising addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
+● Bomb Squad (find facts): spot the multiples of one times table in a grid of numbers. When practising addition and subtraction, find the problems that equal the number on the bomb, which builds number bonds.
 
 THE MORE THEY PLAY, THE BETTER THEY KNOW IT
 ● Facts your child misses quietly show up more often, and come back for another try a little later. To the child, it just feels like playing.
@@ -308,9 +308,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 90／170 | 暗算のスピードをきたえよう：九九と20までのたし算・ひき算。まちがえた問題や時間がかかった問題は、自動でくり返し出ます。5つのゲーム、広告なし、オフラインOK、データは集めません。 |
 | 簡短說明（Google Short description） | 42／80 | 流星をうって星マップを光らせよう。九九を楽しくれんしゅう。広告なし・オフラインOK。 |
 | 關鍵字（Apple Keywords） | 54／100 | かけ算,九九表,算数,暗算,計算力,スピード,小学生,2年生,3年生,練習,知育,たし算,ひき算,くり上がり |
-| 新功能（What's New） | 111／4000 | 1.5：韓国語とスペイン語に対応しました。綱引きのロープが2色になり、星が光って回ります。設定の「おうちの人むけ」からApp Storeで評価できるようになりました。iPadで設定画面が左右に動いてしまう問題を直しました。 |
+| 新功能（What's New） | 162／4000 | 1.6：新しい遊び「カードめくり」がゴーストレースの代わりに入りました。同じ数のちがう形をペアにする遊びで、ひとりでも、ロボットや友だちと交代でも遊べます。つなひきバトルに新しいあいて「前の自分」が加わり、いちばん速かった自分と競えます。ペットがきゅうきょくになるまでは、おせわに使った星くずでも大きくなるようになりました。 |
 
-**完整說明：Apple 版（App Store Connect）**（1941／4000）
+**完整說明：Apple 版（App Store Connect）**（2033／4000）
 
 ```text
 九九流星隊は、小学生（2〜3年生くらい）が暗算のスピードをきたえるゲームです。九九と、20までのたし算・ひき算を練習できます。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
@@ -327,8 +327,8 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 
 【5つの遊び、それぞれ練習できること】（流星ディフェンスは無料、ほかの4つは3回ずつ無料でお試しできます）
 ● 流星ディフェンス（ぜんぶ練習）：答えを入力するとレーザーが発射され、町に落ちてくる流星をうち落とします。まちがえた問題は形を変えてまた出ます：逆から聞く（? × 7 = 56）、数の並び（7、14、?、28）、5ウェーブごとのボス。宝箱や追いかけミサイルもあります。
-● ゴーストレース（スピード）：20問のタイムレース。前回の自分を追いこして、わかっている問題を考えなくても答えられるようにします。
-● つなひきバトル（たいせん）：向かい合って早押し。大人とも、お子さまの速さに合わせるロボットとも対戦でき、勝ったり負けたりします。
+● カードめくり（おなじ数）：同じ数のちがう形（12、3 × 4、2 × 6）をペアにするカード合わせ。式を見ればすぐ答えが浮かぶようになります。ひとりで少ない回数をめざすことも、ロボットや友だちと交代でめくることもできます。
+● つなひきバトル（たいせん）：向かい合って早押し。大人とも、お子さまの速さに合わせるロボットとも対戦でき、勝ったり負けたりします。「前の自分」と速さを競うこともでき、わかっている問題を考えなくても答えられるようにします。
 ● どれが大きい？（大小くらべ）：3つの式から、答えがいちばん大きい（小さい）ものを選びます。全部計算しなくても見当をつけて選べるので、数の感覚と見積もりの練習になります。
 ● ばくだんかいじょ（だんさがし）：たくさんの数の中から、ある段の答え（倍数）を見つけます。あとで習う約数・倍数の土台になります。たし算・ひき算の練習では、答えがその数になる式を見つけて、数の分け方を練習します。
 
@@ -353,7 +353,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（1943／4000）
+**完整說明：Google 版（Play Console）**（2035／4000）
 
 ```text
 九九流星隊は、小学生（2〜3年生くらい）が暗算のスピードをきたえるゲームです。九九と、20までのたし算・ひき算を練習できます。ねらいは「おぼえる」ことだけではなく、「わかっているのに、ときどきまちがえる」を、はやく、まちがえずに答えられるまで練習することです。
@@ -370,8 +370,8 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 
 【5つの遊び、それぞれ練習できること】（流星ディフェンスは無料、ほかの4つは3回ずつ無料でお試しできます）
 ● 流星ディフェンス（ぜんぶ練習）：答えを入力するとレーザーが発射され、町に落ちてくる流星をうち落とします。まちがえた問題は形を変えてまた出ます：逆から聞く（? × 7 = 56）、数の並び（7、14、?、28）、5ウェーブごとのボス。宝箱や追いかけミサイルもあります。
-● ゴーストレース（スピード）：20問のタイムレース。前回の自分を追いこして、わかっている問題を考えなくても答えられるようにします。
-● つなひきバトル（たいせん）：向かい合って早押し。大人とも、お子さまの速さに合わせるロボットとも対戦でき、勝ったり負けたりします。
+● カードめくり（おなじ数）：同じ数のちがう形（12、3 × 4、2 × 6）をペアにするカード合わせ。式を見ればすぐ答えが浮かぶようになります。ひとりで少ない回数をめざすことも、ロボットや友だちと交代でめくることもできます。
+● つなひきバトル（たいせん）：向かい合って早押し。大人とも、お子さまの速さに合わせるロボットとも対戦でき、勝ったり負けたりします。「前の自分」と速さを競うこともでき、わかっている問題を考えなくても答えられるようにします。
 ● どれが大きい？（大小くらべ）：3つの式から、答えがいちばん大きい（小さい）ものを選びます。全部計算しなくても見当をつけて選べるので、数の感覚と見積もりの練習になります。
 ● ばくだんかいじょ（だんさがし）：たくさんの数の中から、ある段の答え（倍数）を見つけます。あとで習う約数・倍数の土台になります。たし算・ひき算の練習では、答えがその数になる式を見つけて、数の分け方を練習します。
 
@@ -404,9 +404,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 91／170 | 암산 속도를 키우는 구구단·덧셈·뺄셈 게임. 틀리거나 오래 걸린 문제는 자동으로 더 자주 나옵니다. 게임 5가지, 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 34／80 | 유성을 쏘고 별 지도를 밝히며 구구단을 완벽하게. 광고 없음. |
 | 關鍵字（Apple Keywords） | 52／100 | 초등,2학년,3학년,어린이,연산,암산,받아올림,받아내림,학습,공부,초등수학,수학게임,교육,두뇌 |
-| 新功能（What's New） | 127／4000 | 1.5: 한국어와 스페인어를 지원합니다. 줄다리기 줄이 두 가지 색이 되고, 별이 빛나며 돌아갑니다. 설정의 ‘어른용’에서 App Store 평가를 남길 수 있습니다. iPad에서 설정 화면이 좌우로 움직이던 문제를 고쳤습니다. |
+| 新功能（What's New） | 167／4000 | 1.6: 새 게임 “카드 짝 맞추기”가 유령 레이스를 대신합니다. 같은 수의 여러 모양을 짝짓는 게임으로, 혼자 하거나 로봇·친구와 번갈아 할 수 있습니다. 줄다리기에 새 상대 “지난번의 나”가 생겨 가장 빨랐던 나와 겨룰 수 있습니다. 펫이 궁극이 되기 전에는 돌봐 주기에 쓴 별가루로도 자랍니다. |
 
-**完整說明：Apple 版（App Store Connect）**（2180／4000）
+**完整說明：Apple 版（App Store Connect）**（2278／4000）
 
 ```text
 구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 암산 속도 게임입니다. 구구단과 20까지의 덧셈·뺄셈을 연습합니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
@@ -423,8 +423,8 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 
 다섯 가지 게임, 게임마다 다른 능력을 길러요 (유성 방어전은 무료, 나머지 네 게임은 각각 3번 무료 체험)
 ● 유성 방어전 (모두 연습): 답을 입력하면 레이저가 발사되어 작은 마을로 떨어지는 유성을 맞힙니다. 틀린 문제는 새로운 형태로 다시 나옵니다. 거꾸로 묻기(? × 7 = 56), 수 패턴(7, 14, ?, 28), 그리고 5웨이브마다 나오는 보스. 보물상자와 유도 미사일도 있습니다.
-● 유령 레이스 (빠르게): 20문제 시간 경주. 지난번의 나를 이기며, 아는 문제가 생각하지 않아도 떠오를 때까지 연습합니다.
-● 줄다리기 (대결): 두 사람이 마주 보고 겨룹니다. 어른과 하거나, 아이의 속도에 맞춰 주는 로봇과 해서 이기기도 하고 지기도 합니다.
+● 카드 짝 맞추기 (같은 값): 같은 수의 여러 모양(12, 3 × 4, 2 × 6)을 짝지어, 식을 보면 답이 바로 떠오르게 합니다. 혼자서 적은 횟수에 도전하거나, 로봇이나 친구와 번갈아 뒤집을 수 있습니다.
+● 줄다리기 (대결): 두 사람이 마주 보고 겨룹니다. 어른과 하거나, 아이의 속도에 맞춰 주는 로봇과 해서 이기기도 하고 지기도 합니다. “지난번의 나”와 속도를 겨루며 아는 문제가 생각하지 않아도 떠오르게 할 수도 있습니다.
 ● 크다 작다 (크기 비교): 문제 세 개 중에서 가장 큰 것이나 가장 작은 것을 찾습니다. 하나하나 다 계산하지 않아도 어림으로 찾을 수 있어, 수 감각을 기릅니다.
 ● 폭탄 해체반 (배수 찾기): 숫자판에서 한 단의 배수를 찾아내며 약수와 배수의 기초를 미리 다집니다. 덧셈·뺄셈을 연습할 때는 폭탄의 수가 되는 식을 찾으며 수 가르기와 모으기를 익힙니다.
 
@@ -449,7 +449,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（2182／4000）
+**完整說明：Google 版（Play Console）**（2280／4000）
 
 ```text
 구구 유성대는 초등학교 2~3학년 무렵 아이를 위한 암산 속도 게임입니다. 구구단과 20까지의 덧셈·뺄셈을 연습합니다. 목표는 단순히 '외우는 것'이 아닙니다. "알긴 아는데 가끔 틀리는" 상태를, 서두르는 상황에서도 빠르고 정확하게 답하는 수준으로 끌어올리는 것입니다.
@@ -466,8 +466,8 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 
 다섯 가지 게임, 게임마다 다른 능력을 길러요 (유성 방어전은 무료, 나머지 네 게임은 각각 3번 무료 체험)
 ● 유성 방어전 (모두 연습): 답을 입력하면 레이저가 발사되어 작은 마을로 떨어지는 유성을 맞힙니다. 틀린 문제는 새로운 형태로 다시 나옵니다. 거꾸로 묻기(? × 7 = 56), 수 패턴(7, 14, ?, 28), 그리고 5웨이브마다 나오는 보스. 보물상자와 유도 미사일도 있습니다.
-● 유령 레이스 (빠르게): 20문제 시간 경주. 지난번의 나를 이기며, 아는 문제가 생각하지 않아도 떠오를 때까지 연습합니다.
-● 줄다리기 (대결): 두 사람이 마주 보고 겨룹니다. 어른과 하거나, 아이의 속도에 맞춰 주는 로봇과 해서 이기기도 하고 지기도 합니다.
+● 카드 짝 맞추기 (같은 값): 같은 수의 여러 모양(12, 3 × 4, 2 × 6)을 짝지어, 식을 보면 답이 바로 떠오르게 합니다. 혼자서 적은 횟수에 도전하거나, 로봇이나 친구와 번갈아 뒤집을 수 있습니다.
+● 줄다리기 (대결): 두 사람이 마주 보고 겨룹니다. 어른과 하거나, 아이의 속도에 맞춰 주는 로봇과 해서 이기기도 하고 지기도 합니다. “지난번의 나”와 속도를 겨루며 아는 문제가 생각하지 않아도 떠오르게 할 수도 있습니다.
 ● 크다 작다 (크기 비교): 문제 세 개 중에서 가장 큰 것이나 가장 작은 것을 찾습니다. 하나하나 다 계산하지 않아도 어림으로 찾을 수 있어, 수 감각을 기릅니다.
 ● 폭탄 해체반 (배수 찾기): 숫자판에서 한 단의 배수를 찾아내며 약수와 배수의 기초를 미리 다집니다. 덧셈·뺄셈을 연습할 때는 폭탄의 수가 되는 식을 찾으며 수 가르기와 모으기를 익힙니다.
 
@@ -500,9 +500,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 166／170 | Entrena el cálculo mental rápido: tablas de multiplicar, sumas y restas hasta 20. Lo que falla o tarda más vuelve más seguido. Cinco juegos, sin anuncios ni conexión. |
 | 簡短說明（Google Short description） | 77／80 | Derriba meteoros y enciende el mapa estelar. Domina las tablas. Sin anuncios. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplicar,tablas,cálculo mental,matemáticas,niños,práctica,segundo grado,tercer grado,sumas,restas |
-| 新功能（What's New） | 257／4000 | 1.5: Ahora en coreano y español. La cuerda del tira y afloja tiene dos colores y una estrella que brilla y gira. Los adultos pueden calificar la app desde «Para adultos» en Ajustes. Se corrigió que la tarjeta de ajustes se deslizara hacia los lados en iPad. |
+| 新功能（What's New） | 337／4000 | 1.6: El nuevo juego Memoria reemplaza a Carrera Fantasma: junta distintas formas del mismo número, solo o por turnos con el robot o un amigo. Jala la Cuerda tiene un rival nuevo, Tú de antes, para competir con tu mejor velocidad. Antes de que la mascota llegue a Supremo, el polvo estelar que se usa para cuidarla también la hace crecer. |
 
-**完整說明：Apple 版（App Store Connect）**（3983／4000）
+**完整說明：Apple 版（App Store Connect）**（3997／4000）
 
 ```text
 Escuadrón Meteoro 9×9 es un juego de cálculo mental rápido para niños de 2.º y 3.º grado: tablas de multiplicar, y sumas y restas hasta 20. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
@@ -519,8 +519,8 @@ El juego gratuito, Defensa Meteoro, ya ofrece casi toda la práctica. Si quiere 
 
 CINCO JUEGOS, CADA UNO DESARROLLA UNA HABILIDAD (Defensa Meteoro es gratis; los otros cuatro se pueden probar gratis 3 veces cada uno)
 ● Defensa Meteoro (de todo): al escribir la respuesta, un láser derriba los meteoros que caen sobre el pueblito. Lo fallado regresa de otras formas: al revés (? × 7 = 56), en serie (7, 14, ?, 28) y como jefe cada 5 oleadas. Y hay cofres y misiles buscadores.
-● Carrera Fantasma (rapidez): 20 preguntas contra el reloj, contra la propia carrera anterior, hasta que las respuestas salgan sin pensar.
-● Jala la Cuerda (duelo): dos jugadores frente a frente. Contra un adulto o contra un robot que se ajusta al ritmo de su hijo, para que a veces gane y a veces pierda.
+● Memoria (parejas): juntar distintas formas del mismo número (12, 3 × 4, 2 × 6). Solo, o por turnos con el robot o un amigo.
+● Jala la Cuerda (duelo): dos jugadores frente a frente. Contra un adulto o contra un robot que se ajusta al ritmo de su hijo, para que a veces gane y a veces pierda. O contra su propio yo de antes.
 ● ¿Mayor? ¿Menor? (comparar): tres operaciones; sin resolverlas todas, se estima cuál es la mayor o la menor. Desarrolla el sentido numérico.
 ● Brigada Bomba (múltiplos): encontrar los múltiplos de una tabla en una cuadrícula, una base para factores y múltiplos. Con sumas y restas, encontrar las operaciones que dan el número de la bomba, para aprender a descomponer números.
 
@@ -538,14 +538,14 @@ PARA PADRES
 ● ¿Teléfono o tableta nuevos? Con "Copia de seguridad" en Ajustes, un adulto pasa el progreso con un archivo o un código. Usted la guarda donde quiera; el juego nunca la sube.
 ● Hasta 4 niños, cada uno con su progreso. En Ajustes puede elegir qué tablas practicar (del 1 al 12).
 ● También puede cambiar a sumas y restas hasta 20 (llevando y prestando), o practicar ambas. Los cinco juegos las incluyen, y al fallar se muestran trucos como hacer 10 y los dobles.
-● Todo enlace fuera del juego pide antes que un adulto responda una pregunta.
+● Los enlaces fuera del juego piden que un adulto responda una pregunta.
 ● Disponible en español, inglés, chino tradicional, japonés y coreano.
 
 Política de privacidad: https://jiujiu.sanbaofang.com/privacy/es.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3982／4000）
+**完整說明：Google 版（Play Console）**（3996／4000）
 
 ```text
 Escuadrón Meteoro 9×9 es un juego de cálculo mental rápido para niños de 2.º y 3.º grado: tablas de multiplicar, y sumas y restas hasta 20. La meta no es solo "aprenderlas", sino pasar del "me las sé, pero a veces me equivoco" a responder rápido y bien, incluso con prisa.
@@ -562,8 +562,8 @@ El juego gratuito, Defensa Meteoro, ya ofrece casi toda la práctica. Si quiere 
 
 CINCO JUEGOS, CADA UNO DESARROLLA UNA HABILIDAD (Defensa Meteoro es gratis; los otros cuatro se pueden probar gratis 3 veces cada uno)
 ● Defensa Meteoro (de todo): al escribir la respuesta, un láser derriba los meteoros que caen sobre el pueblito. Lo fallado regresa de otras formas: al revés (? × 7 = 56), en serie (7, 14, ?, 28) y como jefe cada 5 oleadas. Y hay cofres y misiles buscadores.
-● Carrera Fantasma (rapidez): 20 preguntas contra el reloj, contra la propia carrera anterior, hasta que las respuestas salgan sin pensar.
-● Jala la Cuerda (duelo): dos jugadores frente a frente. Contra un adulto o contra un robot que se ajusta al ritmo de su hijo, para que a veces gane y a veces pierda.
+● Memoria (parejas): juntar distintas formas del mismo número (12, 3 × 4, 2 × 6). Solo, o por turnos con el robot o un amigo.
+● Jala la Cuerda (duelo): dos jugadores frente a frente. Contra un adulto o contra un robot que se ajusta al ritmo de su hijo, para que a veces gane y a veces pierda. O contra su propio yo de antes.
 ● ¿Mayor? ¿Menor? (comparar): tres operaciones; sin resolverlas todas, se estima cuál es la mayor o la menor. Desarrolla el sentido numérico.
 ● Brigada Bomba (múltiplos): encontrar los múltiplos de una tabla en una cuadrícula, una base para factores y múltiplos. Con sumas y restas, encontrar las operaciones que dan el número de la bomba, para aprender a descomponer números.
 
@@ -581,7 +581,7 @@ PARA PADRES
 ● ¿Teléfono o tableta nuevos? Con "Copia de seguridad" en Ajustes, un adulto pasa el progreso con un archivo o un código. Usted la guarda donde quiera; el juego nunca la sube.
 ● Hasta 4 niños, cada uno con su progreso. En Ajustes puede elegir qué tablas practicar (del 1 al 12).
 ● También puede cambiar a sumas y restas hasta 20 (llevando y prestando), o practicar ambas. Los cinco juegos las incluyen, y al fallar se muestran trucos como hacer 10 y los dobles.
-● Todo enlace fuera del juego pide antes que un adulto responda una pregunta.
+● Los enlaces fuera del juego piden que un adulto responda una pregunta.
 ● Disponible en español, inglés, chino tradicional, japonés y coreano.
 
 Política de privacidad: https://jiujiu.sanbaofang.com/privacy/es.html

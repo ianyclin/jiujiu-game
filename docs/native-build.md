@@ -100,7 +100,7 @@ Maven Central 偶爾回 429（瞬間請求太多），重跑即可。
 
 ## App 內購買（1.3）
 
-- 商品：一個**非消耗型** `unlock_all`（程式裡的 `IAP_ID`），解鎖幽靈競速、雙人拔河、哪個大、炸彈拆除。網頁版（不是 Capacitor）全部解鎖，不受影響。
+- 商品：一個**非消耗型** `unlock_all`（程式裡的 `IAP_ID`），解鎖記憶翻牌（1.6 前是幽靈競速）、雙人拔河、哪個大、炸彈拆除。網頁版（不是 Capacitor）全部解鎖，不受影響。
 - 判斷是不是 App：`Capacitor.isNativePlatform()`；`Capacitor.getPlatform()` 分 iOS／Android。
 - 開啟 app、回到前景（還沒解鎖時）都會 `getPurchases` 問商店：iOS 用 `onlyCurrentEntitlements`（目前帳號、含家人共享、不含已退款）；Android 只認 `purchaseState === "1"`，沒確認（acknowledge）的會補確認——在 Play 商店兌換的優惠碼也從這裡進來，**3 天內沒確認 Google 會自動退款**。
 - 退款不會自動鎖回去（怕商店一時查不到就鎖住付過錢的人）。

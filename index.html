@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icon/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
-<meta name="description" content="九九乘法練習遊戲：流星防衛戰、幽靈競速、雙人拔河、哪個大哪個小、炸彈拆除。錯題會更常出現，星圖看熟練度，每日任務、養寵物。">
+<meta name="description" content="九九乘法練習遊戲：流星防衛戰、記憶翻牌、雙人拔河、哪個大哪個小、炸彈拆除。錯題會更常出現，星圖看熟練度，每日任務、養寵物。">
 <title>九九流星隊</title>
 <!-- 字型自行託管（assets/fonts，OFL 授權，tools/make-fonts.py 只切出遊戲用到的字），不連 Google，離線也能用；swap：先用系統字型畫 -->
 <style>
@@ -281,21 +281,46 @@ html,body{overscroll-behavior:none}
 .fire-big:active{transform:translateY(4px);box-shadow:0 1px 0 #7a2e08;animation:none}
 @keyframes firepulse{50%{transform:scale(1.07);box-shadow:0 5px 0 #7a2e08,0 0 20px rgba(255,154,74,.9)}}
 
-/* ---------- 幽靈競速 ---------- */
+/* ---------- 計時列（哪個大、炸彈） ---------- */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px 4px}
 .topbar .link-btn,.topbar .timer{flex:none;white-space:nowrap} .topbar .prog{min-width:0;text-align:center;letter-spacing:.04em}   /* 窄螢幕：返回鈕和計時不折行，中間的進度讓它縮 */
 .timer{font-family:var(--f-num);font-size:30px;font-variant-numeric:tabular-nums;padding:2px 12px;border-radius:999px;background:rgba(8,17,31,.62);text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .timer small{font-family:var(--f-zh);font-size:13px;color:var(--muted);margin-left:6px;font-weight:700}
-.track{position:relative;padding:12px 14px 10px;border-radius:20px;background:var(--panel);border:1px solid var(--line);display:grid;gap:6px;width:100%;max-width:560px;margin-inline:auto}
-.lane-row{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:14px}
-.lane-label{font-size:12px;color:var(--muted);font-weight:700}
-.lane{position:relative;height:34px;margin-right:22px}
-.lane::before{content:'';position:absolute;left:0;right:-22px;top:50%;border-top:2px dashed var(--line)}
-.lane::after{content:'';position:absolute;right:-22px;top:4px;bottom:4px;width:8px;background:repeating-linear-gradient(var(--paper) 0 5px,#20344c 5px 10px);border-radius:2px}
-.racer{position:absolute;top:50%;left:0;transform:translate(-30%,-50%);transition:left .4s cubic-bezier(.3,1.5,.5,1)}
-.racer svg{width:42px;height:28px;display:block}
-.racer.g{opacity:.6}
-.ghost-note{font-size:12px;color:var(--mint);font-weight:700;text-align:right;min-height:1.2em}
+/* ---------- 記憶翻牌 ---------- */
+.mm-tries{flex:none;white-space:nowrap;font-weight:700;color:var(--muted);font-size:15px;min-width:4em;text-align:right}
+.mm-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0;padding-block:4px 14px;width:100%}
+.mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vh,12px);width:100%;max-width:400px}
+.mcard{height:clamp(62px,13.5vh,104px);perspective:600px;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;color:inherit;font:inherit}
+.mcard .inner{display:block;position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.mcard.open .inner,.mcard.done .inner{transform:rotateY(180deg)}
+.mcard .f{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border:2px solid var(--line)}
+.mcard .bk{background:linear-gradient(160deg,#2a3f58,#1b2b40);box-shadow:0 5px 0 var(--keyEdge)}
+.mcard .bk svg{width:30%;height:auto;opacity:.85}
+.mcard .fr{background:var(--paper);color:#08111f;transform:rotateY(180deg);font-family:var(--f-num);font-size:clamp(24px,7vw,34px);white-space:nowrap;box-shadow:0 5px 0 #93a9c0}
+.mcard .fr.eq{font-size:clamp(20px,5.6vw,28px)}
+.mcard.done .fr{background:rgba(95,242,208,.18);color:var(--mint);border-color:var(--mint);box-shadow:none}
+.mcard.done.p1 .fr{background:rgba(255,174,87,.18);color:#ffd2a1;border-color:var(--ember)}
+.mcard.done .inner{animation:mmGot .45s ease}
+.mcard.no .inner{animation:mmNo .45s ease}
+@keyframes mmGot{50%{transform:rotateY(180deg) scale(1.08)}}
+@keyframes mmNo{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.mm-grid.off .mcard{pointer-events:none}
+.mm-say{font-family:var(--f-num);font-size:clamp(20px,5.6vw,28px);color:var(--mint);min-height:1.4em;text-align:center}
+.mm-say.t{font-family:var(--f-zh);font-weight:900;color:var(--paper);font-size:clamp(17px,4.6vw,22px)}
+.mm-score{display:flex;justify-content:center;gap:10px;padding-bottom:4px}
+.mm-p{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:2px solid var(--line);background:var(--panel);opacity:.55;font-weight:700;max-width:46vw}
+.mm-p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-p b{font-family:var(--f-num);font-weight:400;font-size:24px;min-width:1.2em;text-align:center;color:var(--mint)}
+#mm-p1 b{color:#ffd2a1}
+.mm-p.on{opacity:1;border-color:var(--mint);box-shadow:0 0 0 3px rgba(95,242,208,.25)}
+#mm-p1.on{border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,174,87,.25)}
+@media (max-height:620px){.mcard{height:clamp(54px,12.4vh,90px)}.mm-in{gap:6px;padding-bottom:8px}}
+@media (max-width:360px){.mm-p{padding:0 10px 0 6px;font-size:13px;gap:6px}}
+@media (max-height:600px){#v-setup .card p{font-size:13px;margin-block:2px}#v-setup .card p+p{display:none}#v-opp{gap:6px}#v-opp button{padding:8px 12px;font-size:14px}}   /* 拔河多了「上次的自己」：320×568 開始鈕也要看得到 */
+@media (prefers-reduced-motion:reduce){.mcard .inner{transition:none}.mcard.done .inner,.mcard.no .inner{animation:none}}
+/* 拔河「上次的自己」：同一張臉換成半透明的虛線，像回放 */
+#s-versus.self .cpu-face rect{fill:rgba(95,242,208,.1);stroke:#5ff2d0;stroke-dasharray:5 4}
+#s-versus.self .cpu-face > path:first-of-type,#s-versus.self .cpu-face > circle:first-of-type{display:none}
 .qwrap{flex:1;display:grid;place-items:center;min-height:0}
 .qcard{display:flex;flex-direction:column;align-items:center;gap:10px}
 .qcard .aq{font-size:clamp(48px,14vw,96px)}
@@ -634,11 +659,11 @@ html,body{overscroll-behavior:none}
           <span class="m-d" data-t="meteor.desc"></span>
           <span class="m-tag" data-t="meteor.tag"></span>
         </button>
-        <button class="mode" id="go-ghost" type="button">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><g opacity=".55" stroke="#5ff2d0" stroke-width="2" fill="none" stroke-dasharray="4 3"><path d="M8 22h22l8 6-8 6H8z"/></g><path d="M14 40h24l9 7-9 7H14z" fill="#ffd23f"/><circle cx="34" cy="47" r="3" fill="#08111f"/><path d="M14 42 6 47l8 5z" fill="#ff6161"/><path d="M50 10v44" stroke="#f2f6fb" stroke-width="2"/><path d="M50 10h10v8H50z" fill="#f2f6fb"/></svg>
-          <span class="m-t"><span data-t="ghost.name"></span><em id="b-ghost"></em></span>
-          <span class="m-d" data-t="ghost.desc"></span>
-          <span class="m-tag" data-t="ghost.tag"></span>
+        <button class="mode" id="go-memo" type="button">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="14" width="24" height="34" rx="5" fill="#2a3f58" stroke="#93a9c0" stroke-width="2" transform="rotate(-10 17 31)"/><path d="m17 25 2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6z" fill="#ffd23f" transform="rotate(-10 17 31)"/><rect x="33" y="12" width="26" height="36" rx="5" fill="#f2f6fb" stroke="#5ff2d0" stroke-width="2.5" transform="rotate(8 46 30)"/><text x="46" y="36" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="17" fill="#08111f" transform="rotate(8 46 30)">3×4</text><path d="M22 56h20" stroke="#5ff2d0" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="m-t"><span data-t="memo.name"></span><em id="b-memo"></em></span>
+          <span class="m-d" data-t="memo.desc"></span>
+          <span class="m-tag" data-t="memo.tag"></span>
           <span class="m-lock" hidden></span>
         </button>
         <button class="mode" id="go-versus" type="button">
@@ -701,24 +726,35 @@ html,body{overscroll-behavior:none}
     </div>
   </section>
 
-  <section class="screen" id="s-ghost" hidden>
+  <section class="screen" id="s-memo" hidden>
     <div class="topbar">
       <button class="link-btn" type="button" data-home data-t="back"></button>
-      <div class="timer"><span id="g-timer">0.0</span><small data-t="secUnit"></small></div>
+      <div class="prog" id="mm-prog"></div>
+      <div class="mm-tries" id="mm-tries"></div>
     </div>
-    <div class="track">
-      <div class="lane-row"><span class="lane-label" data-t="g.you"></span><div class="lane"><div class="racer" id="g-you"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M8 4h22l10 10-10 10H8z" fill="#ffd23f"/><circle cx="27" cy="14" r="3.5" fill="#08111f"/><path d="M8 7 1 14l7 7z" fill="#ff6161"/></svg></div></div></div>
-      <div class="lane-row"><span class="lane-label" id="g-glabel" data-t="g.newbie"></span><div class="lane"><div class="racer g" id="g-ghost"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M8 4h22l10 10-10 10H8z" fill="none" stroke="#5ff2d0" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M8 7 1 14l7 7z" fill="#5ff2d0" opacity=".6"/></svg></div></div></div>
-      <div class="ghost-note" id="g-note"></div>
+    <div class="mm-score" id="mm-score" hidden>
+      <div class="mm-p" id="mm-p0"><b id="mm-s0">0</b><span id="mm-n0"></span></div>
+      <div class="mm-p" id="mm-p1"><b id="mm-s1">0</b><span id="mm-n1"></span></div>
     </div>
-    <div class="qwrap">
-      <div class="qcard" id="g-card">
-        <div class="prog" id="g-prog"></div>
-        <div class="aq" id="g-q"></div>
-        <div class="hint" id="g-hint"></div>
+    <div class="mm-in">
+      <div class="mm-grid" id="mm-grid"></div>
+      <div class="mm-say" id="mm-say" aria-live="polite"></div>
+    </div>
+    <div class="overlay" id="mm-setup" hidden>
+      <div class="card">
+        <h3 data-t="memo.name"></h3>
+        <p data-t="mm.setup"></p>
+        <div class="opt" role="group" data-ta="mm.oppAria" id="mm-opp">
+          <button type="button" data-opp="solo" aria-pressed="true" data-t="mm.opp.solo"></button>
+          <button type="button" data-opp="cpu" aria-pressed="false" data-t="mm.opp.cpu"></button>
+          <button type="button" data-opp="duo" aria-pressed="false" data-t="mm.opp.duo"></button>
+        </div>
+        <div class="btn-col">
+          <button class="btn" type="button" id="mm-start" data-t="mm.start"></button>
+          <button class="btn alt" type="button" data-home data-t="home"></button>
+        </div>
       </div>
     </div>
-    <div class="dock"><div class="pad" id="g-pad"></div></div>
   </section>
 
   <section class="screen" id="s-versus" hidden>
@@ -760,6 +796,7 @@ html,body{overscroll-behavior:none}
         <p style="color:var(--mint)" data-t="v.setup2"></p>
         <div class="opt" role="group" data-ta="v.oppAria" id="v-opp">
           <button type="button" data-opp="cpu" aria-pressed="true" data-t="v.opp.cpu"></button>
+          <button type="button" data-opp="self" aria-pressed="false" data-t="v.opp.self"></button>
           <button type="button" data-opp="easy" aria-pressed="false" data-t="v.opp.easy"></button>
           <button type="button" data-opp="hard" aria-pressed="false" data-t="v.opp.hard"></button>
         </div>
@@ -1133,8 +1170,8 @@ html,body{overscroll-behavior:none}
       <div class="hgrp" data-t="help.games"></div>
       <h4 data-t="meteor.name"></h4>
       <ul class="rules" data-th="hs.meteor"></ul>
-      <h4 data-t="ghost.name"></h4>
-      <ul class="rules" data-th="hs.ghost"></ul>
+      <h4 data-t="memo.name"></h4>
+      <ul class="rules" data-th="hs.memo"></ul>
       <h4 data-t="versus.name"></h4>
       <ul class="rules" data-th="hs.versus"></ul>
       <h4 data-t="cmp.name"></h4>
@@ -1156,8 +1193,8 @@ html,body{overscroll-behavior:none}
       <ul class="rules" data-th="help.combo"></ul>
       <h4 class="app-only" data-t="help.unlockT"></h4>
       <ul class="rules app-only help-unlock"></ul>
-      <h4 data-t="ghost.name"></h4>
-      <ul class="rules" data-th="help.ghost"></ul>
+      <h4 data-t="memo.name"></h4>
+      <ul class="rules" data-th="help.memo"></ul>
       <h4 data-t="versus.name"></h4>
       <ul class="rules" data-th="help.versus"></ul>
       <h4 data-t="cmp.name"></h4>
@@ -1223,12 +1260,12 @@ const STR = {
     'brand.mark': '九九', 'brand.sub': '流星隊', 'brand.note': '打下流星・點亮星圖',
     'menu.modes': '遊戲模式', 'menu.map': '星圖', 'menu.wrong': '錯題本', 'menu.pet': '寵物', 'menu.quest': '今日任務', 'menu.help': '遊戲說明', 'menu.set': '設定',
     'meteor.name': '流星防衛戰', 'meteor.desc': '答對就發射雷射，打下往小鎮掉的流星。',
-    'ghost.name': '幽靈競速', 'ghost.desc': '20 題計時賽，追過上次的自己。',
+    'memo.name': '記憶翻牌', 'memo.desc': '翻開兩張，答案一樣就配成一對。',
     'versus.name': '雙人拔河', 'versus.desc': '面對面搶答，跟大人比，也能跟機器人比。',
     'cmp.name': '哪個大？哪個小？', 'cmp.desc': '三個算式，點出答案最大（或最小）的那個。',
     'bomb.name': '炸彈拆除', 'bomb.desc': '引線燒完前，點掉炸彈上那個數的倍數！', 'bomb.descAdd': '引線燒完前，點掉答案是炸彈上那個數的算式！', 'bomb.descBoth': '引線燒完前，點掉炸彈要的倍數或算式！',
-    'meteor.tag': '全部都練', 'ghost.tag': '練速度', 'versus.tag': '一起比', 'cmp.tag': '比大小', 'bomb.tag': '找倍數', 'bomb.tagAdd': '找算式', 'bomb.tagBoth': '找倍數・算式',
-    'best.meteor': '最高 {n} 分', 'best.sudden': '即死 {n} 分', 'best.ghost': '最佳 {s} 秒', 'best.cmp': '最快 {s} 秒', 'best.bomb': '最快 {s} 秒',
+    'meteor.tag': '全部都練', 'memo.tag': '找相等', 'versus.tag': '一起比', 'cmp.tag': '比大小', 'bomb.tag': '找倍數', 'bomb.tagAdd': '找算式', 'bomb.tagBoth': '找倍數・算式',
+    'best.meteor': '最高 {n} 分', 'best.sudden': '即死 {n} 分', 'best.memo': '最少 {n} 次', 'best.cmp': '最快 {s} 秒', 'best.bomb': '最快 {s} 秒',
     // 乘法表範圍
     'range.to': '{a} 到 {b}', 'note.only': '只練 {t} 的乘法表', 'note.add': '正在練 20 以內加減', 'note.both': '乘法和加減一起練', 'note.plus': '加上 {t} 的乘法表', 'map.only': '目前只練 {t} 的乘法表', 'map.plus': '目前加上 {t} 的乘法表',
     'set.tableAria': '{n} 的乘法表', 'set.d.std': '1 到 9 都亮，就是九九乘法，{c} 題', 'set.d.plus': '九九再加上 {t} 的乘法表，最大到 {m} × {m}，{c} 題',
@@ -1250,19 +1287,15 @@ const STR = {
     // 結果卡
     'r.score': '分數', 'r.new': '新紀錄！', 'r.bestPts': '最高紀錄 {n} 分', 'r.wave': '抵達波數', 'r.combo': '最高連擊', 'r.acc': '答對率', 'r.avg': '平均每題', 'r.best': '最高紀錄', 'r.total': '總時間',
     'r.wlabel': '這次答錯的題目，再看一眼',
-    // 幽靈競速
-    'g.you': '你', 'g.newbie': '新手幽靈', 'g.best': '最快的你', 'g.target': '目標：{s} 秒內完成', 'g.targetSlow': '目標：{s} 秒內完成（幽靈放慢了一點）',
-    'g.first': '第一次挑戰：先贏過每題 3.6 秒的新手幽靈', 'g.prog': '第 {i} / {n} 題', 'g.ghostDone': '幽靈已經到終點了，衝啊！',
-    'g.n.firstWin': '贏過新手幽靈！這次成績會變成下次的幽靈', 'g.n.first': '成績已記下，下次跟自己比', 'g.n.best': '新紀錄！比之前最快還快 {s} 秒',
-    'g.n.slow': '追過放慢的幽靈了！離最快紀錄還差 {s} 秒', 'g.n.behind': '差最快紀錄 {s} 秒，再一次！',
-    'g.t.win': '你追過幽靈了！', 'g.t.caught': '追上幽靈了！', 'g.t.lose': '幽靈先到了…',
+    // 記憶翻牌
+    'mm.setup': '翻開兩張牌，答案一樣（像 3 × 4 和 2 × 6）就配成一對，還可以再翻。不一樣就蓋回去，記住它們在哪裡！', 'mm.oppAria': '跟誰玩', 'mm.opp.solo': '自己玩（翻越少次越好）', 'mm.opp.cpu': '跟機器人輪流翻', 'mm.opp.duo': '兩個人輪流翻', 'mm.start': '開始翻牌', 'mm.prog': '配對 {n} / {t}', 'mm.tries': '翻了 {n} 次', 'mm.turn': '輪到{who}', 'mm.more': '配到了！{who}再翻一次', 'mm.unit': '次', 'mm.t.done': '全部配完了！', 'mm.n.first': '第一次的紀錄：翻了 {n} 次', 'mm.n.best': '新紀錄！比之前少翻 {d} 次', 'mm.n.behind': '最少紀錄是 {n} 次，再挑戰看看！', 'r.tries': '翻了幾次', 'r.fewest': '最少紀錄', 'mm.pairsL': '配到的對數', 'mm.t.win': '{who}贏了！', 'mm.t.tie': '平手！', 'mm.t.cpuWin': '機器人贏了',
     // 雙人拔河
     'v.challenger': '挑戰者', 'v.cpu': '機器人', 'v.captain': '小隊長', 'v.thinking': '我在算…', 'v.pauseAria': '暫停對戰', 'v.again': '再一局',
     'v.setup1': '平板平放在兩人中間。答對一題就把星星往自己這邊拉一格，先拉到底的人贏。答錯會停 1 秒。', 'v.setup2': '下方「小隊長」的答題會記進星圖。',
     'v.oppAria': '對手', 'v.opp.cpu': '對手：機器人（跟你差不多快）', 'v.opp.easy': '對手：真人，一樣難的題目', 'v.opp.hard': '對手：大人加難（兩位數 × 一位數）', 'v.opp.hardAdd': '對手：大人加難（兩位數 ± 兩位數）', 'v.opp.hardBoth': '對手：大人加難（兩位數的乘法、加減）', 'v.start': '開始對戰',
     'v.paused': '對戰暫停', 'v.resume': '繼續對戰', 'v.ready': '我準備好了！', 'v.oops': '啊，算錯了！', 'v.got': '算出來了！', 'v.pull': '換我拉！',
     'v.slip2': '繩子變滑了！拉兩格', 'v.slip3': '繩子變滑了！拉三格', 'v.cpuWin': '機器人贏了', 'v.win': '勝利！', 'v.lose': '下次再拉回來！',
-    'v.cpuHappy': '好險！再一次？', 'v.cpuSad': '你好厲害，再來一次？',
+    'v.cpuHappy': '好險！再一次？', 'v.cpuSad': '你好厲害，再來一次？', 'v.opp.self': '對手：上次的自己（追過最快的你）', 'v.self': '上次的你', 'v.selfGo0': '第一次！我照你平常的速度，來追我！', 'v.selfGo': '我每題 {s} 秒，來追我！', 'v.selfGoSlow': '我每題 {s} 秒（放慢了一點），來追我！', 'v.selfWin': '上次的你贏了', 'v.selfNew': '新紀錄！每題 {s} 秒，下次的我會變快', 'v.selfBeat': '你追過我了！最快紀錄是每題 {s} 秒', 'v.selfLose': '差一點！下次我會慢一點點',
     // 哪個大／哪個小
     'c.big': '哪個最大？', 'c.small': '哪個最小？', 'c.streak': '連對 {n} 題，數字更接近了', 'c.prog': '第 {i} / {n} 題・答對 {ok}',
     'c.wantBig': '最大的是 {eq}，點它繼續', 'c.wantSmall': '最小的是 {eq}，點它繼續',
@@ -1292,7 +1325,7 @@ const STR = {
     'pet.legendAria': '傳說蛋，還沒解鎖', 'pet.unknown': '？？？', 'pet.needBadges': '徽章 {n}/{m}', 'pet.needBye': '送一隻回家', 'pet.canPick': '可以選了', 'pet.soon': '即將登場',
     'pet.alumni': '回家的夥伴（點一下去看牠）', 'alum.aria': '去看{name}', 'alum.sub': '{stage}・住在{home}', 'alum.back': '請牠回來', 'alum.swap': '跟{cur}換',
     'alum.swapNote': '{cur}會先回{home}休息，長大的進度都會留著，想牠的時候再換回來。', 'alum.backToast': '{name}回來了！',
-    'care.title': '照顧牠（花星塵，愛心會變多）', 'care.fav': '♥最愛', 'care.got': '{name}很開心！愛心 +{n}', 'care.favT': '是{name}最愛的！愛心 +{n}', 'care.lack': '星塵不夠，還差 ★{n}', 'care.pat': '摸摸{name}！愛心 +1（每天第一次）', 'care.patAria': '摸摸{name}',
+    'care.title': '照顧牠（花星塵，愛心會變多）', 'care.titleG': '照顧牠（花星塵，牠會長大，愛心也會變多）', 'care.gotG': '{name}很開心，也長大了一點！愛心 +{n}', 'care.favTG': '是{name}最愛的！長大了一點，愛心 +{n}', 'mm.card': '第 {n} 張牌', 'care.fav': '♥最愛', 'care.got': '{name}很開心！愛心 +{n}', 'care.favT': '是{name}最愛的！愛心 +{n}', 'care.lack': '星塵不夠，還差 ★{n}', 'care.pat': '摸摸{name}！愛心 +1（每天第一次）', 'care.patAria': '摸摸{name}',
     'love.full': '♥', 'love.empty': '♡', 'love.0': '剛認識', 'love.1': '朋友', 'love.2': '好朋友', 'love.3': '很要好', 'love.4': '最好的朋友', 'love.5': '一輩子的好朋友', 'love.up': '{name}更喜歡你了！現在是「{t}」', 'love.aria': '愛心 {n} 顆：{t}',
     'food.cookie': '餅乾', 'food.carrot': '紅蘿蔔', 'food.fish': '小魚', 'food.melon': '西瓜', 'food.cake': '蛋糕', 'food.candy': '星星糖', 'food.ball': '丟球', 'food.dance': '跳舞',
     'bbuy.go': '用 ★{n} 換 1 個徽章（每天 1 次）', 'bbuy.sure': '確定換？再按一次（★{n}）', 'bbuy.done': '今天換過徽章了（每天 1 次）', 'bbuy.lack': '星塵不夠，還差 ★{n}（每日任務也能拿徽章喔）', 'bbuy.ok': '換到 1 個徽章！現在有 {n} 個',
@@ -1310,7 +1343,7 @@ const STR = {
     'map.cellNew': '<b>{eq}</b>　還沒遇過這題。', 'map.cell': '<b>{eq}</b>　{st}<br>答過 {n} 次・最近約 {t} 想出答案・答錯過 {w} 次',
     // 每日任務
     'q.answers': '答對 {n} 題（哪個遊戲都算）', 'q.combo': '流星防衛戰連擊 {n}', 'q.wave': '流星防衛戰打到第 {n} 波', 'q.boss': '打倒 1 隻錯題魔王', 'q.chest': '開 {n} 個寶箱',
-    'q.ghost': '幽靈競速跑完 1 次', 'q.ghostwin': '幽靈競速追過幽靈', 'q.cmp': '哪個大？哪個小？玩 1 局', 'q.cmpperfect': '哪個大？哪個小？10 題全對',
+    'q.cmp': '哪個大？哪個小？玩 1 局', 'q.memo': '記憶翻牌玩 1 局', 'q.memofew': '自己玩記憶翻牌，12 次內配完', 'q.selfwin': '拔河贏過上次的自己', 'q.cmpperfect': '哪個大？哪個小？10 題全對',
     'q.bomb': '拆掉 {n} 顆炸彈', 'q.bomball': '炸彈拆除 5 顆全拆', 'q.versus': '雙人拔河玩 1 局', 'q.stars': '點亮 {n} 顆新星星',
     'q.done': '完成', 'q.allDone': '今天全部完成！', 'q.meta': '徽章 <em>×{b}</em>', 'q.metaStreak': '徽章 <em>×{b}</em>・連續 <em>{s}</em> 天',
     'q.toast': '任務完成：{t}　星塵 +10', 'q.gear': '寵物可以戴{g}了！到寵物頁給牠戴上', 'q.gearHidden': '神祕配件出現了：{g}！到寵物頁看看',
@@ -1332,27 +1365,27 @@ const STR = {
     author: '指數三寶飯', 'legal.id': '（ianyclin）', 'legal.rights': '保留所有權利。',
     'about.title': '關於<span class="brand-t">九九流星隊</span>', 'about.what': '這是什麼', 'about.parents': '給家長', 'about.made': '製作',
     'about.whatL': '<li>給小學生（約二、三年級）練九九乘法的遊戲。目標不是「學會」，是把「都會但偶爾背錯」練到<b>又快又不會錯</b>。</li><li>答錯的題目會偷偷更常出現，孩子只覺得在玩。星圖看得到每一題熟不熟。</li><li>也可以在設定改練 <b>20 以內的加減</b>（進位、退位）。答錯時會教湊十、雙倍等算法。</li>',
-    'about.gamesT': '五個遊戲練什麼', 'about.gamesL': '<li><b>流星防衛戰</b>：主要的練習，什麼都練。答錯的題會換個方式再考（反著問、數列、魔王）。</li><li><b>幽靈競速</b>：跟上次的自己比快，把會的題練到不用想。</li><li><b>雙人拔河</b>：跟大人或機器人比，機器人的速度跟著孩子調整，有輸有贏。</li><li><b>哪個大？哪個小？</b>：比大小、估算的數感。是選擇題，不會點亮星圖。</li><li><b>炸彈拆除</b>：乘法是認出某個乘法表的倍數（因數的感覺）；加減是找出答案等於某個數的算式（數的分解）。也是選擇題。</li><li>星圖的星星只靠打出答案的遊戲（流星、幽靈、拔河）點亮：認得出來不等於打得出來。</li>',
+    'about.gamesT': '五個遊戲練什麼', 'about.gamesL': '<li><b>流星防衛戰</b>：主要的練習，什麼都練。答錯的題會換個方式再考（反著問、數列、魔王）。</li><li><b>雙人拔河</b>：跟大人或機器人比，機器人的速度跟著孩子調整，有輸有贏；也可以跟「上次的自己」比快，把會的題練到不用想。</li><li><b>記憶翻牌</b>：同一個數的不同樣子配成一對（12、3 × 4、2 × 6），練「看到算式就想到答案」，也練記憶。是選擇題，不會點亮星圖。</li><li><b>哪個大？哪個小？</b>：比大小、估算的數感。是選擇題，不會點亮星圖。</li><li><b>炸彈拆除</b>：乘法是認出某個乘法表的倍數（因數的感覺）；加減是找出答案等於某個數的算式（數的分解）。也是選擇題。</li><li>星圖的星星只靠打出答案的遊戲（流星、拔河）點亮：認得出來不等於打得出來。</li>',
     'about.parentsL': '<li><b>沒有廣告、沒有追蹤、不收集任何資料</b>。所有紀錄只存在這台裝置裡。</li><li>每個人的紀錄分開存（主選單「誰在玩」）。換裝置時，請用「設定 → 家長區 → 備份紀錄」搬過去；刪掉 app 或清除資料，紀錄就不見了。想重來可以在星圖頁「清除所有紀錄」（要大人解一題）。</li><li>想刪掉寵物（現在的或回家的夥伴），在「設定 → 家長區 → 刪除寵物」（要大人解一題）。星塵和配件會留著。</li>',
     'about.author': '作者：<a href="#" class="about-fb">指數三寶飯</a>（就是一個三寶爸）。',
     privacy: '隱私權政策', 'about.priv': '<a href="#" class="about-priv">隱私權政策</a>：我們不收集任何資料（要大人解一題才會打開）。',
     'about.credits': '寵物與配件插畫由 AI 生成。字型是 Chiron GoRound TC、Zen Maru Gothic 與 Lilita One（SIL 開源字型授權），跟遊戲放在一起，不會連到外面。音樂和音效都是程式即時合成的。',
-    'about.ver': '版本 1.5。© 2026 指數三寶飯 保留所有權利。', 'about.ded': '獻給一直支持我的老婆和三個寶貝', 'about.env': '　畫面 {w}×{h}，畫布 {cw}×{ch} @{d}',
+    'about.ver': '版本 1.6。© 2026 指數三寶飯 保留所有權利。', 'about.ded': '獻給一直支持我的老婆和三個寶貝', 'about.env': '　畫面 {w}×{h}，畫布 {cw}×{ch} @{d}',
     'gate.title': '請大人來一下', 'gate.why': '要打開外面的網頁，請大人先回答這一題。', 'gate.go': '前往', 'gate.ok': '答對了！', 'gate.wait': '答錯太多次了，30 秒後再試。', 'gate.no': '不對喔，換一題',
     rotate: '請把手機轉直',
     // 遊戲說明（每段是一串 <li>）
-    'help.simple': '簡單版', 'help.full': '完整版', 'hs.meteor': '<li>流星上有算式，打出答案就能打掉它。</li><li>答錯了，流星會亮出答案，照著再打一次。流星掉到小鎮會扣 1 顆心，心沒了就結束。</li><li>每 5 波有<b>魔王</b>，要一次就答對才打得到它。</li>', 'hs.ghost': '<li>20 題，跟「<b>最快的你</b>」賽跑。</li><li>比它先答完，就是新紀錄！</li>', 'hs.versus': '<li>兩個人面對面搶答，答對就把星星拉過來一格。</li><li>先拉到底的人贏。沒有人陪你？可以選<b>機器人</b>。</li>', 'hs.cmp': '<li>有三個算式。問「<b>最大</b>」就點答案最大的，問「<b>最小</b>」就點答案最小的。</li><li>一局 10 題，全對才會記下時間。</li>', 'hs.bomb': '<li>炸彈上寫 7，就把 7 的乘法表答案都點掉。練加減時，點<b>答案是那個數的算式</b>。</li><li>點錯或引線燒完會爆炸。5 顆全拆就贏了！</li>', 'hs.other': '<li><b>星圖</b>：答對又快的題目，會亮成星星。</li><li><b>寵物</b>：答對會得到星塵，拿去餵寵物，牠就會長大。</li><li><b>每日任務</b>：每天 3 個，全部完成拿一個徽章。</li>',
-    'help.games': '五個遊戲', 'help.addT': '練加減', 'help.add': '<li>大人可以在「設定」的「要練什麼」選<b>乘法</b>、<b>加減</b>或<b>都練</b>。</li><li>加減是 20 以內，像 <b>8 + 7</b>、<b>15 − 8</b>，有時候是 <b>7 + ? = 15</b>。</li><li>答錯了會教你怎麼算：<b>雙倍</b>（7 + 8 想成 7 + 7 再加 1）、<b>湊十</b>（8 + 7 想成 8 + 2 = 10，再加 5）、<b>湊十的好朋友</b>（4 和 6）、<b>想加法</b>（15 − 8 想成 8 + 7 = 15）。</li><li>有教你怎麼算的時候，流星和幽靈會<b>停 3 秒</b>。照著答案打完就繼續。</li><li>選「都練」時，比較不熟的那一種會出比較多。</li><li>三個數相加（<b>6 + 5 + 4</b>）時，先找<b>湊十的好朋友</b>（6 和 4），再加剩下的。</li><li>哪個大也會出加減。炸彈拆除會變成找<b>答案是炸彈上那個數的算式</b>，像 13 就點 8 + 5、6 + 7。</li><li>星圖上面可以切到<b>加減</b>，看每一題熟不熟。</li>', 'help.other': '其他', 'help.chestT': '寶箱流星', 'help.comboT': '連擊', 'help.whoT': '誰在玩', 'help.questT': '每日任務',
-    'help.meteor': '<li>流星上有算式，打出答案，砲台就會發射雷射打掉它。砲台會一直瞄準<b>同一顆</b>直到打掉；有別顆快掉到地上了，才會先轉過去打它，這時下面的題目會跳一下。</li><li>答錯了流星會亮出答案，<b>照著再打一次</b>就能打掉。加減題還會教你怎麼算，像 7 + 8：<b>雙倍</b> 7 + 7 = 14，再加 1；或<b>湊十</b> 8 + 2 = 10，10 + 5 = 15。有教你怎麼算的時候，流星會<b>停 3 秒</b>，讓你看清楚。</li><li>練乘法時，有時候流星上寫「7 的倍數」加一串數字「7、14、?、28」，<b>打出問號的數字</b>就好。幽靈競速和拔河也會遇到。</li><li>流星掉到小鎮會<b>扣 1 顆心</b>。一整波都沒失誤 +50 分。</li><li>每 5 波出現<b>錯題魔王</b>，專出你常錯或還不熟的題目。要<b>一次就答對</b>才算打中一下，打中 6 下以上才打得倒，波數越高血越多。魔王來的時候沒有小流星，專心打牠就好。打倒 +200 分、<b>必掉寶箱</b>。</li><li>魔王掉到小鎮也是<b>扣 1 顆心</b>，然後下一波就開始了。</li><li>補心只靠寶箱，心最多 3 顆。</li><li><b>一擊即死</b>：只有 1 顆心，最高分另計。</li>',
+    'help.simple': '簡單版', 'help.full': '完整版', 'hs.meteor': '<li>流星上有算式，打出答案就能打掉它。</li><li>答錯了，流星會亮出答案，照著再打一次。流星掉到小鎮會扣 1 顆心，心沒了就結束。</li><li>每 5 波有<b>魔王</b>，要一次就答對才打得到它。</li>', 'hs.memo': '<li>一次翻兩張牌，<b>答案一樣</b>就配成一對（像 3 × 4 和 2 × 6）。</li><li>翻的次數越少越好。也可以跟機器人或朋友輪流翻。</li>', 'hs.versus': '<li>兩個人面對面搶答，答對就把星星拉過來一格。</li><li>先拉到底的人贏。沒有人陪你？可以選<b>機器人</b>。</li><li>想破紀錄？選<b>上次的自己</b>。</li>', 'hs.cmp': '<li>有三個算式。問「<b>最大</b>」就點答案最大的，問「<b>最小</b>」就點答案最小的。</li><li>一局 10 題，全對才會記下時間。</li>', 'hs.bomb': '<li>炸彈上寫 7，就把 7 的乘法表答案都點掉。練加減時，點<b>答案是那個數的算式</b>。</li><li>點錯或引線燒完會爆炸。5 顆全拆就贏了！</li>', 'hs.other': '<li><b>星圖</b>：答對又快的題目，會亮成星星。</li><li><b>寵物</b>：答對會得到星塵，拿去餵寵物，牠就會長大。</li><li><b>每日任務</b>：每天 3 個，全部完成拿一個徽章。</li>',
+    'help.games': '五個遊戲', 'help.addT': '練加減', 'help.add': '<li>大人可以在「設定」的「要練什麼」選<b>乘法</b>、<b>加減</b>或<b>都練</b>。</li><li>加減是 20 以內，像 <b>8 + 7</b>、<b>15 − 8</b>，有時候是 <b>7 + ? = 15</b>。</li><li>答錯了會教你怎麼算：<b>雙倍</b>（7 + 8 想成 7 + 7 再加 1）、<b>湊十</b>（8 + 7 想成 8 + 2 = 10，再加 5）、<b>湊十的好朋友</b>（4 和 6）、<b>想加法</b>（15 − 8 想成 8 + 7 = 15）。</li><li>有教你怎麼算的時候，流星會<b>停 3 秒</b>。照著答案打完就繼續。</li><li>選「都練」時，比較不熟的那一種會出比較多。</li><li>三個數相加（<b>6 + 5 + 4</b>）時，先找<b>湊十的好朋友</b>（6 和 4），再加剩下的。</li><li>哪個大也會出加減。炸彈拆除會變成找<b>答案是炸彈上那個數的算式</b>，像 13 就點 8 + 5、6 + 7。</li><li>星圖上面可以切到<b>加減</b>，看每一題熟不熟。</li>', 'help.other': '其他', 'help.chestT': '寶箱流星', 'help.comboT': '連擊', 'help.whoT': '誰在玩', 'help.questT': '每日任務',
+    'help.meteor': '<li>流星上有算式，打出答案，砲台就會發射雷射打掉它。砲台會一直瞄準<b>同一顆</b>直到打掉；有別顆快掉到地上了，才會先轉過去打它，這時下面的題目會跳一下。</li><li>答錯了流星會亮出答案，<b>照著再打一次</b>就能打掉。加減題還會教你怎麼算，像 7 + 8：<b>雙倍</b> 7 + 7 = 14，再加 1；或<b>湊十</b> 8 + 2 = 10，10 + 5 = 15。有教你怎麼算的時候，流星會<b>停 3 秒</b>，讓你看清楚。</li><li>練乘法時，有時候流星上寫「7 的倍數」加一串數字「7、14、?、28」，<b>打出問號的數字</b>就好。拔河也會遇到。</li><li>流星掉到小鎮會<b>扣 1 顆心</b>。一整波都沒失誤 +50 分。</li><li>每 5 波出現<b>錯題魔王</b>，專出你常錯或還不熟的題目。要<b>一次就答對</b>才算打中一下，打中 6 下以上才打得倒，波數越高血越多。魔王來的時候沒有小流星，專心打牠就好。打倒 +200 分、<b>必掉寶箱</b>。</li><li>魔王掉到小鎮也是<b>扣 1 顆心</b>，然後下一波就開始了。</li><li>補心只靠寶箱，心最多 3 顆。</li><li><b>一擊即死</b>：只有 1 顆心，最高分另計。</li>',
     'help.chest': '<li>第 2 波起，<b>? × 7 = 56</b>、<b>7 + ? = 15</b> 這種反過來問的流星，還有 <b>6 + 5 + 4</b> 這種三個數相加的，會帶著寶箱。<b>一次就答對</b>打掉它，就會掉一樣東西。</li><li>寶箱有三種：<b>銀色</b>常見、<b>金色</b>少見、<b>彩虹色</b>稀有，越稀有開起來越熱鬧。</li><li>銀色：+30 分、時間凍結、<b>連擊護盾</b>。金色：雙倍得分 10 秒、無敵 10 秒、<b>追蹤飛彈</b>。</li><li>連擊護盾：右上角的連擊數字會罩在一顆亮亮的泡泡裡。答錯或流星掉到小鎮時幫你擋一次，<b>連擊不會歸零</b>，泡泡就破了。已經有泡泡了，再拿到就變成 +50 分。</li><li>追蹤飛彈最多存 3 枚（滿了再拿到就變成 +50 分），左上角會顯示你有幾枚。魔王出現時，鍵盤上面會跳出一顆閃閃的<b>「發射」鈕</b>，按一下射一枚，每枚扣魔王 1 滴血，但最後 1 滴要自己打。</li><li>彩虹色：<b>超新星</b>把正在掉的小流星全部清掉（你正在打的那顆和魔王除外）、<b>無敵 20 秒</b>、<b>補一顆心</b>（心已經 3 顆、或一擊即死模式，就變成 +100 分）。</li>',
     'help.combo': '<li>每題 10 分，2.5 秒內答對再 +5。每連擊 5 題，分數多乘 1 倍，最多 5 倍。答錯後照著重打只有 3 分，也不算連擊。</li><li>連擊 10、30、50、100 有慶祝動畫。答錯或流星落地，連擊歸零。</li>',
-    'help.ghost': '<li>20 題計時。另一條跑道是<b>最快的你</b>（你最好的一次），追過它就是新紀錄。第一次是跟<b>新手幽靈</b>跑。</li><li>輸了幽靈會慢一點點（最多三次），追過它就會慢慢變回最快的你。</li><li>加減題答錯、有教你怎麼算的時候，你和幽靈都會<b>停 3 秒</b>，讓你看怎麼算，不算時間。</li>',
-    'help.versus': '<li>平板放中間，面對面搶答。答對把星星拉過來一格，先拉到底的贏；答錯停 1 秒。</li><li>拉很久還分不出勝負，<b>繩子會變滑</b>：45 秒後一次拉兩格，一分半後一次拉三格。</li><li>下方「小隊長」的作答會記進星圖和錯題本。</li><li>沒有人陪你玩？選<b>機器人</b>當對手。它算題的速度跟你平常差不多，你落後它會慢一點，你領先它會快一點，偶爾也會算錯。</li><li>跟大人玩？選<b>大人加難</b>，大人的題目是兩位數，比較公平。</li>',
-    'help.cmp': '<li>一次有三個算式。題目問<b>最大</b>，就點答案最大的；問<b>最小</b>，就點答案最小的。點對不會點亮星星（要打出答案才算）。</li><li>三個答案都很接近，要先算出來再點。連對 3 題，答案會變得更接近。</li><li>點錯了，三個答案會亮出來，<b>點對的那個</b>就能繼續。點錯時，正確的那題和你點的那題，以後都會更常出現，你點的那題下次玩流星或幽靈時也會再考你一次。</li><li>一局 10 題。<b>10 題全對</b>才比誰最快；錯一題，這局就不比時間。</li>',
-    'help.bomb': '<li>炸彈上寫「<b>7 的倍數</b>」，就是 7 的乘法表的答案：7、14、21……。格子裡不一定每個都有，有幾個就點幾個，下面會寫「找到 0 / 5」。點對不會點亮星星（要打出答案才算）。</li><li>點到不是的數字會<b>爆炸</b>，引線燒完也會爆炸。小心 27、57 這種長得很像的數字！點錯的、沒找到的，以後會多出現一點，下次玩流星或幽靈時也會再考你一次。</li><li>練加減時，炸彈上是一個數，像 <b>13</b>，就點<b>答案是 13 的算式</b>：8 + 5、6 + 7……。小心 8 + 4、9 + 5 這種差一點的！</li><li>一局 5 顆炸彈。<b>5 顆全拆</b>才比誰最快。</li>',
+    'help.memo': '<li>12 張牌蓋著。一次翻兩張，<b>答案一樣</b>就配成一對，像 <b>3 × 4</b> 和 <b>2 × 6</b>（都是 12），或 <b>12</b> 和 <b>4 × 3</b>。</li><li>配到了可以<b>再翻一次</b>；不一樣就蓋回去，記住它們在哪裡！</li><li>自己玩：6 對都配完，翻的次數越少越好。最少只要 6 次！</li><li>跟<b>機器人</b>或朋友玩：輪流翻，配到最多對的人贏。機器人只記得最近翻開的幾張，也會記錯。</li><li>練加減時，20 以內的數也會有加減的牌，像 <b>15 − 7</b> 和 <b>8</b>。</li><li>配對會讓算式更熟，但不會點亮星星（要打出答案才算）。</li>',
+    'help.versus': '<li>平板放中間，面對面搶答。答對把星星拉過來一格，先拉到底的贏；答錯停 1 秒。</li><li>拉很久還分不出勝負，<b>繩子會變滑</b>：45 秒後一次拉兩格，一分半後一次拉三格。</li><li>下方「小隊長」的作答會記進星圖和錯題本。</li><li>沒有人陪你玩？選<b>機器人</b>當對手。它算題的速度跟你平常差不多，你落後它會慢一點，你領先它會快一點，偶爾也會算錯。</li><li>跟大人玩？選<b>大人加難</b>，大人的題目是兩位數，比較公平。</li><li>想跟自己比？選<b>上次的自己</b>。它照你最快那一局的速度答題，不會跟著戰況變快變慢。贏了而且比以前快，就是新紀錄，下次它會變快；輸了它會慢一點點（最多三次）。</li>',
+    'help.cmp': '<li>一次有三個算式。題目問<b>最大</b>，就點答案最大的；問<b>最小</b>，就點答案最小的。點對不會點亮星星（要打出答案才算）。</li><li>三個答案都很接近，要先算出來再點。連對 3 題，答案會變得更接近。</li><li>點錯了，三個答案會亮出來，<b>點對的那個</b>就能繼續。點錯時，正確的那題和你點的那題，以後都會更常出現，你點的那題下次玩流星或拔河時也會再考你一次。</li><li>一局 10 題。<b>10 題全對</b>才比誰最快；錯一題，這局就不比時間。</li>',
+    'help.bomb': '<li>炸彈上寫「<b>7 的倍數</b>」，就是 7 的乘法表的答案：7、14、21……。格子裡不一定每個都有，有幾個就點幾個，下面會寫「找到 0 / 5」。點對不會點亮星星（要打出答案才算）。</li><li>點到不是的數字會<b>爆炸</b>，引線燒完也會爆炸。小心 27、57 這種長得很像的數字！點錯的、沒找到的，以後會多出現一點，下次玩流星或拔河時也會再考你一次。</li><li>練加減時，炸彈上是一個數，像 <b>13</b>，就點<b>答案是 13 的算式</b>：8 + 5、6 + 7……。小心 8 + 4、9 + 5 這種差一點的！</li><li>一局 5 顆炸彈。<b>5 顆全拆</b>才比誰最快。</li>',
     'help.map': '<li>每一題<b>打對</b> 3 次以上（×1 的題 1 次就好）、又快又穩，就會<b>點亮成一顆星</b>。點任一格可以看這題的紀錄。</li><li>紅色一閃一閃的是<b>容易錯</b>的題目，遊戲裡會偷偷更常出現，直到你把它練熟。</li><li>練加減的時候，星圖上面可以切到<b>加減</b>。每一格是加法和它的減法，兩題都熟才會亮。</li>',
     'help.wrong': '<li>答錯過的題目都列在這裡，最常錯的排最前面。</li><li>練熟了它會自己消失；也可以按「清除」把那題拿掉，之後再答對一次才會亮星。</li>',
-    'help.pet': '<li>答對題目會掉<b>星塵</b>（主選單「寵物」旁邊的數字）。打倒魔王、完成任務會多給。</li><li>到寵物頁按「餵星塵」，餵夠了牠就長大：<b>蛋 → 幼體 → 少年 → 成體 → 究極</b>。</li><li>每日任務的<b>徽章</b>集到幾個，寵物就能戴新配件（徽章不會用掉），一共十樣：蝴蝶結、金牌、墨鏡、氣球、棒球帽、圓框眼鏡、領結、星星髮夾、魔法師帽、彩虹光環。還有兩樣<b>神祕配件</b>，徽章夠多才會出現。</li><li>頭頂、臉、脖子、旁邊、背後五個位置可以<b>同時各戴一樣</b>，在寵物頁點一下就戴上，再點一下脫掉。</li><li>養到究極，可以<b>放牠回家</b>（山上、海裡或叢林），然後再養一顆新蛋。回家的夥伴會記在寵物頁。</li><li>點寵物頁下面回家的夥伴，可以去看牠，也可以<b>請牠回來</b>。現在的寵物會先回家休息，長大的進度都會留著，隨時可以再換回來。</li><li>還有一顆<b>傳說蛋</b>：徽章集滿 30 個、而且送過一隻回家，才能選牠。</li><li>寵物頁下面可以<b>照顧牠</b>：用星塵換點心、陪牠玩，<b>愛心</b>就會變多。每隻都有<b>最愛</b>的點心，愛心加倍。</li><li>點一下寵物就是<b>摸摸牠</b>，每天第一次摸，愛心會多一點點。愛心只會變多，不會變少。</li><li>星塵也可以<b>換徽章</b>：★300 換 1 個，每天只能換 1 次。做每日任務拿徽章還是比較快喔。</li><li>不餵也不會怎樣，牠會乖乖等你。</li>',
+    'help.pet': '<li>答對題目會掉<b>星塵</b>（主選單「寵物」旁邊的數字）。打倒魔王、完成任務會多給。</li><li>到寵物頁按「餵星塵」，餵夠了牠就長大：<b>蛋 → 幼體 → 少年 → 成體 → 究極</b>。</li><li>每日任務的<b>徽章</b>集到幾個，寵物就能戴新配件（徽章不會用掉），一共十樣：蝴蝶結、金牌、墨鏡、氣球、棒球帽、圓框眼鏡、領結、星星髮夾、魔法師帽、彩虹光環。還有兩樣<b>神祕配件</b>，徽章夠多才會出現。</li><li>頭頂、臉、脖子、旁邊、背後五個位置可以<b>同時各戴一樣</b>，在寵物頁點一下就戴上，再點一下脫掉。</li><li>養到究極，可以<b>放牠回家</b>（山上、海裡或叢林），然後再養一顆新蛋。回家的夥伴會記在寵物頁。</li><li>點寵物頁下面回家的夥伴，可以去看牠，也可以<b>請牠回來</b>。現在的寵物會先回家休息，長大的進度都會留著，隨時可以再換回來。</li><li>還有一顆<b>傳說蛋</b>：徽章集滿 30 個、而且送過一隻回家，才能選牠。</li><li>寵物頁下面可以<b>照顧牠</b>：用星塵換點心、陪牠玩。還沒長到究極時，花的星塵跟餵星塵一樣會讓牠<b>長大</b>，<b>愛心</b>也會多一點；長到究極以後，愛心會加比較多。每隻都有<b>最愛</b>的點心，愛心加倍。</li><li>點一下寵物就是<b>摸摸牠</b>，每天第一次摸，愛心會多一點點。愛心只會變多，不會變少。</li><li>星塵也可以<b>換徽章</b>：★300 換 1 個，每天只能換 1 次。做每日任務拿徽章還是比較快喔。</li><li>不餵也不會怎樣，牠會乖乖等你。</li>',
     'help.quest': '<li>主選單每天有 <b>3 個小任務</b>，做到了會自動打勾。三個都完成拿一個<b>徽章</b>。</li><li>連續好幾天都完成，會顯示連續幾天。明天會換新的任務。</li>',
     'help.who': '<li>主選單最上面的小人頭可以<b>換人</b>。每個人有自己的星圖、紀錄和寵物，最多 4 個人。</li><li>換新的平板或手機時，請大人在「設定」用<b>備份紀錄</b>把紀錄搬過去。</li>',
     'set.parents': '家長區', 'set.del': '刪除玩家', 'set.delD': '刪掉「{name}」的名字和所有紀錄（要請大人）', 'set.delGo': '刪除', 'set.backup': '備份紀錄', 'set.backupD': '換裝置、從網頁版搬到 App 時用（匯入要請大人）', 'set.backupGo': '打開', 'set.pet': '刪除寵物', 'set.petD': '把現在的寵物或回家的夥伴永遠刪掉（要請大人）', 'set.petGo': '打開',
@@ -1387,12 +1420,12 @@ const STR = {
     'brand.mark': '9×9', 'brand.sub': 'Meteors', 'brand.note': 'Zap meteors · light up stars',
     'menu.modes': 'Games', 'menu.map': 'Star Map', 'menu.wrong': 'Mistakes', 'menu.pet': 'Pet', 'menu.quest': 'Missions', 'menu.help': 'How to Play', 'menu.set': 'Settings',
     'meteor.name': 'Meteor Defense', 'meteor.desc': 'Answer to zap meteors before they hit the town.',
-    'ghost.name': 'Ghost Race', 'ghost.desc': 'Race 20 questions against your best time.',
+    'memo.name': 'Memory Match', 'memo.desc': 'Flip two cards. Same answer? It\'s a pair!',
     'versus.name': 'Tug of War', 'versus.desc': 'Face off with a grown‑up, or play the robot.',
     'cmp.name': 'Biggest? Smallest?', 'cmp.desc': 'Tap the problem with the biggest (or smallest) answer.',
     'bomb.name': 'Bomb Squad', 'bomb.desc': 'Tap every answer in the table before it blows up!', 'bomb.descAdd': 'Tap every problem that makes the bomb\'s number!', 'bomb.descBoth': 'Find the answers the bomb wants before it blows up!',
-    'meteor.tag': 'All skills', 'ghost.tag': 'Speed', 'versus.tag': 'Face off', 'cmp.tag': 'Compare', 'bomb.tag': 'Find facts', 'bomb.tagAdd': 'Find matches', 'bomb.tagBoth': 'Find them',
-    'best.meteor': 'Best {n}', 'best.sudden': 'One-hit {n}', 'best.ghost': 'Best {s}s', 'best.cmp': 'Best {s}s', 'best.bomb': 'Best {s}s',
+    'meteor.tag': 'All skills', 'memo.tag': 'Match', 'versus.tag': 'Face off', 'cmp.tag': 'Compare', 'bomb.tag': 'Find facts', 'bomb.tagAdd': 'Find matches', 'bomb.tagBoth': 'Find them',
+    'best.meteor': 'Best {n}', 'best.sudden': 'One-hit {n}', 'best.memo': 'Best {n} tries', 'best.cmp': 'Best {s}s', 'best.bomb': 'Best {s}s',
     'range.to': '{a}\u2060–\u2060{b}', 'note.only': 'Only the {t} times tables', 'note.add': '+ and − within 20', 'note.both': '×, + and − together', 'note.plus': 'Plus the {t} times tables', 'map.only': 'Practicing only the {t} times tables', 'map.plus': 'Also practicing the {t} times tables',
     'set.tableAria': '{n} times table', 'set.d.std': '1 to 9 are on: the classic times tables, {c} problems', 'set.d.plus': 'Classic tables plus {t}, up to {m} × {m}, {c} problems',
     'set.d.only': 'Only the {t} tables, {c} problems', 'set.d.onlyMax': 'Only the {t} tables, up to {m} × {m}, {c} problems', 'set.atLeast': 'Keep at least one table on',
@@ -1412,18 +1445,14 @@ const STR = {
     'p.title': 'Paused', 'p.resume': 'Resume',
     'r.score': 'points', 'r.new': 'New record!', 'r.bestPts': 'Best: {n} points', 'r.wave': 'Wave', 'r.combo': 'Best combo', 'r.acc': 'Correct', 'r.avg': 'Per question', 'r.best': 'Best', 'r.total': 'Total time',
     'r.wlabel': 'Wrong this time. Take another look',
-    'g.you': 'You', 'g.newbie': 'Rookie', 'g.best': 'Best you', 'g.target': 'Goal: finish in {s}s', 'g.targetSlow': 'Goal: finish in {s}s (ghost slowed down a bit)',
-    'g.first': 'First race: beat the rookie ghost (3.6s per question)', 'g.prog': 'Question {i} / {n}', 'g.ghostDone': 'The ghost finished. Go go go!',
-    'g.n.firstWin': 'You beat the rookie ghost! This run is your next ghost', 'g.n.first': 'Your time is saved. Next time, race yourself!', 'g.n.best': 'New record! {s}s faster than your best',
-    'g.n.slow': 'You passed the slowed-down ghost! {s}s off your best', 'g.n.behind': '{s}s off your best. Try again!',
-    'g.t.win': 'You beat the ghost!', 'g.t.caught': 'You caught the ghost!', 'g.t.lose': 'The ghost got there first…',
+    'mm.setup': 'Flip two cards. If they have the same answer (like 3 × 4 and 2 × 6), it\'s a pair and you go again. If not, they flip back. Remember where they are!', 'mm.oppAria': 'Play with', 'mm.opp.solo': 'Just me (fewest tries)', 'mm.opp.cpu': 'Take turns with the Robot', 'mm.opp.duo': 'Take turns with a friend', 'mm.start': 'Start', 'mm.prog': 'Pairs {n} / {t}', 'mm.tries': 'Tries: {n}', 'mm.turn': '{who}\'s turn', 'mm.more': 'A pair! {who} goes again', 'mm.unit': 'tries', 'mm.t.done': 'All matched!', 'mm.n.first': 'Your first record: {n} tries', 'mm.n.best': 'New record! {d} fewer tries than before', 'mm.n.behind': 'Your best is {n} tries. Try again!', 'r.tries': 'Tries', 'r.fewest': 'Best', 'mm.pairsL': 'Pairs', 'mm.t.win': '{who} wins!', 'mm.t.tie': 'It\'s a tie!', 'mm.t.cpuWin': 'Robot wins',
     'v.challenger': 'Challenger', 'v.cpu': 'Robot', 'v.captain': 'Captain', 'v.thinking': 'Thinking…', 'v.pauseAria': 'Pause match', 'v.again': 'Rematch',
     'v.setup1': 'Lay the tablet flat between two players. Each right answer pulls the star one step your way. Pull it all the way to win. A wrong answer freezes you for 1 second.',
     'v.setup2': 'The Captain (bottom side) gets answers saved to the Star Map.',
     'v.oppAria': 'Opponent', 'v.opp.cpu': 'Robot (about as fast as you)', 'v.opp.easy': 'Person (same kind of problems)', 'v.opp.hard': 'Grown-up (2-digit × 1-digit)', 'v.opp.hardAdd': 'Grown-up (2-digit ± 2-digit)', 'v.opp.hardBoth': 'Grown-up (2-digit ×, +, −)', 'v.start': 'Start',
     'v.paused': 'Match paused', 'v.resume': 'Resume', 'v.ready': 'I\'m ready!', 'v.oops': 'Oops, wrong!', 'v.got': 'Got it!', 'v.pull': 'My pull!',
     'v.slip2': 'Slippery rope! 2 steps per pull', 'v.slip3': 'Slippery rope! 3 steps per pull', 'v.cpuWin': 'Robot wins', 'v.win': 'You win!', 'v.lose': 'Pull it back next time!',
-    'v.cpuHappy': 'Phew! Again?', 'v.cpuSad': 'You\'re great! One more?',
+    'v.cpuHappy': 'Phew! Again?', 'v.cpuSad': 'You\'re great! One more?', 'v.opp.self': 'Your past self (beat your best)', 'v.self': 'Past you', 'v.selfGo0': 'First race! I go at your usual speed. Catch me!', 'v.selfGo': 'I take {s}s per problem. Catch me!', 'v.selfGoSlow': 'I take {s}s per problem (slowed down). Catch me!', 'v.selfWin': 'Past you wins', 'v.selfNew': 'New record! {s}s per problem. I get faster next time', 'v.selfBeat': 'You passed me! Your best is {s}s per problem', 'v.selfLose': 'So close! I\'ll slow down a little next time',
     'c.big': 'Which is biggest?', 'c.small': 'Which is smallest?', 'c.streak': '{n} in a row! The numbers get closer', 'c.prog': '{i} / {n} · {ok} right',
     'c.wantBig': 'Biggest is {eq}. Tap it to go on', 'c.wantSmall': 'Smallest is {eq}. Tap it to go on',
     'c.n.close': 'So close! Get all 10 right to set a time record', 'c.n.more': 'The ones you missed will come up more. Keep practicing!', 'c.n.first': 'All 10 right! This is your first record',
@@ -1450,7 +1479,7 @@ const STR = {
     'pet.legendAria': 'Legendary egg, still locked', 'pet.unknown': '???', 'pet.needBadges': 'Badges {n}/{m}', 'pet.needBye': 'Send a pet home', 'pet.canPick': 'Ready to pick!', 'pet.soon': 'Coming soon',
     'pet.alumni': 'Back home (tap to visit)', 'alum.aria': 'Visit {name}', 'alum.sub': '{stage} · lives in {home}', 'alum.back': 'Bring it back', 'alum.swap': 'Swap with {cur}',
     'alum.swapNote': '{cur} will rest in {home} and keep its progress. You can swap back anytime.', 'alum.backToast': '{name} is back!',
-    'care.title': 'Pet care (use stardust to add hearts)', 'care.fav': '♥Fav', 'care.got': '{name} is happy! Hearts +{n}', 'care.favT': '{name}\'s favorite! Hearts +{n}', 'care.lack': 'Not enough stardust. Need ★{n} more', 'care.pat': 'You petted {name}! Hearts +1 (first time today)', 'care.patAria': 'Pet {name}',
+    'care.title': 'Pet care (use stardust to add hearts)', 'care.titleG': 'Pet care (stardust helps it grow and adds hearts)', 'care.gotG': '{name} is happy and grew a little! Hearts +{n}', 'care.favTG': '{name}\'s favorite! It grew a little. Hearts +{n}', 'mm.card': 'Card {n}', 'care.fav': '♥Fav', 'care.got': '{name} is happy! Hearts +{n}', 'care.favT': '{name}\'s favorite! Hearts +{n}', 'care.lack': 'Not enough stardust. Need ★{n} more', 'care.pat': 'You petted {name}! Hearts +1 (first time today)', 'care.patAria': 'Pet {name}',
     'love.full': '♥', 'love.empty': '♡', 'love.0': 'Just met', 'love.1': 'Friends', 'love.2': 'Good friends', 'love.3': 'Close friends', 'love.4': 'Best friends', 'love.5': 'Best friends forever', 'love.up': '{name} likes you even more! Now: "{t}"', 'love.aria': '{n} hearts: {t}',
     'food.cookie': 'Cookie', 'food.carrot': 'Carrot', 'food.fish': 'Fish', 'food.melon': 'Melon', 'food.cake': 'Cake', 'food.candy': 'Candy', 'food.ball': 'Ball', 'food.dance': 'Dance',
     'bbuy.go': 'Trade ★{n} for 1 badge (once a day)', 'bbuy.sure': 'Sure? Tap again (★{n})', 'bbuy.done': 'Already traded today (once a day)', 'bbuy.lack': 'Not enough stardust. Need ★{n} more (missions give badges too)', 'bbuy.ok': 'Got 1 badge! You have {n} now',
@@ -1466,7 +1495,7 @@ const STR = {
     'map.fine': v => `You've met <b>${v.n}</b> problem${v.n === 1 ? '' : 's'}, and none are tricky right now. Tap any square for details.`,
     'map.cellNew': '<b>{eq}</b> · Not met yet.', 'map.cell': '<b>{eq}</b> · {st}<br>Answered {n}× · takes about {t} to think of it · wrong {w}×',
     'q.answers': 'Get {n} right (any game)', 'q.combo': 'Meteor Defense: {n} combo', 'q.wave': 'Meteor Defense: reach wave {n}', 'q.boss': 'Beat 1 Mistake Boss', 'q.chest': 'Open {n} chests',
-    'q.ghost': 'Finish 1 Ghost Race', 'q.ghostwin': 'Beat the ghost in Ghost Race', 'q.cmp': 'Play 1 round of Biggest? Smallest?', 'q.cmpperfect': 'Biggest? Smallest?: all 10 right',
+    'q.cmp': 'Play 1 round of Biggest? Smallest?', 'q.memo': 'Play 1 Memory Match', 'q.memofew': 'Memory Match on your own in 12 tries or fewer', 'q.selfwin': 'Beat your past self in Tug of War', 'q.cmpperfect': 'Biggest? Smallest?: all 10 right',
     'q.bomb': 'Defuse {n} bombs', 'q.bomball': 'Bomb Squad: defuse all 5', 'q.versus': 'Play 1 Tug of War', 'q.stars': 'Light up {n} new stars',
     'q.done': 'Done', 'q.allDone': 'All done today!', 'q.meta': 'Badges <em>×{b}</em>', 'q.metaStreak': 'Badges <em>×{b}</em> · <em>{s}</em> days in a row',
     'q.toast': 'Mission done: {t}  Stardust +10', 'q.gear': 'Your pet can wear the {g} now! Visit the pet page', 'q.gearHidden': 'A mystery item appeared: {g}! Visit the pet page',
@@ -1485,26 +1514,26 @@ const STR = {
     author: '指數三寶飯', 'legal.id': ' (ianyclin) ', 'legal.rights': 'All rights reserved.',
     'about.title': 'About <span class="brand-t">9×9 Meteors</span>', 'about.what': 'What is this?', 'about.parents': 'For parents', 'about.made': 'Credits',
     'about.whatL': '<li>A times tables game for kids (around 2nd–3rd grade). The goal isn\'t learning the facts for the first time. It takes "I know them but slip sometimes" all the way to <b>fast and never wrong</b>.</li><li>Missed facts quietly come up more often, while your child just feels like they\'re playing. The Star Map shows how well each fact is known.</li><li>In Settings you can also switch to <b>adding and subtracting within 20</b> (with regrouping). Wrong answers show tricks like making 10 and doubles.</li>',
-    'about.gamesT': 'What each game practices', 'about.gamesL': '<li><b>Meteor Defense</b>: the main practice, covering everything. Missed facts come back in new forms (reversed, number patterns, boss meteors).</li><li><b>Ghost Race</b>: racing your own last time, so known facts become automatic.</li><li><b>Tug of War</b>: against a grown-up or the robot. The robot adjusts to your child\'s speed, so they win some and lose some.</li><li><b>Biggest? Smallest?</b>: comparing and estimating (number sense). Multiple choice, so it doesn\'t light up the Star Map.</li><li><b>Bomb Squad</b>: for times tables, spotting the multiples of one table (a feel for factors); for adding and subtracting, finding every problem that equals a number (taking numbers apart). Also multiple choice.</li><li>Stars on the Star Map only come from games where the answer is typed (Meteors, Ghost, Tug of War): recognizing an answer isn\'t the same as producing it.</li>',
+    'about.gamesT': 'What each game practices', 'about.gamesL': '<li><b>Meteor Defense</b>: the main practice, covering everything. Missed facts come back in new forms (reversed, number patterns, boss meteors).</li><li><b>Tug of War</b>: against a grown-up or the robot. The robot adjusts to your child\'s speed, so they win some and lose some. They can also race their own past self, so known facts become automatic.</li><li><b>Memory Match</b>: pairing different forms of the same number (12, 3 × 4, 2 × 6), so a problem brings its answer to mind right away, plus memory practice. Multiple choice, so it doesn\'t light up the Star Map.</li><li><b>Biggest? Smallest?</b>: comparing and estimating (number sense). Multiple choice, so it doesn\'t light up the Star Map.</li><li><b>Bomb Squad</b>: for times tables, spotting the multiples of one table (a feel for factors); for adding and subtracting, finding every problem that equals a number (taking numbers apart). Also multiple choice.</li><li>Stars on the Star Map only come from games where the answer is typed (Meteors, Tug of War): recognizing an answer isn\'t the same as producing it.</li>',
     'about.parentsL': '<li><b>No ads, no tracking, no data collected.</b> All records stay on this device.</li><li>Each player\'s records are kept separately ("Who\'s playing" on the menu). To move to a new device, use Settings → For grown-ups → Back up records. Deleting the app or clearing its data erases them. To start over, use "Erase all records" on the Star Map page (a grown-up solves a problem first).</li><li>To remove a pet (current or back home), use Settings → For grown-ups → Delete pets (needs a grown-up). Stardust and outfits stay.</li>',
     'about.author': 'Made by <a href="#" class="about-fb">指數三寶飯</a> (a dad of three).',
     privacy: 'Privacy Policy', 'about.priv': '<a href="#" class="about-priv">Privacy Policy</a>: we collect no data at all (a grown-up solves a problem first to open it).',
     'about.credits': 'Pet and outfit art is AI-generated. Fonts are Chiron GoRound TC, Zen Maru Gothic and Lilita One (SIL Open Font License), bundled with the game, so nothing loads from outside. Music and sound effects are synthesized live in code.',
-    'about.ver': 'Version 1.5. © 2026 指數三寶飯. All rights reserved.', 'about.ded': 'For my wife and our three kids, who always cheer me on.', 'about.env': '  Screen {w}×{h}, canvas {cw}×{ch} @{d}',
+    'about.ver': 'Version 1.6. © 2026 指數三寶飯. All rights reserved.', 'about.ded': 'For my wife and our three kids, who always cheer me on.', 'about.env': '  Screen {w}×{h}, canvas {cw}×{ch} @{d}',
     'gate.title': 'Grown-up check', 'gate.why': 'To open an outside web page, a grown-up needs to answer this first.', 'gate.go': 'Open', 'gate.ok': 'Correct!', 'gate.wait': 'Too many tries. Wait 30 seconds and try again.', 'gate.no': 'Not quite. Try a new one.',
     rotate: 'Please turn your phone upright',
-    'help.simple': 'Simple', 'help.full': 'Full', 'hs.meteor': '<li>Each meteor has a math problem. Type the answer to zap it.</li><li>Wrong answer? The meteor shows the answer. Type it in. A meteor that hits the town costs 1 heart. No hearts left, game over.</li><li>Every 5 waves a <b>boss</b> comes. Get it right on the first try to hit it.</li>', 'hs.ghost': '<li>Answer 20 problems and race <b>the fastest you</b>.</li><li>Finish first for a new record!</li>', 'hs.versus': '<li>Two players face each other. Each right answer pulls the star one step toward you.</li><li>Pull it all the way to win. No one to play with? Pick the <b>Robot</b>.</li>', 'hs.cmp': '<li>You see three problems. Tap the one with the <b>biggest</b> answer, or the <b>smallest</b>, as asked.</li><li>A round is 10 questions. Get all 10 right to save your time.</li>', 'hs.bomb': '<li>If the bomb says 7, tap every answer in the 7 times table. With + and −, tap the <b>problems that equal the number</b>.</li><li>A wrong tap or a burned-out fuse makes it explode. Defuse all 5 bombs to win!</li>', 'hs.other': '<li><b>Star Map</b>: problems you answer right and fast light up as stars.</li><li><b>Pet</b>: right answers give stardust. Feed it to your pet and it grows.</li><li><b>Daily missions</b>: 3 a day. Finish all 3 for a badge.</li>',
-    'help.games': 'Five games', 'help.addT': 'Adding and subtracting', 'help.add': '<li>A grown-up can pick <b>Times</b>, <b>+ and −</b> or <b>Both</b> under What to practice in Settings.</li><li>Adding and subtracting go up to 20, like <b>8 + 7</b> and <b>15 − 8</b>, and sometimes <b>7 + ? = 15</b>.</li><li>Miss one and it shows you a trick: <b>double</b> (7 + 8 is 7 + 7, plus 1), <b>make 10</b> (8 + 7 is 8 + 2 = 10, plus 5), <b>pairs that make 10</b> (4 and 6), or <b>think plus</b> (15 − 8: 8 + 7 = 15).</li><li>When a trick shows up, the meteors and the ghost <b>stop for 3 seconds</b>. Type the answer and you keep going.</li><li>With Both, the kind you know less comes up more.</li><li>When three numbers are added (<b>6 + 5 + 4</b>), find the <b>pair that makes 10</b> first (6 and 4), then add the last one.</li><li>Biggest? Smallest? uses + and − too. In Bomb Squad, find every <b>problem that equals the bomb\'s number</b>. For 13, tap 8 + 5 and 6 + 7.</li><li>Switch the Star Map to <b>+ and −</b> at the top to see how well you know each one.</li>', 'help.other': 'More', 'help.chestT': 'Treasure meteors', 'help.comboT': 'Combos', 'help.whoT': 'Who\'s playing', 'help.questT': 'Daily missions',
-    'help.meteor': '<li>Each meteor has a math problem. Type the answer and the cannon zaps it with a laser. The cannon keeps aiming at <b>the same meteor</b> until it\'s gone. It only turns to another one that\'s about to hit the ground, and then the problem below gives a little hop.</li><li>If you answer wrong, the meteor shows the answer. <b>Type it in</b> to knock it down. For + and −, it also shows a trick, like 7 + 8: <b>double</b> 7 + 7 = 14, plus 1; or <b>make 10</b>: 8 + 2 = 10, 10 + 5 = 15. When a trick shows up, the meteors <b>stop for 3 seconds</b> so you can read it.</li><li>In times tables, sometimes a meteor says "Count by 7s" with numbers like "7, 14, ?, 28". Just <b>type the missing number</b>. You\'ll see these in Ghost Race and Tug of War too.</li><li>A meteor that hits the town <b>costs 1 heart</b>. A whole wave with no misses: +50 points.</li><li>Every 5 waves the <b>Mistake Boss</b> shows up with problems you often miss or don\'t know well yet. Only answers <b>right on the first try</b> count as hits. It takes 6 or more hits, and more in later waves. No small meteors come with the boss, so just focus on it. Beat it for +200 points and a <b>chest every time</b>.</li><li>If the boss hits the town, that\'s also <b>1 heart</b>, and the next wave starts.</li><li>Hearts only come from chests. You can have up to 3.</li><li><b>One Hit</b>: only 1 heart, with its own high score.</li>',
+    'help.simple': 'Simple', 'help.full': 'Full', 'hs.meteor': '<li>Each meteor has a math problem. Type the answer to zap it.</li><li>Wrong answer? The meteor shows the answer. Type it in. A meteor that hits the town costs 1 heart. No hearts left, game over.</li><li>Every 5 waves a <b>boss</b> comes. Get it right on the first try to hit it.</li>', 'hs.memo': '<li>Flip two cards. <b>Same answer</b>? It\'s a pair (like 3 × 4 and 2 × 6).</li><li>Use as few tries as you can, or take turns with the Robot or a friend.</li>', 'hs.versus': '<li>Two players face each other. Each right answer pulls the star one step toward you.</li><li>Pull it all the way to win. No one to play with? Pick the <b>Robot</b>.</li><li>Want a new record? Pick <b>Your past self</b>.</li>', 'hs.cmp': '<li>You see three problems. Tap the one with the <b>biggest</b> answer, or the <b>smallest</b>, as asked.</li><li>A round is 10 questions. Get all 10 right to save your time.</li>', 'hs.bomb': '<li>If the bomb says 7, tap every answer in the 7 times table. With + and −, tap the <b>problems that equal the number</b>.</li><li>A wrong tap or a burned-out fuse makes it explode. Defuse all 5 bombs to win!</li>', 'hs.other': '<li><b>Star Map</b>: problems you answer right and fast light up as stars.</li><li><b>Pet</b>: right answers give stardust. Feed it to your pet and it grows.</li><li><b>Daily missions</b>: 3 a day. Finish all 3 for a badge.</li>',
+    'help.games': 'Five games', 'help.addT': 'Adding and subtracting', 'help.add': '<li>A grown-up can pick <b>Times</b>, <b>+ and −</b> or <b>Both</b> under What to practice in Settings.</li><li>Adding and subtracting go up to 20, like <b>8 + 7</b> and <b>15 − 8</b>, and sometimes <b>7 + ? = 15</b>.</li><li>Miss one and it shows you a trick: <b>double</b> (7 + 8 is 7 + 7, plus 1), <b>make 10</b> (8 + 7 is 8 + 2 = 10, plus 5), <b>pairs that make 10</b> (4 and 6), or <b>think plus</b> (15 − 8: 8 + 7 = 15).</li><li>When a trick shows up, the meteors <b>stop for 3 seconds</b>. Type the answer and you keep going.</li><li>With Both, the kind you know less comes up more.</li><li>When three numbers are added (<b>6 + 5 + 4</b>), find the <b>pair that makes 10</b> first (6 and 4), then add the last one.</li><li>Biggest? Smallest? uses + and − too. In Bomb Squad, find every <b>problem that equals the bomb\'s number</b>. For 13, tap 8 + 5 and 6 + 7.</li><li>Switch the Star Map to <b>+ and −</b> at the top to see how well you know each one.</li>', 'help.other': 'More', 'help.chestT': 'Treasure meteors', 'help.comboT': 'Combos', 'help.whoT': 'Who\'s playing', 'help.questT': 'Daily missions',
+    'help.meteor': '<li>Each meteor has a math problem. Type the answer and the cannon zaps it with a laser. The cannon keeps aiming at <b>the same meteor</b> until it\'s gone. It only turns to another one that\'s about to hit the ground, and then the problem below gives a little hop.</li><li>If you answer wrong, the meteor shows the answer. <b>Type it in</b> to knock it down. For + and −, it also shows a trick, like 7 + 8: <b>double</b> 7 + 7 = 14, plus 1; or <b>make 10</b>: 8 + 2 = 10, 10 + 5 = 15. When a trick shows up, the meteors <b>stop for 3 seconds</b> so you can read it.</li><li>In times tables, sometimes a meteor says "Count by 7s" with numbers like "7, 14, ?, 28". Just <b>type the missing number</b>. You\'ll see these in Tug of War too.</li><li>A meteor that hits the town <b>costs 1 heart</b>. A whole wave with no misses: +50 points.</li><li>Every 5 waves the <b>Mistake Boss</b> shows up with problems you often miss or don\'t know well yet. Only answers <b>right on the first try</b> count as hits. It takes 6 or more hits, and more in later waves. No small meteors come with the boss, so just focus on it. Beat it for +200 points and a <b>chest every time</b>.</li><li>If the boss hits the town, that\'s also <b>1 heart</b>, and the next wave starts.</li><li>Hearts only come from chests. You can have up to 3.</li><li><b>One Hit</b>: only 1 heart, with its own high score.</li>',
     'help.chest': '<li>From wave 2, meteors that ask backwards, like <b>? × 7 = 56</b> or <b>7 + ? = 15</b>, and ones that add three numbers, like <b>6 + 5 + 4</b>, carry a chest. Knock one down <b>right on the first try</b> and it drops something.</li><li>There are three kinds of chests: <b>silver</b> (common), <b>gold</b> (not so common) and <b>rainbow</b> (rare). Rarer chests open with a bigger party.</li><li>Silver: +30 points, time freeze, <b>combo shield</b>. Gold: double points for 10 seconds, invincible for 10 seconds, <b>homing missile</b>.</li><li>Combo shield: your combo number (top right) sits in a shiny bubble. If you answer wrong or a meteor hits the town, it protects you once: <b>your combo stays</b> and the bubble pops. Getting another while you have one gives +50 points.</li><li>You can store up to 3 homing missiles (more give +50 points). The top left shows how many you have. When the boss appears, a flashing <b>"Fire" button</b> pops up above the keypad. Each tap fires one missile and takes 1 hit off the boss, but the last hit is up to you.</li><li>Rainbow: <b>Supernova</b> clears all the small falling meteors (except the one you\'re answering and the boss), <b>invincible for 20 seconds</b>, or <b>an extra heart</b> (+100 points if you already have 3 or are playing One Hit).</li>',
     'help.combo': '<li>Each answer is 10 points, +5 if you answer within 2.5 seconds. Every 5 in a row adds 1 to your multiplier, up to ×5. Retyping after a mistake gives only 3 points and doesn\'t count for your combo.</li><li>Combos of 10, 30, 50 and 100 get a celebration. A mistake or a meteor hitting the ground resets your combo.</li>',
-    'help.ghost': '<li>20 questions against the clock. The other lane is <b>the fastest you</b> (your best run). Pass it to set a new record. The first time, you race the <b>rookie ghost</b>.</li><li>If you lose, the ghost slows down a little (up to three times). Beat it, and it slowly speeds back up to your best.</li><li>If you miss a + or − question and a trick shows up, you and the ghost both <b>stop for 3 seconds</b> so you can read the trick. That time doesn\'t count.</li>',
-    'help.versus': '<li>Put the tablet between you and answer face to face. Each right answer pulls the star one step toward you. Pull it all the way to win. A wrong answer freezes you for 1 second.</li><li>If nobody wins for a long time, <b>the rope gets slippery</b>: after 45 seconds each pull moves 2 steps, after 90 seconds 3 steps.</li><li>Only the bottom player (the Captain) gets answers saved to the Star Map and Mistakes.</li><li>Nobody to play with? Pick the <b>Robot</b>. It answers about as fast as you usually do. It slows down when you\'re behind, speeds up when you\'re ahead, and makes mistakes sometimes too.</li><li>Playing a grown-up? Pick <b>Grown-up</b>. Their problems use 2-digit numbers, so it\'s fair.</li>',
-    'help.cmp': '<li>You get three problems. If it asks for the <b>biggest</b>, tap the one with the biggest answer. If it asks for the <b>smallest</b>, tap the smallest. Tapping doesn\'t light up stars (only typed answers do).</li><li>The answers are close, so work them out before you tap. After 3 right in a row, they get even closer.</li><li>If you tap the wrong one, all three answers show. Tap <b>the right one</b> to go on. Both the right problem and the one you tapped will come up more often, and the one you tapped comes back next time you play Meteor Defense or Ghost Race.</li><li>A round is 10 questions. Only <b>all 10 right</b> counts for a best time. One mistake and that round isn\'t timed.</li>',
-    'help.bomb': '<li>If the bomb says <b>7</b>, tap the answers in the 7 times table: 7, 14, 21… Not all of them are on the board, so tap the ones you find. Below, it says "Found 0 / 5". Tapping doesn\'t light up stars (only typed answers do).</li><li>Tap a number that doesn\'t belong and the bomb <b>explodes</b>. It also explodes when the fuse burns out. Watch out for look-alikes like 27 and 57! Numbers you tapped wrong or didn\'t find come up a bit more, and come back next time you play Meteor Defense or Ghost Race.</li><li>With + and −, the bomb shows a number like <b>13</b>. Tap every <b>problem that equals 13</b>: 8 + 5, 6 + 7… Watch out for close ones like 8 + 4 and 9 + 5!</li><li>A round is 5 bombs. Only <b>all 5 defused</b> counts for a best time.</li>',
+    'help.memo': '<li>12 cards are face down. Flip two at a time. If they have <b>the same answer</b>, they\'re a pair, like <b>3 × 4</b> and <b>2 × 6</b> (both 12), or <b>12</b> and <b>4 × 3</b>.</li><li>Found a pair? <b>Go again</b>. If not, they flip back. Remember where they are!</li><li>On your own: match all 6 pairs in as few tries as you can. The best possible is 6!</li><li>With the <b>Robot</b> or a friend: take turns. Most pairs wins. The Robot only remembers the last few cards, and it forgets sometimes.</li><li>With + and −, numbers up to 20 can have cards like <b>15 − 7</b> and <b>8</b>.</li><li>Matching helps you learn, but it doesn\'t light up stars (only typed answers do).</li>',
+    'help.versus': '<li>Put the tablet between you and answer face to face. Each right answer pulls the star one step toward you. Pull it all the way to win. A wrong answer freezes you for 1 second.</li><li>If nobody wins for a long time, <b>the rope gets slippery</b>: after 45 seconds each pull moves 2 steps, after 90 seconds 3 steps.</li><li>Only the bottom player (the Captain) gets answers saved to the Star Map and Mistakes.</li><li>Nobody to play with? Pick the <b>Robot</b>. It answers about as fast as you usually do. It slows down when you\'re behind, speeds up when you\'re ahead, and makes mistakes sometimes too.</li><li>Playing a grown-up? Pick <b>Grown-up</b>. Their problems use 2-digit numbers, so it\'s fair.</li><li>Want to race yourself? Pick <b>Your past self</b>. It answers at the speed of your best game and doesn\'t speed up or slow down during the game. Win faster than ever for a new record, and it gets faster next time. Lose and it slows down a little (up to 3 times).</li>',
+    'help.cmp': '<li>You get three problems. If it asks for the <b>biggest</b>, tap the one with the biggest answer. If it asks for the <b>smallest</b>, tap the smallest. Tapping doesn\'t light up stars (only typed answers do).</li><li>The answers are close, so work them out before you tap. After 3 right in a row, they get even closer.</li><li>If you tap the wrong one, all three answers show. Tap <b>the right one</b> to go on. Both the right problem and the one you tapped will come up more often, and the one you tapped comes back next time you play Meteor Defense or Tug of War.</li><li>A round is 10 questions. Only <b>all 10 right</b> counts for a best time. One mistake and that round isn\'t timed.</li>',
+    'help.bomb': '<li>If the bomb says <b>7</b>, tap the answers in the 7 times table: 7, 14, 21… Not all of them are on the board, so tap the ones you find. Below, it says "Found 0 / 5". Tapping doesn\'t light up stars (only typed answers do).</li><li>Tap a number that doesn\'t belong and the bomb <b>explodes</b>. It also explodes when the fuse burns out. Watch out for look-alikes like 27 and 57! Numbers you tapped wrong or didn\'t find come up a bit more, and come back next time you play Meteor Defense or Tug of War.</li><li>With + and −, the bomb shows a number like <b>13</b>. Tap every <b>problem that equals 13</b>: 8 + 5, 6 + 7… Watch out for close ones like 8 + 4 and 9 + 5!</li><li>A round is 5 bombs. Only <b>all 5 defused</b> counts for a best time.</li>',
     'help.map': '<li>Type a problem right 3 or more times (×1 problems just once), fast and steady, and it <b>lights up as a star</b>. Tap any square to see its record.</li><li>Flashing red squares are <b>tricky</b> problems. They secretly come up more often in the games until you\'ve got them.</li><li>When you practice + and −, switch the Star Map to <b>+ and −</b> at the top. Each square is an addition and its subtraction. Both need to be solid to light up.</li>',
     'help.wrong': '<li>Problems you got wrong are listed here, most missed first.</li><li>Once you know one, it disappears by itself. You can also tap "Clear" to take it off the list. Get it right once more to light up its star.</li>',
-    'help.pet': '<li>Right answers drop <b>stardust</b> (the number next to "Pet" on the menu). Beating bosses and finishing missions give extra.</li><li>On the pet page, tap "Feed stardust". Feed enough and it grows: <b>Egg → Baby → Kid → Grown-up → Ultimate</b>.</li><li>Collect <b>badges</b> from daily missions to unlock outfits (badges never get used up). There are ten: bow, medal, sunglasses, balloon, cap, round glasses, bow tie, star clip, wizard hat and rainbow halo. Two <b>mystery items</b> appear when you have lots of badges.</li><li>Head, face, neck, side and back: you can <b>wear one thing in each spot</b> at the same time. Tap to put it on, tap again to take it off.</li><li>When your pet is Ultimate, you can <b>let it go home</b> (to the mountains, the sea or the jungle) and raise a new egg. Pets that went home are listed on the pet page.</li><li>Tap a pet that went home to visit it, or <b>bring it back</b>. Your current pet goes home to rest and keeps its progress, so you can swap back anytime.</li><li>There\'s also a <b>legendary egg</b>: collect 30 badges and send one pet home to unlock it.</li><li>At the bottom of the pet page you can <b>take care</b> of it: spend stardust on treats and games to fill up its <b>hearts</b>. Each pet has a <b>favorite</b> treat that gives double.</li><li>Tap your pet to <b>pet it</b>. The first pat each day adds a little to its hearts. Hearts only go up, never down.</li><li>You can also <b>trade stardust for a badge</b>: ★300 for 1 badge, once a day. Daily missions are still faster.</li><li>Nothing bad happens if you don\'t feed it. It will wait for you.</li>',
+    'help.pet': '<li>Right answers drop <b>stardust</b> (the number next to "Pet" on the menu). Beating bosses and finishing missions give extra.</li><li>On the pet page, tap "Feed stardust". Feed enough and it grows: <b>Egg → Baby → Kid → Grown-up → Ultimate</b>.</li><li>Collect <b>badges</b> from daily missions to unlock outfits (badges never get used up). There are ten: bow, medal, sunglasses, balloon, cap, round glasses, bow tie, star clip, wizard hat and rainbow halo. Two <b>mystery items</b> appear when you have lots of badges.</li><li>Head, face, neck, side and back: you can <b>wear one thing in each spot</b> at the same time. Tap to put it on, tap again to take it off.</li><li>When your pet is Ultimate, you can <b>let it go home</b> (to the mountains, the sea or the jungle) and raise a new egg. Pets that went home are listed on the pet page.</li><li>Tap a pet that went home to visit it, or <b>bring it back</b>. Your current pet goes home to rest and keeps its progress, so you can swap back anytime.</li><li>There\'s also a <b>legendary egg</b>: collect 30 badges and send one pet home to unlock it.</li><li>At the bottom of the pet page you can <b>take care</b> of it: spend stardust on treats and games. Until it reaches Ultimate, the stardust you spend helps it <b>grow</b>, just like feeding, and adds a few <b>hearts</b>. After Ultimate, you get more hearts. Each pet has a <b>favorite</b> treat that gives double hearts.</li><li>Tap your pet to <b>pet it</b>. The first pat each day adds a little to its hearts. Hearts only go up, never down.</li><li>You can also <b>trade stardust for a badge</b>: ★300 for 1 badge, once a day. Daily missions are still faster.</li><li>Nothing bad happens if you don\'t feed it. It will wait for you.</li>',
     'help.quest': '<li>There are <b>3 small missions</b> every day. They check off by themselves. Finish all three for a <b>badge</b>.</li><li>Finish several days in a row and you\'ll see your streak. New missions come tomorrow.</li>',
     'help.who': '<li>Tap the little person at the top of the menu to <b>switch players</b>. Everyone gets their own star map, records and pet. Up to 4 players.</li><li>Getting a new tablet or phone? A grown-up can move your records with <b>Back up records</b> in Settings.</li>',
     'set.parents': 'For grown-ups', 'set.del': 'Delete player', 'set.delD': 'Delete {name} and all of their records (ask a grown-up)', 'set.delGo': 'Delete', 'set.backup': 'Back up records', 'set.backupD': 'For moving to a new device, or from the website to the app (importing needs a grown-up)', 'set.backupGo': 'Open', 'set.pet': 'Delete pets', 'set.petD': 'Remove your pet or a pet back home for good (ask a grown-up)', 'set.petGo': 'Open',
@@ -1539,12 +1568,12 @@ const STR = {
     'brand.mark': '九九', 'brand.sub': '流星隊', 'brand.note': '流星をうって・星をともそう',
     'menu.modes': 'ゲーム', 'menu.map': '星マップ', 'menu.wrong': 'まちがい帳', 'menu.pet': 'ペット', 'menu.quest': 'ミッション', 'menu.help': 'あそびかた', 'menu.set': 'せってい',
     'meteor.name': '流星ディフェンス', 'meteor.desc': '答えを打って、町にふる流星をうちおとそう。',
-    'ghost.name': 'ゴーストレース', 'ghost.desc': '20問のタイムレース。前の自分をおいこそう。',
+    'memo.name': 'カードめくり', 'memo.desc': '2まいめくって、答えが同じならペア！',
     'versus.name': 'つなひきバトル', 'versus.desc': 'むかい合って早く答えよう。ロボットとも勝負できるよ。',
     'cmp.name': 'どれが大きい？', 'cmp.desc': '答えがいちばん大きい（小さい）式をタップ。',
     'bomb.name': 'ばくだんかいじょ', 'bomb.desc': 'ばくはつする前に、そのだんの答えをぜんぶタップ！', 'bomb.descAdd': 'ばくはつする前に、答えがその数になる式をぜんぶタップ！', 'bomb.descBoth': 'ばくはつする前に、ばくだんの数をさがしてタップ！',
-    'meteor.tag': 'ぜんぶ練習', 'ghost.tag': 'スピード', 'versus.tag': 'たいせん', 'cmp.tag': '大小くらべ', 'bomb.tag': 'だんさがし', 'bomb.tagAdd': '式さがし', 'bomb.tagBoth': 'さがそう',
-    'best.meteor': 'ベスト {n}', 'best.sudden': '一発 {n}', 'best.ghost': 'ベスト {s}秒', 'best.cmp': 'ベスト {s}秒', 'best.bomb': 'ベスト {s}秒',
+    'meteor.tag': 'ぜんぶ練習', 'memo.tag': 'おなじ数', 'versus.tag': 'たいせん', 'cmp.tag': '大小くらべ', 'bomb.tag': 'だんさがし', 'bomb.tagAdd': '式さがし', 'bomb.tagBoth': 'さがそう',
+    'best.meteor': 'ベスト {n}', 'best.sudden': '一発 {n}', 'best.memo': 'ベスト {n}回', 'best.cmp': 'ベスト {s}秒', 'best.bomb': 'ベスト {s}秒',
     'range.to': '{a}〜{b}', 'note.only': '{t}のだんだけ練習', 'note.add': 'たし算・ひき算を練習中', 'note.both': 'かけ算とたし算・ひき算', 'note.plus': '{t}のだんもプラス', 'map.only': 'いまは{t}のだんだけ練習中', 'map.plus': 'いまは{t}のだんもプラスして練習中',
     'set.tableAria': '{n}のだん', 'set.d.std': '1〜9がぜんぶオン：ふつうの九九、{c}問', 'set.d.plus': '九九に{t}のだんをプラス、いちばん大きいのは {m} × {m}、{c}問',
     'set.d.only': '{t}のだんだけ、{c}問', 'set.d.onlyMax': '{t}のだんだけ、いちばん大きいのは {m} × {m}、{c}問', 'set.atLeast': '1つはのこしてね',
@@ -1563,18 +1592,14 @@ const STR = {
     'p.title': 'ポーズ中', 'p.resume': 'つづける',
     'r.score': '点', 'r.new': '新記ろく！', 'r.bestPts': 'ハイスコア {n}点', 'r.wave': 'ウェーブ', 'r.combo': '最高コンボ', 'r.acc': '正かいりつ', 'r.avg': '1問あたり', 'r.best': 'ベスト', 'r.total': '合計時間',
     'r.wlabel': 'まちがえた問題を、もう一度見てみよう',
-    'g.you': 'きみ', 'g.newbie': 'ルーキー', 'g.best': 'ベスト', 'g.target': 'めあて：{s}秒でゴール', 'g.targetSlow': 'めあて：{s}秒でゴール（ゴーストを少しおそくしたよ）',
-    'g.first': 'はじめて：1問3.6秒のルーキーゴーストに勝とう', 'g.prog': '{i} / {n}問', 'g.ghostDone': 'ゴーストはもうゴールしたよ、いそげ！',
-    'g.n.firstWin': 'ルーキーゴーストに勝った！このタイムが次のゴーストになるよ', 'g.n.first': 'タイムを記ろくしたよ。次は自分と勝負', 'g.n.best': '新記ろく！これまでより {s}秒速い',
-    'g.n.slow': 'おそくしたゴーストをおいこした！ベストまであと {s}秒', 'g.n.behind': 'ベストまであと {s}秒、もう一回！',
-    'g.t.win': 'ゴーストをおいこした！', 'g.t.caught': 'ゴーストにおいついた！', 'g.t.lose': 'ゴーストが先にゴール…',
+    'mm.setup': '2まいめくって、答えが同じ（3 × 4 と 2 × 6 みたいに）ならペア。もう1回めくれるよ。ちがったらうらがえしにもどるから、場所をおぼえよう！', 'mm.oppAria': 'だれとあそぶ', 'mm.opp.solo': 'ひとりで（少ない回数で）', 'mm.opp.cpu': 'ロボットとこうたいでめくる', 'mm.opp.duo': '2人でこうたいでめくる', 'mm.start': 'はじめる', 'mm.prog': 'ペア {n} / {t}', 'mm.tries': '{n}回めくった', 'mm.turn': '{who}のばん', 'mm.more': 'ペア！{who}がもう1回', 'mm.unit': '回', 'mm.t.done': 'ぜんぶそろった！', 'mm.n.first': 'はじめての記ろく：{n}回', 'mm.n.best': '新記ろく！前より{d}回少ない', 'mm.n.behind': 'ベストは{n}回。もう一回ちょうせん！', 'r.tries': 'めくった回数', 'r.fewest': 'ベスト', 'mm.pairsL': 'そろえたペア', 'mm.t.win': '{who}の勝ち！', 'mm.t.tie': '引き分け！', 'mm.t.cpuWin': 'ロボットの勝ち',
     'v.challenger': 'チャレンジャー', 'v.cpu': 'ロボット', 'v.captain': 'たいちょう', 'v.thinking': '計算中…', 'v.pauseAria': '勝負をとめる', 'v.again': 'もう一回',
     'v.setup1': 'タブレットを2人の間にたいらにおいてね。1問正かいするごとに、星を自分の方へ1マス引っぱるよ。さいごまで引っぱった人の勝ち。まちがえると1秒とまるよ。',
     'v.setup2': '下の「たいちょう」の答えは、星マップに記ろくされるよ。',
     'v.oppAria': 'あいて', 'v.opp.cpu': 'ロボット（きみと同じくらい速い）', 'v.opp.easy': '人（同じくらいの問題）', 'v.opp.hard': '大人（2けた × 1けた）', 'v.opp.hardAdd': '大人（2けた ± 2けた）', 'v.opp.hardBoth': '大人（2けたの ×・＋・−）', 'v.start': '勝負スタート',
     'v.paused': '勝負ストップ', 'v.resume': '勝負をつづける', 'v.ready': 'じゅんびOK！', 'v.oops': 'あっ、まちがえた！', 'v.got': 'できた！', 'v.pull': 'ひっぱるぞ！',
     'v.slip2': 'つながすべる！1回で2マス', 'v.slip3': 'もっとすべる！1回で3マス', 'v.cpuWin': 'ロボットの勝ち', 'v.win': '勝ち！', 'v.lose': '次は引っぱりかえそう！',
-    'v.cpuHappy': 'あぶなかった！もう一回？', 'v.cpuSad': 'きみ、すごいね。もう一回？',
+    'v.cpuHappy': 'あぶなかった！もう一回？', 'v.cpuSad': 'きみ、すごいね。もう一回？', 'v.opp.self': '前の自分（ベストのきみ）', 'v.self': '前のきみ', 'v.selfGo0': 'はじめて！いつものきみの速さでいくよ。追いついてね！', 'v.selfGo': '1問 {s}秒でいくよ。追いついてね！', 'v.selfGoSlow': '1問 {s}秒（少しゆっくり）でいくよ。追いついてね！', 'v.selfWin': '前のきみの勝ち', 'v.selfNew': '新記ろく！1問 {s}秒。次のぼくは速くなるよ', 'v.selfBeat': '追いこされた！ベストは1問 {s}秒', 'v.selfLose': 'おしい！次は少しゆっくりにするね',
     'c.big': 'いちばん大きい？', 'c.small': 'いちばん小さい？', 'c.streak': '{n}問れんぞく正かい！数が近くなったよ', 'c.prog': '{i} / {n}問・正かい {ok}',
     'c.wantBig': 'いちばん大きいのは {eq}。タップしてつづけよう', 'c.wantSmall': 'いちばん小さいのは {eq}。タップしてつづけよう',
     'c.n.close': 'おしい！10問ぜんぶ正かいでタイムが記ろくされるよ', 'c.n.more': 'まちがえた問題は、これから多めに出るよ。練習すればできるようになる', 'c.n.first': '10問ぜんぶ正かい！このタイムがはじめての記ろく',
@@ -1601,7 +1626,7 @@ const STR = {
     'pet.legendAria': 'でんせつのたまご、まだえらべない', 'pet.unknown': '？？？', 'pet.needBadges': 'バッジ {n}/{m}', 'pet.needBye': '1ぴき家にかえす', 'pet.canPick': 'えらべるよ', 'pet.soon': 'もうすぐ',
     'pet.alumni': '家に帰ったなかま（タップで会いに行けるよ）', 'alum.aria': '{name}に会いに行く', 'alum.sub': '{stage}・{home}にすんでいる', 'alum.back': 'よびもどす', 'alum.swap': '{cur}とこうたい',
     'alum.swapNote': '{cur}は{home}で休むよ。大きくなったところはそのままで、いつでもまたこうたいできるよ。', 'alum.backToast': '{name}がもどってきた！',
-    'care.title': 'おせわ（星くずをつかうと、ハートがふえるよ）', 'care.fav': '♥大すき', 'care.got': '{name}がよろこんでる！ハート +{n}', 'care.favT': '{name}の大すきなものだ！ハート +{n}', 'care.lack': '星くずがたりないよ。あと ★{n}', 'care.pat': '{name}をなでなで、ハート +1（今日はじめて）', 'care.patAria': '{name}をなでる',
+    'care.title': 'おせわ（星くずをつかうと、ハートがふえるよ）', 'care.titleG': 'おせわ（星くずで大きくなって、ハートもふえるよ）', 'care.gotG': '{name}がよろこんで、少し大きくなった！ハート +{n}', 'care.favTG': '{name}の大すきなものだ！少し大きくなった。ハート +{n}', 'mm.card': '{n}まいめのカード', 'care.fav': '♥大すき', 'care.got': '{name}がよろこんでる！ハート +{n}', 'care.favT': '{name}の大すきなものだ！ハート +{n}', 'care.lack': '星くずがたりないよ。あと ★{n}', 'care.pat': '{name}をなでなで、ハート +1（今日はじめて）', 'care.patAria': '{name}をなでる',
     'love.full': '♥', 'love.empty': '♡', 'love.0': 'はじめまして', 'love.1': 'ともだち', 'love.2': 'なかよし', 'love.3': '大のなかよし', 'love.4': 'しんゆう', 'love.5': 'ずっとしんゆう', 'love.up': '{name}がもっとすきになってくれた！いまは「{t}」', 'love.aria': 'ハート {n}こ：{t}',
     'food.cookie': 'クッキー', 'food.carrot': 'にんじん', 'food.fish': 'おさかな', 'food.melon': 'すいか', 'food.cake': 'ケーキ', 'food.candy': '星のあめ', 'food.ball': 'ボール', 'food.dance': 'ダンス',
     'bbuy.go': '★{n}をバッジ1こにこうかん（1日1回）', 'bbuy.sure': 'こうかんする？もう一回おしてね（★{n}）', 'bbuy.done': '今日はもうこうかんしたよ（1日1回）', 'bbuy.lack': '星くずがたりないよ。あと ★{n}（ミッションでもバッジがもらえるよ）', 'bbuy.ok': 'バッジを1こもらった！いまは{n}こ',
@@ -1617,7 +1642,7 @@ const STR = {
     'map.fine': 'もう <b>{n}</b>問に出会ったよ。いまは、とくににがてな問題はないよ。マスをタップするとくわしく見られるよ。',
     'map.cellNew': '<b>{eq}</b>　まだ出会っていない問題。', 'map.cell': '<b>{eq}</b>　{st}<br>答えた回数 {n}・さいきん {t}くらいで答えが出る・まちがい {w}回',
     'q.answers': '{n}問正かいする（どのゲームでもOK）', 'q.combo': '流星ディフェンスで{n}コンボ', 'q.wave': '流星ディフェンスでウェーブ{n}まで行く', 'q.boss': 'まちがいボスを1回たおす', 'q.chest': 'たからばこを{n}こあける',
-    'q.ghost': 'ゴーストレースを1回走る', 'q.ghostwin': 'ゴーストレースでゴーストに勝つ', 'q.cmp': '「どれが大きい？」を1回あそぶ', 'q.cmpperfect': '「どれが大きい？」で10問ぜんぶ正かい',
+    'q.cmp': '「どれが大きい？」を1回あそぶ', 'q.memo': 'カードめくりを1回あそぶ', 'q.memofew': 'ひとりでカードめくりを12回いないでそろえる', 'q.selfwin': 'つなひきで前の自分に勝つ', 'q.cmpperfect': '「どれが大きい？」で10問ぜんぶ正かい',
     'q.bomb': 'ばくだんを{n}こかいじょ', 'q.bomball': 'ばくだんを5こぜんぶかいじょ', 'q.versus': 'つなひきバトルを1回あそぶ', 'q.stars': '新しい星を{n}こともす',
     'q.done': 'クリア', 'q.allDone': '今日はぜんぶクリア！', 'q.meta': 'バッジ <em>×{b}</em>', 'q.metaStreak': 'バッジ <em>×{b}</em>・<em>{s}</em>日れんぞく',
     'q.toast': 'ミッションクリア：{t}　星くず +10', 'q.gear': 'ペットが{g}をつけられるようになったよ！ペットのページへ', 'q.gearHidden': 'なぞのアイテムが出てきた：{g}！ペットのページを見てみよう',
@@ -1636,26 +1661,26 @@ const STR = {
     author: '指數三寶飯', 'legal.id': '（ianyclin）', 'legal.rights': 'All rights reserved.',
     'about.title': '<span class="brand-t">九九流星隊</span>について', 'about.what': 'これは何？', 'about.parents': 'おうちの方へ', 'about.made': '制作',
     'about.whatL': '<li>小学生（2〜3年生くらい）が九九を練習するゲームです。目標は「覚える」ことではなく、「わかっているのに時々まちがえる」を<b>速く、まちがえずに</b>答えられるまで練習することです。</li><li>まちがえた問題はこっそり多めに出題されますが、子どもは遊んでいるだけに感じます。星マップで、一問ずつの習熟度が見られます。</li><li>設定で<b>20までのたし算・ひき算</b>（くり上がり・くり下がり）の練習にも切りかえられます。まちがえると「10をつくる」「同じ数」などのとき方が出ます。</li>',
-    'about.gamesT': '5つのゲームで練習すること', 'about.gamesL': '<li><b>流星ディフェンス</b>：メインの練習で、すべてを練習します。まちがえた問題は形を変えて再び出ます（逆向き、数列、ボス）。</li><li><b>ゴーストレース</b>：前回の自分と速さを競い、わかっている問題を考えなくても答えられるようにします。</li><li><b>つなひきバトル</b>：大人やロボットと対戦します。ロボットの速さはお子さんに合わせて変わるので、勝ったり負けたりします。</li><li><b>どれが大きい？</b>：大小の比較と見積もり（数の感覚）。選択式なので星マップは光りません。</li><li><b>ばくだんかいじょ</b>：かけ算はある段の答え（倍数）を見分ける練習、たし算・ひき算は答えがある数になる式を見つける練習（数の分解）です。こちらも選択式です。</li><li>星マップの星は、答えを打つゲーム（流星、ゴースト、つなひき）でだけ光ります。見て分かることと、答えを出せることは別だからです。</li>',
+    'about.gamesT': '5つのゲームで練習すること', 'about.gamesL': '<li><b>流星ディフェンス</b>：メインの練習で、すべてを練習します。まちがえた問題は形を変えて再び出ます（逆向き、数列、ボス）。</li><li><b>つなひきバトル</b>：大人やロボットと対戦します。ロボットの速さはお子さんに合わせて変わるので、勝ったり負けたりします。「前の自分」と速さを競うこともでき、わかっている問題を考えなくても答えられるようにします。</li><li><b>カードめくり</b>：同じ数のちがう形（12、3 × 4、2 × 6）をペアにして、式を見ればすぐ答えが浮かぶようにします。記憶の練習にもなります。選択式なので星マップは光りません。</li><li><b>どれが大きい？</b>：大小の比較と見積もり（数の感覚）。選択式なので星マップは光りません。</li><li><b>ばくだんかいじょ</b>：かけ算はある段の答え（倍数）を見分ける練習、たし算・ひき算は答えがある数になる式を見つける練習（数の分解）です。こちらも選択式です。</li><li>星マップの星は、答えを打つゲーム（流星、つなひき）でだけ光ります。見て分かることと、答えを出せることは別だからです。</li>',
     'about.parentsL': '<li><b>広告なし・追跡なし・データ収集なし</b>。記録はすべて、この端末の中だけに保存されます。</li><li>記録は人ごとに分けて保存されます（メニューの「だれがあそぶ？」）。端末を変えるときは「設定 → おうちの人むけ → きろくのバックアップ」で移せます。アプリやデータを消すと、記録も消えます。最初からやり直すときは、星マップの「記ろくをぜんぶけす」から（大人が一問解く必要があります）。</li><li>ペット（今のペットや家に帰ったなかま）を消すには「せってい → おうちの人むけ → ペットをけす」（大人の方が問題に答えます）。星くずときせかえは残ります。</li>',
     'about.author': '作者：<a href="#" class="about-fb">指數三寶飯</a>（3人の子のパパです）。',
     privacy: 'プライバシーポリシー', 'about.priv': '<a href="#" class="about-priv">プライバシーポリシー</a>：データはいっさい集めません（大人が問題を1問解くと開きます）。',
     'about.credits': 'ペットときせかえのイラストはAIで生成しています。フォントは Zen Maru Gothic、Chiron GoRound TC、Lilita One（SIL Open Font License）で、ゲームといっしょに配布しているため外部には接続しません。音楽と効果音はプログラムでリアルタイムに合成しています。',
-    'about.ver': 'バージョン 1.5。© 2026 指數三寶飯 All rights reserved.', 'about.ded': 'いつも応援してくれる妻と、<br>3人の子どもたちへ', 'about.env': '　画面 {w}×{h}、キャンバス {cw}×{ch} @{d}',
+    'about.ver': 'バージョン 1.6。© 2026 指數三寶飯 All rights reserved.', 'about.ded': 'いつも応援してくれる妻と、<br>3人の子どもたちへ', 'about.env': '　画面 {w}×{h}、キャンバス {cw}×{ch} @{d}',
     'gate.title': 'おうちの人をよんでね', 'gate.why': '外部のウェブページを開くには、大人の方がこの問題に答えてください。', 'gate.go': 'ひらく', 'gate.ok': '正解です！', 'gate.wait': 'まちがいが多いので、30秒たってからもう一度どうぞ。', 'gate.no': 'ちがいます。べつの問題をどうぞ',
     rotate: 'スマホをたてにしてね',
-    'help.simple': 'かんたん', 'help.full': 'くわしく', 'hs.meteor': '<li>流星に計算の問題がのっているよ。答えを打つと、うちおとせるよ。</li><li>まちがえると答えが出るから、そのまま打ってね。流星が町に落ちるとハートが1つへって、なくなったらおしまい。</li><li>5ウェーブごとに<b>ボス</b>が来るよ。1回で正かいすると、こうげきできるよ。</li>', 'hs.ghost': '<li>20問で、<b>いちばん速いきみ</b>ときょうそうするよ。</li><li>先に答えおわったら、新記ろく！</li>', 'hs.versus': '<li>2人でむかい合って、早く答えよう。正かいすると星を1マス引っぱれるよ。</li><li>さいごまで引っぱったら勝ち。あいてがいないときは<b>ロボット</b>をえらんでね。</li>', 'hs.cmp': '<li>3つの式から、答えが<b>いちばん大きい</b>もの（または<b>いちばん小さい</b>もの）をタップしよう。</li><li>1回10問。ぜんぶ正かいすると、タイムが記ろくされるよ。</li>', 'hs.bomb': '<li>ばくだんに「7」と書いてあったら、7のだんの答えをぜんぶタップ。たし算・ひき算のときは、<b>答えがその数になる式</b>をタップ。</li><li>まちがえたり、どうか線がもえつきたりすると、ばくはつ！5こぜんぶかいじょできたらクリア！</li>', 'hs.other': '<li><b>星マップ</b>：速く正かいできた問題が、星になって光るよ。</li><li><b>ペット</b>：正かいすると星くずがもらえるよ。あげると大きくなるよ。</li><li><b>毎日のミッション</b>：毎日3つ。ぜんぶクリアでバッジ1こ。</li>',
-    'help.games': '5つのゲーム', 'help.addT': 'たし算・ひき算', 'help.add': '<li>大人の人が「せってい」の「何を練習する？」で<b>かけ算</b>・<b>たし・ひき</b>・<b>りょうほう</b>をえらべるよ。</li><li>たし算・ひき算は20まで。<b>8 + 7</b>、<b>15 − 8</b>、ときどき <b>7 + ? = 15</b> も出るよ。</li><li>まちがえると、とき方が出るよ：<b>おなじ数</b>（7 + 8 は 7 + 7 に 1 たす）、<b>10をつくる</b>（8 + 7 は 8 + 2 = 10、あと 5）、<b>10になるなかま</b>（4 と 6）、<b>たし算で考える</b>（15 − 8 は 8 + 7 = 15）。</li><li>とき方が出たときは、流星とゴーストが<b>3びょう止まる</b>よ。答えを打てばつづきから。</li><li>「りょうほう」のときは、にがてなほうが多めに出るよ。</li><li>3つの数をたすとき（<b>6 + 5 + 4</b>）は、さきに<b>10になるなかま</b>（6 と 4）を見つけて、のこりをたそう。</li><li>どれが大きい？ にもたし算・ひき算が出るよ。ばくだんかいじょは、<b>答えがばくだんの数になる式</b>をさがすよ。13 なら 8 + 5 や 6 + 7。</li><li>星マップの上で<b>たし・ひき</b>にきりかえると、1問ずつのできぐあいが見られるよ。</li>', 'help.other': 'そのほか', 'help.chestT': 'たからばこ流星', 'help.comboT': 'コンボ', 'help.whoT': 'だれがあそぶ？', 'help.questT': '毎日のミッション',
-    'help.meteor': '<li>流星には計算の問題がのっているよ。答えを打つと、ほう台がレーザーでうちおとすよ。ほう台は<b>同じ流星</b>をずっとねらっていて、ほかの流星が地面にぶつかりそうなときだけ、そっちをねらうよ。そのとき下の問題がピョンとはねるよ。</li><li>まちがえると流星に答えが出るよ。<b>そのまま打てば</b>うちおとせるよ。たし算・ひき算は、とき方も出るよ。7 + 8 なら <b>おなじ数</b> 7 + 7 = 14 に 1 たす、または <b>10をつくる</b> 8 + 2 = 10、10 + 5 = 15。とき方が出たときは、流星が<b>3びょう止まる</b>から、よく見てね。</li><li>かけ算のときは、流星に「7のだん」と「7、14、?、28」のような数がならぶことがあるよ。<b>？の数</b>を打てばOK。ゴーストレースとつなひきでも出るよ。</li><li>流星が町に落ちると<b>ハートが1つへる</b>よ。1ウェーブのあいだミスなしなら +50点。</li><li>5ウェーブごとに<b>まちがいボス</b>が出るよ。きみがよくまちがえる問題や、まだなれていない問題を出してくるよ。<b>1回で正かい</b>しないとダメージにならないよ。6回以上当てるとたおせて、ウェーブが進むほどライフがふえるよ。ボスのときは小さい流星は来ないから、ボスに集中しよう。たおすと +200点、<b>かならずたからばこ</b>が出るよ。</li><li>ボスが町に落ちても<b>ハートが1つへって</b>、次のウェーブが始まるよ。</li><li>ハートがふえるのはたからばこだけ。ハートは3つまで。</li><li><b>一発アウト</b>：ハートは1つだけ。ハイスコアはべつに記ろくされるよ。</li>',
+    'help.simple': 'かんたん', 'help.full': 'くわしく', 'hs.meteor': '<li>流星に計算の問題がのっているよ。答えを打つと、うちおとせるよ。</li><li>まちがえると答えが出るから、そのまま打ってね。流星が町に落ちるとハートが1つへって、なくなったらおしまい。</li><li>5ウェーブごとに<b>ボス</b>が来るよ。1回で正かいすると、こうげきできるよ。</li>', 'hs.memo': '<li>2まいめくって、<b>答えが同じ</b>ならペア（3 × 4 と 2 × 6 みたいに）。</li><li>少ない回数でそろえよう。ロボットや友だちとこうたいでもあそべるよ。</li>', 'hs.versus': '<li>2人でむかい合って、早く答えよう。正かいすると星を1マス引っぱれるよ。</li><li>さいごまで引っぱったら勝ち。あいてがいないときは<b>ロボット</b>をえらんでね。</li><li>新記ろくをめざすなら<b>前の自分</b>をえらんでね。</li>', 'hs.cmp': '<li>3つの式から、答えが<b>いちばん大きい</b>もの（または<b>いちばん小さい</b>もの）をタップしよう。</li><li>1回10問。ぜんぶ正かいすると、タイムが記ろくされるよ。</li>', 'hs.bomb': '<li>ばくだんに「7」と書いてあったら、7のだんの答えをぜんぶタップ。たし算・ひき算のときは、<b>答えがその数になる式</b>をタップ。</li><li>まちがえたり、どうか線がもえつきたりすると、ばくはつ！5こぜんぶかいじょできたらクリア！</li>', 'hs.other': '<li><b>星マップ</b>：速く正かいできた問題が、星になって光るよ。</li><li><b>ペット</b>：正かいすると星くずがもらえるよ。あげると大きくなるよ。</li><li><b>毎日のミッション</b>：毎日3つ。ぜんぶクリアでバッジ1こ。</li>',
+    'help.games': '5つのゲーム', 'help.addT': 'たし算・ひき算', 'help.add': '<li>大人の人が「せってい」の「何を練習する？」で<b>かけ算</b>・<b>たし・ひき</b>・<b>りょうほう</b>をえらべるよ。</li><li>たし算・ひき算は20まで。<b>8 + 7</b>、<b>15 − 8</b>、ときどき <b>7 + ? = 15</b> も出るよ。</li><li>まちがえると、とき方が出るよ：<b>おなじ数</b>（7 + 8 は 7 + 7 に 1 たす）、<b>10をつくる</b>（8 + 7 は 8 + 2 = 10、あと 5）、<b>10になるなかま</b>（4 と 6）、<b>たし算で考える</b>（15 − 8 は 8 + 7 = 15）。</li><li>とき方が出たときは、流星が<b>3びょう止まる</b>よ。答えを打てばつづきから。</li><li>「りょうほう」のときは、にがてなほうが多めに出るよ。</li><li>3つの数をたすとき（<b>6 + 5 + 4</b>）は、さきに<b>10になるなかま</b>（6 と 4）を見つけて、のこりをたそう。</li><li>どれが大きい？ にもたし算・ひき算が出るよ。ばくだんかいじょは、<b>答えがばくだんの数になる式</b>をさがすよ。13 なら 8 + 5 や 6 + 7。</li><li>星マップの上で<b>たし・ひき</b>にきりかえると、1問ずつのできぐあいが見られるよ。</li>', 'help.other': 'そのほか', 'help.chestT': 'たからばこ流星', 'help.comboT': 'コンボ', 'help.whoT': 'だれがあそぶ？', 'help.questT': '毎日のミッション',
+    'help.meteor': '<li>流星には計算の問題がのっているよ。答えを打つと、ほう台がレーザーでうちおとすよ。ほう台は<b>同じ流星</b>をずっとねらっていて、ほかの流星が地面にぶつかりそうなときだけ、そっちをねらうよ。そのとき下の問題がピョンとはねるよ。</li><li>まちがえると流星に答えが出るよ。<b>そのまま打てば</b>うちおとせるよ。たし算・ひき算は、とき方も出るよ。7 + 8 なら <b>おなじ数</b> 7 + 7 = 14 に 1 たす、または <b>10をつくる</b> 8 + 2 = 10、10 + 5 = 15。とき方が出たときは、流星が<b>3びょう止まる</b>から、よく見てね。</li><li>かけ算のときは、流星に「7のだん」と「7、14、?、28」のような数がならぶことがあるよ。<b>？の数</b>を打てばOK。つなひきでも出るよ。</li><li>流星が町に落ちると<b>ハートが1つへる</b>よ。1ウェーブのあいだミスなしなら +50点。</li><li>5ウェーブごとに<b>まちがいボス</b>が出るよ。きみがよくまちがえる問題や、まだなれていない問題を出してくるよ。<b>1回で正かい</b>しないとダメージにならないよ。6回以上当てるとたおせて、ウェーブが進むほどライフがふえるよ。ボスのときは小さい流星は来ないから、ボスに集中しよう。たおすと +200点、<b>かならずたからばこ</b>が出るよ。</li><li>ボスが町に落ちても<b>ハートが1つへって</b>、次のウェーブが始まるよ。</li><li>ハートがふえるのはたからばこだけ。ハートは3つまで。</li><li><b>一発アウト</b>：ハートは1つだけ。ハイスコアはべつに記ろくされるよ。</li>',
     'help.chest': '<li>ウェーブ2から、<b>? × 7 = 56</b> や <b>7 + ? = 15</b> みたいに反対から聞く流星と、<b>6 + 5 + 4</b> みたいに3つの数をたす流星が、たからばこを持っているよ。<b>1回で正かい</b>してうちおとすと、アイテムが出るよ。</li><li>たからばこは3しゅるい：<b>銀</b>はよく出る、<b>金</b>はときどき、<b>にじ色</b>はレア。レアほどにぎやかにひらくよ。</li><li>銀：+30点、時間ストップ、<b>コンボシールド</b>。金：点数2ばい10秒、むてき10秒、<b>ホーミングミサイル</b>。</li><li>コンボシールド：右上のコンボの数字が、キラキラのあわにつつまれるよ。まちがえたり流星が町に落ちたりしたとき1回だけ守ってくれて、<b>コンボが0にならない</b>よ。そのときあわはわれるよ。もうあわがあるときにまたもらうと +50点。</li><li>ホーミングミサイルは3こまでためられるよ（いっぱいのときは +50点）。左上にいくつあるか出るよ。ボスが出ると、キーボードの上にピカピカの<b>「はっしゃ」ボタン</b>が出るよ。1回おすと1ぱつ、ボスのライフを1へらすよ。でもさいごの1回は自分で当ててね。</li><li>にじ色：<b>スーパーノヴァ</b>で落ちてくる小さい流星をぜんぶけす（いま答えている流星とボスはのこる）、<b>むてき20秒</b>、<b>ハート+1</b>（ハートが3つあるときや一発アウトのときは +100点）。</li>',
     'help.combo': '<li>1問10点、2.5秒までに答えると +5点。5問れんぞく正かいするごとに、点数のばいりつが1つ上がって、いちばん上は5ばい。まちがえたあとに打ち直すと3点だけで、コンボにもならないよ。</li><li>コンボ10・30・50・100で、おいわいのアニメがあるよ。まちがえたり流星が落ちたりすると、コンボは0にもどるよ。</li>',
-    'help.ghost': '<li>20問のタイムレース。となりのコースは<b>いちばん速いきみ</b>（きみのベスト）。おいこせば新記ろく！はじめては<b>ルーキーゴースト</b>と走るよ。</li><li>負けるとゴーストが少しおそくなるよ（3回まで）。勝つと、少しずつベストのきみにもどるよ。</li><li>たし算・ひき算をまちがえて、とき方が出たときは、きみもゴーストも<b>3びょう止まる</b>よ。とき方を見てね。その時間はかぞえないよ。</li>',
-    'help.versus': '<li>タブレットを間において、むかい合って早く答えよう。正かいすると星を1マス引っぱれるよ。さいごまで引っぱったら勝ち。まちがえると1秒とまるよ。</li><li>長いあいだ勝負がつかないと、<b>つながすべりやすくなる</b>よ：45秒たつと1回で2マス、90秒たつと3マス。</li><li>下の「たいちょう」の答えだけが、星マップとまちがい帳に記ろくされるよ。</li><li>いっしょにあそぶ人がいない？<b>ロボット</b>をえらぼう。きみのいつもの速さと同じくらいで答えるよ。きみが負けているとゆっくり、勝っていると速くなって、ときどきまちがえるよ。</li><li>大人と遊ぶなら<b>大人</b>をえらんでね。大人の問題は2けたの数だから、ちょうどいい勝負になるよ。</li>',
-    'help.cmp': '<li>3つの式が出るよ。<b>いちばん大きい</b>と聞かれたら答えがいちばん大きいものを、<b>いちばん小さい</b>と聞かれたらいちばん小さいものをタップ。タップで正かいしても星はともらないよ（答えを打ったときだけ）。</li><li>3つの答えはとても近いから、計算してからタップしよう。3問れんぞく正かいすると、もっと近くなるよ。</li><li>まちがえると3つの答えが出るよ。<b>正しいもの</b>をタップすると次に進むよ。まちがえたときは、正しい問題とタップした問題がこれから多めに出て、タップした問題は、次に流星やゴーストであそぶときにもう一度出るよ。</li><li>1回10問。<b>10問ぜんぶ正かい</b>のときだけタイムをくらべるよ。1問でもまちがえたら、その回はタイムなし。</li>',
-    'help.bomb': '<li>ばくだんに「<b>7</b>」と書いてあったら、7のだんの答え（7、14、21…）をタップしよう。ぜんぶあるとはかぎらないから、あるものだけタップ。下に「みつけた 0 / 5」と出るよ。タップで正かいしても星はともらないよ（答えを打ったときだけ）。</li><li>ちがう数をタップすると<b>ばくはつ</b>！どうか線がもえつきても、ばくはつするよ。27や57みたいな、にている数に気をつけて！まちがえた数や見つけられなかった数は少し多めに出て、次に流星やゴーストであそぶときにもう一度出るよ。</li><li>たし算・ひき算のときは、ばくだんに <b>13</b> のような数が書いてあるよ。<b>答えが 13 になる式</b>をタップしよう：8 + 5、6 + 7…。8 + 4 や 9 + 5 みたいな、おしい式に気をつけて！</li><li>1回に5こ。<b>5こぜんぶかいじょ</b>したときだけタイムをくらべるよ。</li>',
+    'help.memo': '<li>12まいのカードがうらがえしになっているよ。2まいずつめくって、<b>答えが同じ</b>ならペア。<b>3 × 4</b> と <b>2 × 6</b>（どちらも12）や、<b>12</b> と <b>4 × 3</b> みたいにね。</li><li>ペアができたら<b>もう1回</b>めくれるよ。ちがったらうらがえしにもどるから、場所をおぼえよう！</li><li>ひとりで：6ペアぜんぶそろえるまでの回数が少ないほどいいよ。いちばん少なくて6回！</li><li><b>ロボット</b>や友だちと：こうたいでめくって、ペアが多い人の勝ち。ロボットはさいごに見た何まいかしかおぼえていなくて、ときどきわすれるよ。</li><li>たし算・ひき算のときは、20までの数に <b>15 − 7</b> と <b>8</b> みたいなカードも出るよ。</li><li>ペアをそろえると式になれるけど、星はともらないよ（答えを打ったときだけ）。</li>',
+    'help.versus': '<li>タブレットを間において、むかい合って早く答えよう。正かいすると星を1マス引っぱれるよ。さいごまで引っぱったら勝ち。まちがえると1秒とまるよ。</li><li>長いあいだ勝負がつかないと、<b>つながすべりやすくなる</b>よ：45秒たつと1回で2マス、90秒たつと3マス。</li><li>下の「たいちょう」の答えだけが、星マップとまちがい帳に記ろくされるよ。</li><li>いっしょにあそぶ人がいない？<b>ロボット</b>をえらぼう。きみのいつもの速さと同じくらいで答えるよ。きみが負けているとゆっくり、勝っていると速くなって、ときどきまちがえるよ。</li><li>大人と遊ぶなら<b>大人</b>をえらんでね。大人の問題は2けたの数だから、ちょうどいい勝負になるよ。</li><li>自分と勝負したいなら<b>前の自分</b>をえらんでね。いちばん速かったときのきみと同じ速さで答えて、とちゅうで速くもおそくもならないよ。勝って前より速ければ新記ろくで、次は速くなるよ。負けると少しゆっくりになるよ（3回まで）。</li>',
+    'help.cmp': '<li>3つの式が出るよ。<b>いちばん大きい</b>と聞かれたら答えがいちばん大きいものを、<b>いちばん小さい</b>と聞かれたらいちばん小さいものをタップ。タップで正かいしても星はともらないよ（答えを打ったときだけ）。</li><li>3つの答えはとても近いから、計算してからタップしよう。3問れんぞく正かいすると、もっと近くなるよ。</li><li>まちがえると3つの答えが出るよ。<b>正しいもの</b>をタップすると次に進むよ。まちがえたときは、正しい問題とタップした問題がこれから多めに出て、タップした問題は、次に流星やつなひきであそぶときにもう一度出るよ。</li><li>1回10問。<b>10問ぜんぶ正かい</b>のときだけタイムをくらべるよ。1問でもまちがえたら、その回はタイムなし。</li>',
+    'help.bomb': '<li>ばくだんに「<b>7</b>」と書いてあったら、7のだんの答え（7、14、21…）をタップしよう。ぜんぶあるとはかぎらないから、あるものだけタップ。下に「みつけた 0 / 5」と出るよ。タップで正かいしても星はともらないよ（答えを打ったときだけ）。</li><li>ちがう数をタップすると<b>ばくはつ</b>！どうか線がもえつきても、ばくはつするよ。27や57みたいな、にている数に気をつけて！まちがえた数や見つけられなかった数は少し多めに出て、次に流星やつなひきであそぶときにもう一度出るよ。</li><li>たし算・ひき算のときは、ばくだんに <b>13</b> のような数が書いてあるよ。<b>答えが 13 になる式</b>をタップしよう：8 + 5、6 + 7…。8 + 4 や 9 + 5 みたいな、おしい式に気をつけて！</li><li>1回に5こ。<b>5こぜんぶかいじょ</b>したときだけタイムをくらべるよ。</li>',
     'help.map': '<li>1つの問題を3回以上<b>打って正かい</b>（×1の問題は1回でOK）して、速くてまちがえないと、<b>星になって光る</b>よ。マスをタップすると、その問題の記ろくが見られるよ。</li><li>赤くピカピカしているのは<b>にがて</b>な問題。できるようになるまで、ゲームでこっそり多めに出るよ。</li><li>たし算・ひき算を練習しているときは、星マップの上で<b>たし・ひき</b>にきりかえられるよ。1つのマスはたし算とそのひき算で、どちらもできると光るよ。</li>',
     'help.wrong': '<li>まちがえた問題がここにならぶよ。いちばんまちがえた問題が上。</li><li>できるようになると、かってにきえるよ。「けす」をおすとリストからけせるよ。もう一回正かいすると星が光るよ。</li>',
-    'help.pet': '<li>正かいすると<b>星くず</b>がもらえるよ（メニューの「ペット」のとなりの数字）。ボスをたおしたり、ミッションをクリアしたりすると多めにもらえるよ。</li><li>ペットのページで「星くずをあげる」をおしてね。たくさんあげると大きくなるよ：<b>たまご → あかちゃん → こども → おとな → きゅうきょく</b>。</li><li>毎日のミッションで<b>バッジ</b>を集めると、ペットが新しいきせかえをつけられるよ（バッジはへらないよ）。ぜんぶで10こ：リボン、きんメダル、サングラス、ふうせん、キャップ、まるメガネ、ちょうネクタイ、星のヘアピン、まほうのぼうし、にじのわっか。さらに<b>なぞのアイテム</b>が2つ、バッジがたくさんたまると出てくるよ。</li><li>頭・顔・首・よこ・せなかの5か所に、<b>1つずつ同時に</b>つけられるよ。ペットのページでタップするとつけて、もう一回タップではずすよ。</li><li>きゅうきょくまで育てたら、<b>家にかえして</b>あげられるよ（山・海・ジャングル）。そのあと新しいたまごを育てよう。帰ったなかまはペットのページにのこるよ。</li><li>ペットのページの下で、帰ったなかまをタップすると会いに行けるよ。<b>よびもどす</b>こともできるよ。いまのペットは家で休んで、大きくなったところはそのまま。いつでもまたこうたいできるよ。</li><li><b>でんせつのたまご</b>もあるよ：バッジを30こ集めて、1ぴき家にかえすとえらべるよ。</li><li>ペットのページの下で<b>おせわ</b>ができるよ。星くずでおやつをあげたり、いっしょにあそんだりすると<b>ハート</b>がふえるよ。それぞれ<b>大すき</b>なおやつがあって、ハートが2ばいになるよ。</li><li>ペットをタップすると<b>なでなで</b>。1日の1回目は、ハートが少しふえるよ。ハートはふえるだけで、へらないよ。</li><li>星くずで<b>バッジとこうかん</b>もできるよ：★300でバッジ1こ、1日1回だけ。毎日のミッションのほうが早いよ。</li><li>星くずをあげなくても大じょうぶ。ちゃんとまっていてくれるよ。</li>',
+    'help.pet': '<li>正かいすると<b>星くず</b>がもらえるよ（メニューの「ペット」のとなりの数字）。ボスをたおしたり、ミッションをクリアしたりすると多めにもらえるよ。</li><li>ペットのページで「星くずをあげる」をおしてね。たくさんあげると大きくなるよ：<b>たまご → あかちゃん → こども → おとな → きゅうきょく</b>。</li><li>毎日のミッションで<b>バッジ</b>を集めると、ペットが新しいきせかえをつけられるよ（バッジはへらないよ）。ぜんぶで10こ：リボン、きんメダル、サングラス、ふうせん、キャップ、まるメガネ、ちょうネクタイ、星のヘアピン、まほうのぼうし、にじのわっか。さらに<b>なぞのアイテム</b>が2つ、バッジがたくさんたまると出てくるよ。</li><li>頭・顔・首・よこ・せなかの5か所に、<b>1つずつ同時に</b>つけられるよ。ペットのページでタップするとつけて、もう一回タップではずすよ。</li><li>きゅうきょくまで育てたら、<b>家にかえして</b>あげられるよ（山・海・ジャングル）。そのあと新しいたまごを育てよう。帰ったなかまはペットのページにのこるよ。</li><li>ペットのページの下で、帰ったなかまをタップすると会いに行けるよ。<b>よびもどす</b>こともできるよ。いまのペットは家で休んで、大きくなったところはそのまま。いつでもまたこうたいできるよ。</li><li><b>でんせつのたまご</b>もあるよ：バッジを30こ集めて、1ぴき家にかえすとえらべるよ。</li><li>ペットのページの下で<b>おせわ</b>ができるよ。星くずでおやつをあげたり、いっしょにあそんだりしよう。きゅうきょくになるまでは、つかった星くずで星くずをあげたときと同じように<b>大きくなって</b>、<b>ハート</b>も少しふえるよ。きゅうきょくになったら、ハートが多めにふえるよ。それぞれ<b>大すき</b>なおやつがあって、ハートが2ばいになるよ。</li><li>ペットをタップすると<b>なでなで</b>。1日の1回目は、ハートが少しふえるよ。ハートはふえるだけで、へらないよ。</li><li>星くずで<b>バッジとこうかん</b>もできるよ：★300でバッジ1こ、1日1回だけ。毎日のミッションのほうが早いよ。</li><li>星くずをあげなくても大じょうぶ。ちゃんとまっていてくれるよ。</li>',
     'help.quest': '<li>メニューで毎日<b>3つのミッション</b>が出るよ。できたら自動でチェックがつくよ。3つぜんぶクリアで<b>バッジ</b>1こ。</li><li>何日もつづけてクリアすると、何日れんぞくか出るよ。明日は新しいミッションになるよ。</li>',
     'help.who': '<li>メニューのいちばん上の人のマークで、<b>あそぶ人をかえられる</b>よ。ひとりひとりに星マップ・記ろく・ペットがあって、4人まで。</li><li>新しいタブレットやスマホにかえるときは、大人の人に「せってい」の<b>きろくのバックアップ</b>でうつしてもらおう。</li>',
     'set.parents': 'おうちの人むけ', 'set.del': 'プレイヤーをけす', 'set.delD': '「{name}」の名前と記ろくをぜんぶけす（大人の人にきいてね）', 'set.delGo': 'けす', 'set.backup': 'きろくのバックアップ', 'set.backupD': 'ほかのタブレットやアプリにうつすときに使うよ（読みこみは大人の人にきいてね）', 'set.backupGo': 'ひらく', 'set.pet': 'ペットをけす', 'set.petD': '今のペットや家に帰ったなかまを、ずっとけす（大人の人にきいてね）', 'set.petGo': 'ひらく',
@@ -1690,12 +1715,12 @@ const STR = {
     'brand.mark': '구구', 'brand.sub': '유성대', 'brand.note': '유성을 쏘고 · 별을 밝혀요',
     'menu.modes': '게임', 'menu.map': '별 지도', 'menu.wrong': '오답 노트', 'menu.pet': '펫', 'menu.quest': '미션', 'menu.help': '게임 방법', 'menu.set': '설정',
     'meteor.name': '유성 방어전', 'meteor.desc': '답을 맞혀서 마을로 떨어지는 유성을 쏴요.',
-    'ghost.name': '유령 레이스', 'ghost.desc': '20문제 시간 경주! 내 최고 기록과 겨뤄요.',
+    'memo.name': '카드 짝 맞추기', 'memo.desc': '두 장을 뒤집어 답이 같으면 짝!',
     'versus.name': '줄다리기', 'versus.desc': '어른과 마주 보고 겨루거나 로봇과 해요.',
     'cmp.name': '크다 작다', 'cmp.desc': '답이 가장 큰(또는 작은) 문제를 골라요.',
     'bomb.name': '폭탄 해체반', 'bomb.desc': '터지기 전에 그 단의 답을 모두 눌러요!', 'bomb.descAdd': '폭탄의 수가 되는 식을 모두 눌러요!', 'bomb.descBoth': '터지기 전에 폭탄이 원하는 답을 찾아요!',
-    'meteor.tag': '모두 연습', 'ghost.tag': '빠르게', 'versus.tag': '대결', 'cmp.tag': '크기 비교', 'bomb.tag': '배수 찾기', 'bomb.tagAdd': '식 찾기', 'bomb.tagBoth': '배수·식 찾기',
-    'best.meteor': '최고 {n}', 'best.sudden': '한 방 {n}', 'best.ghost': '최고 {s}초', 'best.cmp': '최고 {s}초', 'best.bomb': '최고 {s}초',
+    'meteor.tag': '모두 연습', 'memo.tag': '같은 값', 'versus.tag': '대결', 'cmp.tag': '크기 비교', 'bomb.tag': '배수 찾기', 'bomb.tagAdd': '식 찾기', 'bomb.tagBoth': '배수·식 찾기',
+    'best.meteor': '최고 {n}', 'best.sudden': '한 방 {n}', 'best.memo': '최고 {n}번', 'best.cmp': '최고 {s}초', 'best.bomb': '최고 {s}초',
     'range.to': '{a}⁠~⁠{b}', 'note.only': '{t}단만 연습해요', 'note.add': '20까지 덧셈·뺄셈', 'note.both': '곱셈·덧셈·뺄셈 함께', 'note.plus': '{t}단도 함께 연습', 'map.only': '{t}단만 연습 중', 'map.plus': '{t}단도 함께 연습 중',
     'set.tableAria': '{n}단', 'set.d.std': '1~9단이 켜져 있어요: 기본 구구단, {c}문제', 'set.d.plus': '기본 구구단에 {t}단 추가, {m} × {m}까지, {c}문제',
     'set.d.only': '{t}단만, {c}문제', 'set.d.onlyMax': '{t}단만, {m} × {m}까지, {c}문제', 'set.atLeast': '적어도 한 단은 켜 두어야 해요',
@@ -1715,18 +1740,14 @@ const STR = {
     'p.title': '일시정지', 'p.resume': '계속하기',
     'r.score': '점', 'r.new': '신기록!', 'r.bestPts': '최고: {n}점', 'r.wave': '웨이브', 'r.combo': '최고 콤보', 'r.acc': '정답률', 'r.avg': '문제당', 'r.best': '최고', 'r.total': '전체 시간',
     'r.wlabel': '이번에 틀린 문제예요. 다시 봐요',
-    'g.you': '나', 'g.newbie': '초보', 'g.best': '최고의 나', 'g.target': '목표: {s}초 안에', 'g.targetSlow': '목표: {s}초 안에 (유령이 조금 느려졌어요)',
-    'g.first': '첫 경주: 초보 유령을 이겨요 (문제당 3.6초)', 'g.prog': '문제 {i} / {n}', 'g.ghostDone': '유령이 들어왔어요. 힘내요!',
-    'g.n.firstWin': '초보 유령을 이겼어요! 이번 기록이 다음 유령이 돼요', 'g.n.first': '기록을 저장했어요. 다음엔 나와 경주해요!', 'g.n.best': '신기록! 최고 기록보다 {s}초 빨라요',
-    'g.n.slow': '느려진 유령을 앞질렀어요! 최고 기록까지 {s}초', 'g.n.behind': '최고 기록까지 {s}초. 다시 해 봐요!',
-    'g.t.win': '유령을 이겼어요!', 'g.t.caught': '유령을 따라잡았어요!', 'g.t.lose': '유령이 먼저 들어왔어요…',
+    'mm.setup': '카드 두 장을 뒤집어요. 답이 같으면(3 × 4와 2 × 6처럼) 짝이 되고, 한 번 더 뒤집을 수 있어요. 다르면 다시 덮이니까 자리를 기억해요!', 'mm.oppAria': '누구랑 할까요', 'mm.opp.solo': '혼자 하기 (적은 횟수로)', 'mm.opp.cpu': '로봇과 번갈아 뒤집기', 'mm.opp.duo': '두 사람이 번갈아 뒤집기', 'mm.start': '시작하기', 'mm.prog': '짝 {n} / {t}', 'mm.tries': '{n}번 뒤집음', 'mm.turn': '{who} 차례', 'mm.more': '짝 맞음! {who} 한 번 더', 'mm.unit': '번', 'mm.t.done': '모두 짝을 맞췄어요!', 'mm.n.first': '첫 기록: {n}번', 'mm.n.best': '신기록! 전보다 {d}번 적어요', 'mm.n.behind': '최고 기록은 {n}번이에요. 다시 도전!', 'r.tries': '뒤집은 횟수', 'r.fewest': '최고 기록', 'mm.pairsL': '맞춘 짝', 'mm.t.win': '{who} 승리!', 'mm.t.tie': '비겼어요!', 'mm.t.cpuWin': '로봇 승리',
     'v.challenger': '도전자', 'v.cpu': '로봇', 'v.captain': '대장', 'v.thinking': '생각 중…', 'v.pauseAria': '경기 일시정지', 'v.again': '한 판 더',
     'v.setup1': '태블릿을 두 사람 사이에 눕혀 놓아요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요. 끝까지 당기면 이겨요. 틀리면 1초 동안 멈춰요.',
     'v.setup2': '대장(아래쪽)의 답만 별 지도에 기록돼요.',
     'v.oppAria': '상대', 'v.opp.cpu': '로봇 (나와 비슷한 속도)', 'v.opp.easy': '사람 (같은 난이도)', 'v.opp.hard': '어른 (두 자리 × 한 자리)', 'v.opp.hardAdd': '어른 (두 자리 ± 두 자리)', 'v.opp.hardBoth': '어른 (두 자리 ×, +, −)', 'v.start': '시작',
     'v.paused': '경기 일시정지', 'v.resume': '계속하기', 'v.ready': '준비됐어요!', 'v.oops': '앗, 틀렸어요!', 'v.got': '맞았어요!', 'v.pull': '영차!',
     'v.slip2': '줄이 미끄러워요! 한 번에 2칸', 'v.slip3': '줄이 미끄러워요! 한 번에 3칸', 'v.cpuWin': '로봇 승리', 'v.win': '이겼어요!', 'v.lose': '다음엔 다시 당겨 와요!',
-    'v.cpuHappy': '휴! 한 번 더?', 'v.cpuSad': '정말 잘하네요! 한 판 더?',
+    'v.cpuHappy': '휴! 한 번 더?', 'v.cpuSad': '정말 잘하네요! 한 판 더?', 'v.opp.self': '지난번의 나 (최고 기록과 대결)', 'v.self': '지난번의 나', 'v.selfGo0': '처음이에요! 평소 속도로 갈게요. 따라와 봐요!', 'v.selfGo': '한 문제에 {s}초로 갈게요. 따라와 봐요!', 'v.selfGoSlow': '한 문제에 {s}초(조금 느리게)로 갈게요. 따라와 봐요!', 'v.selfWin': '지난번의 나 승리', 'v.selfNew': '신기록! 한 문제에 {s}초. 다음엔 더 빨라질게요', 'v.selfBeat': '나를 앞질렀어요! 최고 기록은 한 문제에 {s}초', 'v.selfLose': '아깝다! 다음엔 조금 느리게 할게요',
     'c.big': '어느 게 가장 클까요?', 'c.small': '어느 게 가장 작을까요?', 'c.streak': '{n}개 연속! 숫자가 더 가까워져요', 'c.prog': '{i} / {n} · {ok}개 정답',
     'c.wantBig': '가장 큰 건 {eq}. 눌러서 계속해요', 'c.wantSmall': '가장 작은 건 {eq}. 눌러서 계속해요',
     'c.n.close': '아까워요! 10개 다 맞히면 시간이 기록돼요', 'c.n.more': '틀린 문제는 더 자주 나와요. 계속 연습해요!', 'c.n.first': '10개 모두 정답! 첫 기록이에요',
@@ -1753,7 +1774,7 @@ const STR = {
     'pet.legendAria': '전설의 알, 아직 잠겨 있어요', 'pet.unknown': '???', 'pet.needBadges': '배지 {n}/{m}', 'pet.needBye': '펫 한 마리 집에 보내기', 'pet.canPick': '고를 수 있어요!', 'pet.soon': '곧 만나요',
     'pet.alumni': '집에 간 친구들 (눌러서 만나기)', 'alum.aria': '{name} 만나기', 'alum.sub': '{stage} · {home}에 살아요', 'alum.back': '다시 데려오기', 'alum.swap': '{cur} 대신 데려오기',
     'alum.swapNote': '{cur}(은)는 {home}에서 쉬어요. 자란 만큼 그대로 남아서 언제든 다시 바꿀 수 있어요.', 'alum.backToast': '{name}(이)가 돌아왔어요!',
-    'care.title': '돌봐 주기 (별가루로 하트 채우기)', 'care.fav': '♥최애', 'care.got': '{name} 기분 최고! 하트 +{n}', 'care.favT': '{name}(이)가 제일 좋아하는 거예요! 하트 +{n}', 'care.lack': '별가루가 모자라요. ★{n} 더 필요해요', 'care.pat': '{name} 쓰담쓰담! 하트 +1 (오늘 처음)', 'care.patAria': '{name} 쓰다듬기',
+    'care.title': '돌봐 주기 (별가루로 하트 채우기)', 'care.titleG': '돌봐 주기 (별가루로 자라고 하트도 차요)', 'care.gotG': '{name} 기분 최고! 조금 자랐어요. 하트 +{n}', 'care.favTG': '{name}(이)가 제일 좋아하는 거예요! 조금 자랐어요. 하트 +{n}', 'mm.card': '{n}번째 카드', 'care.fav': '♥최애', 'care.got': '{name} 기분 최고! 하트 +{n}', 'care.favT': '{name}(이)가 제일 좋아하는 거예요! 하트 +{n}', 'care.lack': '별가루가 모자라요. ★{n} 더 필요해요', 'care.pat': '{name} 쓰담쓰담! 하트 +1 (오늘 처음)', 'care.patAria': '{name} 쓰다듬기',
     'love.full': '♥', 'love.empty': '♡', 'love.0': '막 만난 사이', 'love.1': '친구', 'love.2': '좋은 친구', 'love.3': '단짝', 'love.4': '가장 친한 친구', 'love.5': '영원한 단짝', 'love.up': '{name}(이)가 나를 더 좋아해요! 이제 "{t}"', 'love.aria': '하트 {n}개: {t}',
     'food.cookie': '쿠키', 'food.carrot': '당근', 'food.fish': '생선', 'food.melon': '수박', 'food.cake': '케이크', 'food.candy': '사탕', 'food.ball': '공놀이', 'food.dance': '춤추기',
     'bbuy.go': '★{n} → 배지 1개 (하루 1번)', 'bbuy.sure': '정말요? 한 번 더 눌러요 (★{n})', 'bbuy.done': '오늘은 벌써 바꿨어요 (하루 1번)', 'bbuy.lack': '별가루가 모자라요. ★{n} 더 필요해요 (미션으로도 배지를 받아요)', 'bbuy.ok': '배지 1개 받았어요! 이제 {n}개',
@@ -1769,7 +1790,7 @@ const STR = {
     'map.fine': '만난 문제 <b>{n}</b>개, 지금은 헷갈리는 문제가 없어요. 칸을 누르면 자세히 볼 수 있어요.',
     'map.cellNew': '<b>{eq}</b> · 아직 안 만났어요.', 'map.cell': '<b>{eq}</b> · {st}<br>{n}번 답함 · 떠올리는 데 약 {t} · {w}번 틀림',
     'q.answers': '{n}문제 맞히기 (아무 게임)', 'q.combo': '유성 방어전: {n} 콤보', 'q.wave': '유성 방어전: 웨이브 {n}까지', 'q.boss': '오답 보스 1번 이기기', 'q.chest': '보물상자 {n}개 열기',
-    'q.ghost': '유령 레이스 1번 끝내기', 'q.ghostwin': '유령 레이스에서 유령 이기기', 'q.cmp': '크다 작다 1판 하기', 'q.cmpperfect': '크다 작다: 10개 모두 정답',
+    'q.cmp': '크다 작다 1판 하기', 'q.memo': '카드 짝 맞추기 1판 하기', 'q.memofew': '혼자서 카드 짝 맞추기를 12번 안에 끝내기', 'q.selfwin': '줄다리기에서 지난번의 나 이기기', 'q.cmpperfect': '크다 작다: 10개 모두 정답',
     'q.bomb': '폭탄 {n}개 해체', 'q.bomball': '폭탄 해체반: 5개 모두 해체', 'q.versus': '줄다리기 1판 하기', 'q.stars': '새 별 {n}개 켜기',
     'q.done': '완료', 'q.allDone': '오늘 다 했어요!', 'q.meta': '배지 <em>×{b}</em>', 'q.metaStreak': '배지 <em>×{b}</em> · <em>{s}</em>일 연속',
     'q.toast': '미션 완료: {t}  별가루 +10', 'q.gear': '새 꾸미기: {g}! 펫 화면에 가 봐요', 'q.gearHidden': '비밀 아이템 등장: {g}! 펫 화면에 가 봐요',
@@ -1788,26 +1809,26 @@ const STR = {
     author: '指數三寶飯', 'legal.id': ' (ianyclin) ', 'legal.rights': 'All rights reserved.',
     'about.title': '<span class="brand-t">구구 유성대</span> 소개', 'about.what': '어떤 게임인가요?', 'about.parents': '부모님께', 'about.made': '만든 사람',
     'about.whatL': '<li>초등학교 2~3학년 무렵 아이를 위한 구구단 게임입니다. 처음 배우는 것이 목표가 아니라, "알긴 하는데 가끔 틀리는" 상태를 <b>빠르고 틀리지 않는</b> 단계까지 끌어올리는 것이 목표입니다.</li><li>틀린 문제는 조용히 더 자주 나오고, 아이는 그냥 게임을 한다고 느낍니다. 별 지도에서 문제마다 얼마나 익혔는지 볼 수 있습니다.</li><li>설정에서 <b>20까지의 덧셈·뺄셈</b>(받아올림·받아내림)으로 바꿀 수도 있습니다. 틀리면 10 만들기, 두 배 같은 요령을 보여 줍니다.</li>',
-    'about.gamesT': '게임별로 연습하는 것', 'about.gamesL': '<li><b>유성 방어전</b>: 모든 것을 연습하는 기본 게임입니다. 틀린 문제는 새로운 형태(거꾸로 묻기, 수 패턴, 보스 유성)로 다시 나옵니다.</li><li><b>유령 레이스</b>: 지난번의 자신과 경주하며, 아는 문제가 자동으로 떠오르게 합니다.</li><li><b>줄다리기</b>: 어른이나 로봇과 대결합니다. 로봇은 아이의 속도에 맞춰 조절되어, 이기기도 하고 지기도 합니다.</li><li><b>크다 작다</b>: 비교와 어림(수 감각)을 연습합니다. 고르는 방식이라 별 지도의 별은 켜지지 않습니다.</li><li><b>폭탄 해체반</b>: 곱셈에서는 한 단의 배수를 찾고(약수·배수 감각), 덧셈·뺄셈에서는 어떤 수가 되는 식을 모두 찾습니다(수 가르기와 모으기). 이것도 고르는 방식입니다.</li><li>별 지도의 별은 답을 직접 입력하는 게임(유성, 유령, 줄다리기)에서만 켜집니다. 답을 알아보는 것과 직접 떠올리는 것은 다르기 때문입니다.</li>',
+    'about.gamesT': '게임별로 연습하는 것', 'about.gamesL': '<li><b>유성 방어전</b>: 모든 것을 연습하는 기본 게임입니다. 틀린 문제는 새로운 형태(거꾸로 묻기, 수 패턴, 보스 유성)로 다시 나옵니다.</li><li><b>줄다리기</b>: 어른이나 로봇과 대결합니다. 로봇은 아이의 속도에 맞춰 조절되어, 이기기도 하고 지기도 합니다. “지난번의 나”와 속도를 겨룰 수도 있어, 아는 문제가 자동으로 떠오르게 합니다.</li><li><b>카드 짝 맞추기</b>: 같은 수의 여러 모양(12, 3 × 4, 2 × 6)을 짝지어, 식을 보면 답이 바로 떠오르게 합니다. 기억력 연습도 됩니다. 고르는 방식이라 별 지도의 별은 켜지지 않습니다.</li><li><b>크다 작다</b>: 비교와 어림(수 감각)을 연습합니다. 고르는 방식이라 별 지도의 별은 켜지지 않습니다.</li><li><b>폭탄 해체반</b>: 곱셈에서는 한 단의 배수를 찾고(약수·배수 감각), 덧셈·뺄셈에서는 어떤 수가 되는 식을 모두 찾습니다(수 가르기와 모으기). 이것도 고르는 방식입니다.</li><li>별 지도의 별은 답을 직접 입력하는 게임(유성, 줄다리기)에서만 켜집니다. 답을 알아보는 것과 직접 떠올리는 것은 다르기 때문입니다.</li>',
     'about.parentsL': '<li><b>광고, 추적, 데이터 수집이 전혀 없습니다.</b> 모든 기록은 이 기기에만 저장됩니다.</li><li>플레이어마다 기록이 따로 저장됩니다(메뉴의 "누가 할까요"). 새 기기로 옮기려면 설정 → 어른용 → 기록 백업을 이용하세요. 앱을 삭제하거나 앱 데이터를 지우면 기록도 사라집니다. 처음부터 다시 하려면 별 지도 화면의 "모든 기록 지우기"를 누르세요(어른이 먼저 문제를 풉니다).</li><li>펫(지금 펫 또는 집에 간 펫)을 지우려면 설정 → 어른용 → 펫 삭제를 이용하세요(어른 확인 필요). 별가루와 꾸미기는 남습니다.</li>',
     'about.author': '<a href="#" class="about-fb">指數三寶飯</a>(세 아이의 아빠)가 만들었습니다.',
     privacy: '개인정보 처리방침', 'about.priv': '<a href="#" class="about-priv">개인정보 처리방침</a>: 어떤 데이터도 수집하지 않습니다(열려면 어른이 먼저 문제를 풉니다).',
     'about.credits': '펫과 꾸미기 그림은 AI로 만들었습니다. 글꼴은 Chiron GoRound TC, Zen Maru Gothic, Lilita One(SIL Open Font License)이며 게임 안에 들어 있어 외부에서 아무것도 불러오지 않습니다. 음악과 효과음은 코드로 실시간 합성합니다.',
-    'about.ver': '버전 1.5. © 2026 指數三寶飯. All rights reserved.', 'about.ded': '언제나 응원해 주는 아내와 세 아이에게.', 'about.env': '  화면 {w}×{h}, 캔버스 {cw}×{ch} @{d}',
+    'about.ver': '버전 1.6. © 2026 指數三寶飯. All rights reserved.', 'about.ded': '언제나 응원해 주는 아내와 세 아이에게.', 'about.env': '  화면 {w}×{h}, 캔버스 {cw}×{ch} @{d}',
     'gate.title': '어른 확인', 'gate.why': '바깥 웹페이지를 열려면 먼저 어른이 이 문제를 풀어 주세요.', 'gate.go': '열기', 'gate.ok': '정답입니다!', 'gate.wait': '너무 많이 틀렸습니다. 30초 후에 다시 해 주세요.', 'gate.no': '틀렸습니다. 새 문제를 풀어 주세요.',
     rotate: '휴대폰을 세로로 돌려 주세요',
-    'help.simple': '간단히', 'help.full': '자세히', 'hs.meteor': '<li>유성마다 문제가 있어요. 답을 입력하면 유성을 쏴서 떨어뜨려요.</li><li>틀리면 유성에 답이 보여요. 그대로 입력해요. 유성이 마을에 떨어지면 하트 1개가 줄어요. 하트가 없으면 끝나요.</li><li>5웨이브마다 <b>보스</b>가 와요. 한 번에 맞혀야 공격이 돼요.</li>', 'hs.ghost': '<li>20문제를 풀며 <b>가장 빨랐던 나</b>와 경주해요.</li><li>먼저 들어오면 신기록!</li>', 'hs.versus': '<li>두 사람이 마주 보고 해요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요.</li><li>끝까지 당기면 이겨요. 같이 할 사람이 없으면 <b>로봇</b>을 골라요.</li>', 'hs.cmp': '<li>문제 3개가 나와요. 묻는 대로 답이 <b>가장 큰</b> 것이나 <b>가장 작은</b> 것을 눌러요.</li><li>한 판은 10문제예요. 10개 다 맞히면 시간이 기록돼요.</li>', 'hs.bomb': '<li>폭탄에 7이 있으면 7단의 답을 모두 눌러요. 덧셈·뺄셈일 때는 <b>그 수가 되는 식</b>을 눌러요.</li><li>잘못 누르거나 심지가 다 타면 펑! 폭탄 5개를 모두 해체하면 성공!</li>', 'hs.other': '<li><b>별 지도</b>: 빠르고 정확하게 맞힌 문제가 별로 켜져요.</li><li><b>펫</b>: 맞히면 별가루가 생겨요. 펫에게 주면 자라요.</li><li><b>오늘의 미션</b>: 하루 3개. 다 하면 배지를 받아요.</li>',
-    'help.games': '다섯 가지 게임', 'help.addT': '덧셈·뺄셈', 'help.add': '<li>어른이 설정의 "무엇을 연습할까요"에서 <b>곱셈</b>, <b>덧셈·뺄셈</b>, <b>모두</b> 중에 고를 수 있어요.</li><li>덧셈·뺄셈은 20까지예요. <b>8 + 7</b>, <b>15 − 8</b> 같은 문제가 나오고, 가끔 <b>7 + ? = 15</b>도 나와요.</li><li>틀리면 요령을 알려 줘요: <b>두 배</b>(7 + 8은 7 + 7에 1 더하기), <b>10 만들기</b>(8 + 7은 8 + 2 = 10에 5 더하기), <b>10을 만드는 짝꿍</b>(4와 6), <b>덧셈으로 생각</b>(15 − 8: 8 + 7 = 15).</li><li>요령이 나오면 유성과 유령이 <b>3초 동안 멈춰요</b>. 답을 입력하면 계속돼요.</li><li>"모두"를 고르면 덜 익숙한 쪽이 더 많이 나와요.</li><li>세 수를 더할 때(<b>6 + 5 + 4</b>)는 먼저 <b>10을 만드는 짝꿍</b>(6과 4)을 찾고, 남은 수를 더해요.</li><li>크다 작다에도 덧셈·뺄셈이 나와요. 폭탄 해체반에서는 <b>폭탄의 수가 되는 식</b>을 모두 찾아요. 13이면 8 + 5, 6 + 7을 눌러요.</li><li>별 지도 위쪽에서 <b>덧셈·뺄셈</b>으로 바꾸면 얼마나 익혔는지 볼 수 있어요.</li>', 'help.other': '그 밖에', 'help.chestT': '보물 유성', 'help.comboT': '콤보', 'help.whoT': '누가 할까요', 'help.questT': '오늘의 미션',
-    'help.meteor': '<li>유성마다 문제가 있어요. 답을 입력하면 대포가 레이저로 쏴요. 대포는 그 유성이 없어질 때까지 <b>같은 유성</b>을 노려요. 다른 유성이 땅에 거의 닿을 때만 그쪽으로 바꾸고, 그때 아래 문제가 살짝 통 튀어요.</li><li>틀리면 유성에 답이 보여요. <b>그대로 입력</b>하면 떨어뜨릴 수 있어요. 덧셈·뺄셈은 요령도 보여 줘요. 7 + 8이면 <b>두 배</b>: 7 + 7 = 14에 1 더하기, 또는 <b>10 만들기</b>: 8 + 2 = 10, 10 + 5 = 15. 요령이 나오면 유성이 <b>3초 동안 멈춰서</b> 읽을 수 있어요.</li><li>곱셈에서는 가끔 "7씩 뛰어 세기"와 함께 "7, 14, ?, 28" 같은 유성이 나와요. <b>빈 곳의 수</b>를 입력하면 돼요. 유령 레이스와 줄다리기에도 나와요.</li><li>유성이 마을에 떨어지면 <b>하트 1개</b>가 줄어요. 한 웨이브를 하나도 놓치지 않으면 +50점.</li><li>5웨이브마다 <b>오답 보스</b>가 나타나요. 자주 틀리거나 아직 덜 익힌 문제를 가지고 와요. <b>한 번에 맞힌</b> 답만 공격이 돼요. 6번 이상 맞혀야 하고, 뒤로 갈수록 더 많이 맞혀야 해요. 보스가 있을 때는 작은 유성이 안 나오니 보스에만 집중해요. 이기면 +200점과 <b>보물상자가 꼭</b> 나와요.</li><li>보스가 마을에 떨어져도 <b>하트 1개</b>가 줄고, 다음 웨이브가 시작돼요.</li><li>하트는 보물상자에서만 나와요. 3개까지 가질 수 있어요.</li><li><b>한 방</b>: 하트가 1개뿐이고, 최고 점수가 따로 있어요.</li>',
+    'help.simple': '간단히', 'help.full': '자세히', 'hs.meteor': '<li>유성마다 문제가 있어요. 답을 입력하면 유성을 쏴서 떨어뜨려요.</li><li>틀리면 유성에 답이 보여요. 그대로 입력해요. 유성이 마을에 떨어지면 하트 1개가 줄어요. 하트가 없으면 끝나요.</li><li>5웨이브마다 <b>보스</b>가 와요. 한 번에 맞혀야 공격이 돼요.</li>', 'hs.memo': '<li>두 장을 뒤집어 <b>답이 같으면</b> 짝이에요(3 × 4와 2 × 6처럼).</li><li>적은 횟수로 맞춰 봐요. 로봇이나 친구와 번갈아 할 수도 있어요.</li>', 'hs.versus': '<li>두 사람이 마주 보고 해요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요.</li><li>끝까지 당기면 이겨요. 같이 할 사람이 없으면 <b>로봇</b>을 골라요.</li><li>신기록에 도전하려면 <b>지난번의 나</b>를 골라요.</li>', 'hs.cmp': '<li>문제 3개가 나와요. 묻는 대로 답이 <b>가장 큰</b> 것이나 <b>가장 작은</b> 것을 눌러요.</li><li>한 판은 10문제예요. 10개 다 맞히면 시간이 기록돼요.</li>', 'hs.bomb': '<li>폭탄에 7이 있으면 7단의 답을 모두 눌러요. 덧셈·뺄셈일 때는 <b>그 수가 되는 식</b>을 눌러요.</li><li>잘못 누르거나 심지가 다 타면 펑! 폭탄 5개를 모두 해체하면 성공!</li>', 'hs.other': '<li><b>별 지도</b>: 빠르고 정확하게 맞힌 문제가 별로 켜져요.</li><li><b>펫</b>: 맞히면 별가루가 생겨요. 펫에게 주면 자라요.</li><li><b>오늘의 미션</b>: 하루 3개. 다 하면 배지를 받아요.</li>',
+    'help.games': '다섯 가지 게임', 'help.addT': '덧셈·뺄셈', 'help.add': '<li>어른이 설정의 "무엇을 연습할까요"에서 <b>곱셈</b>, <b>덧셈·뺄셈</b>, <b>모두</b> 중에 고를 수 있어요.</li><li>덧셈·뺄셈은 20까지예요. <b>8 + 7</b>, <b>15 − 8</b> 같은 문제가 나오고, 가끔 <b>7 + ? = 15</b>도 나와요.</li><li>틀리면 요령을 알려 줘요: <b>두 배</b>(7 + 8은 7 + 7에 1 더하기), <b>10 만들기</b>(8 + 7은 8 + 2 = 10에 5 더하기), <b>10을 만드는 짝꿍</b>(4와 6), <b>덧셈으로 생각</b>(15 − 8: 8 + 7 = 15).</li><li>요령이 나오면 유성이 <b>3초 동안 멈춰요</b>. 답을 입력하면 계속돼요.</li><li>"모두"를 고르면 덜 익숙한 쪽이 더 많이 나와요.</li><li>세 수를 더할 때(<b>6 + 5 + 4</b>)는 먼저 <b>10을 만드는 짝꿍</b>(6과 4)을 찾고, 남은 수를 더해요.</li><li>크다 작다에도 덧셈·뺄셈이 나와요. 폭탄 해체반에서는 <b>폭탄의 수가 되는 식</b>을 모두 찾아요. 13이면 8 + 5, 6 + 7을 눌러요.</li><li>별 지도 위쪽에서 <b>덧셈·뺄셈</b>으로 바꾸면 얼마나 익혔는지 볼 수 있어요.</li>', 'help.other': '그 밖에', 'help.chestT': '보물 유성', 'help.comboT': '콤보', 'help.whoT': '누가 할까요', 'help.questT': '오늘의 미션',
+    'help.meteor': '<li>유성마다 문제가 있어요. 답을 입력하면 대포가 레이저로 쏴요. 대포는 그 유성이 없어질 때까지 <b>같은 유성</b>을 노려요. 다른 유성이 땅에 거의 닿을 때만 그쪽으로 바꾸고, 그때 아래 문제가 살짝 통 튀어요.</li><li>틀리면 유성에 답이 보여요. <b>그대로 입력</b>하면 떨어뜨릴 수 있어요. 덧셈·뺄셈은 요령도 보여 줘요. 7 + 8이면 <b>두 배</b>: 7 + 7 = 14에 1 더하기, 또는 <b>10 만들기</b>: 8 + 2 = 10, 10 + 5 = 15. 요령이 나오면 유성이 <b>3초 동안 멈춰서</b> 읽을 수 있어요.</li><li>곱셈에서는 가끔 "7씩 뛰어 세기"와 함께 "7, 14, ?, 28" 같은 유성이 나와요. <b>빈 곳의 수</b>를 입력하면 돼요. 줄다리기에도 나와요.</li><li>유성이 마을에 떨어지면 <b>하트 1개</b>가 줄어요. 한 웨이브를 하나도 놓치지 않으면 +50점.</li><li>5웨이브마다 <b>오답 보스</b>가 나타나요. 자주 틀리거나 아직 덜 익힌 문제를 가지고 와요. <b>한 번에 맞힌</b> 답만 공격이 돼요. 6번 이상 맞혀야 하고, 뒤로 갈수록 더 많이 맞혀야 해요. 보스가 있을 때는 작은 유성이 안 나오니 보스에만 집중해요. 이기면 +200점과 <b>보물상자가 꼭</b> 나와요.</li><li>보스가 마을에 떨어져도 <b>하트 1개</b>가 줄고, 다음 웨이브가 시작돼요.</li><li>하트는 보물상자에서만 나와요. 3개까지 가질 수 있어요.</li><li><b>한 방</b>: 하트가 1개뿐이고, 최고 점수가 따로 있어요.</li>',
     'help.chest': '<li>웨이브 2부터, <b>? × 7 = 56</b>이나 <b>7 + ? = 15</b>처럼 거꾸로 묻는 유성과 <b>6 + 5 + 4</b>처럼 세 수를 더하는 유성은 보물상자를 갖고 있어요. <b>한 번에 맞혀서</b> 떨어뜨리면 무언가 떨어져요.</li><li>상자는 세 가지예요: <b>은색</b>(자주 나옴), <b>금색</b>(가끔 나옴), <b>무지개</b>(드묾). 드문 상자일수록 더 화려하게 열려요.</li><li>은색: +30점, 시간 정지, <b>콤보 방패</b>. 금색: 10초 동안 점수 두 배, 10초 무적, <b>유도 미사일</b>.</li><li>콤보 방패: 오른쪽 위 콤보 숫자가 반짝이는 방울 속에 들어가요. 틀리거나 유성이 마을에 떨어져도 한 번 지켜 줘요: <b>콤보가 그대로</b>이고 방울이 터져요. 방패가 있는데 또 받으면 +50점.</li><li>유도 미사일은 3개까지 모을 수 있어요(더 받으면 +50점). 왼쪽 위에 개수가 보여요. 보스가 나타나면 키패드 위에 반짝이는 <b>"발사" 버튼</b>이 생겨요. 한 번 누를 때마다 미사일 1개가 날아가 보스를 1번 공격해요. 하지만 마지막 한 방은 직접 해야 해요.</li><li>무지개: <b>초신성</b>(지금 푸는 유성과 보스만 빼고 작은 유성을 모두 없애요), <b>20초 무적</b>, <b>하트 추가</b>(하트가 이미 3개이거나 한 방 모드면 +100점).</li>',
     'help.combo': '<li>한 문제에 10점, 2.5초 안에 맞히면 +5점. 5개 연속 맞힐 때마다 배수가 1씩 올라 최대 ×5까지 돼요. 틀린 뒤 다시 입력하면 3점만 받고 콤보에는 안 들어가요.</li><li>콤보 10, 30, 50, 100이 되면 축하해 줘요. 틀리거나 유성이 땅에 떨어지면 콤보가 0이 돼요.</li>',
-    'help.ghost': '<li>20문제 시간 경주예요. 옆 줄은 <b>가장 빨랐던 나</b>(최고 기록)예요. 앞지르면 신기록! 처음에는 <b>초보 유령</b>과 경주해요.</li><li>지면 유령이 조금 느려져요(3번까지). 이기면 천천히 다시 최고 기록 속도로 돌아가요.</li><li>덧셈·뺄셈을 틀려서 요령이 나오면, 나와 유령 모두 <b>3초 동안 멈춰서</b> 요령을 읽을 수 있어요. 그 시간은 기록에 들어가지 않아요.</li>',
-    'help.versus': '<li>태블릿을 가운데 두고 마주 보고 답해요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요. 끝까지 당기면 이겨요. 틀리면 1초 동안 멈춰요.</li><li>오랫동안 승부가 안 나면 <b>줄이 미끄러워져요</b>: 45초 뒤에는 한 번에 2칸, 90초 뒤에는 3칸씩 움직여요.</li><li>아래쪽 사람(대장)의 답만 별 지도와 오답 노트에 기록돼요.</li><li>같이 할 사람이 없으면 <b>로봇</b>을 골라요. 평소 내 속도와 비슷하게 답해요. 내가 지고 있으면 느려지고, 이기고 있으면 빨라지고, 가끔 틀리기도 해요.</li><li>어른과 한다면 <b>어른</b>을 골라요. 어른 문제는 두 자리 수라서 공평해요.</li>',
-    'help.cmp': '<li>문제 3개가 나와요. <b>가장 큰</b> 것을 물으면 답이 가장 큰 것을, <b>가장 작은</b> 것을 물으면 가장 작은 것을 눌러요. 누르기만 해서는 별이 켜지지 않아요(직접 입력한 답만 켜져요).</li><li>답이 서로 가까우니 잘 계산하고 눌러요. 3개 연속 맞히면 더 가까워져요.</li><li>틀리게 누르면 세 답이 모두 보여요. <b>맞는 것</b>을 누르면 계속돼요. 맞는 문제와 내가 누른 문제 모두 더 자주 나오고, 내가 누른 문제는 다음에 유성 방어전이나 유령 레이스를 할 때 다시 나와요.</li><li>한 판은 10문제예요. <b>10개 모두 정답</b>일 때만 최고 시간이 기록돼요. 하나라도 틀리면 그 판은 시간을 재지 않아요.</li>',
-    'help.bomb': '<li>폭탄에 <b>7</b>이 있으면 7단의 답 7, 14, 21…을 눌러요. 판에 모두 있는 건 아니니 찾은 것만 누르면 돼요. 아래에 "찾음 0 / 5"처럼 보여요. 누르기만 해서는 별이 켜지지 않아요(직접 입력한 답만 켜져요).</li><li>아닌 수를 누르면 폭탄이 <b>펑!</b> 심지가 다 타도 터져요. 27과 57처럼 헷갈리는 수를 조심해요! 잘못 누르거나 못 찾은 수는 조금 더 자주 나오고, 다음에 유성 방어전이나 유령 레이스를 할 때 다시 나와요.</li><li>덧셈·뺄셈에서는 폭탄에 <b>13</b> 같은 수가 있어요. <b>답이 13인 식</b>을 모두 눌러요: 8 + 5, 6 + 7… 8 + 4, 9 + 5처럼 비슷한 식을 조심해요!</li><li>한 판은 폭탄 5개예요. <b>5개 모두 해체</b>했을 때만 최고 시간이 기록돼요.</li>',
+    'help.memo': '<li>카드 12장이 덮여 있어요. 두 장씩 뒤집어서 <b>답이 같으면</b> 짝이에요. <b>3 × 4</b>와 <b>2 × 6</b>(둘 다 12), 또는 <b>12</b>와 <b>4 × 3</b>처럼요.</li><li>짝을 맞추면 <b>한 번 더</b> 뒤집어요. 다르면 다시 덮이니까 자리를 기억해요!</li><li>혼자 하기: 6쌍을 모두 맞출 때까지 횟수가 적을수록 좋아요. 가장 적으면 6번!</li><li><b>로봇</b>이나 친구와 하기: 번갈아 뒤집고, 짝을 많이 맞춘 사람이 이겨요. 로봇은 마지막에 본 몇 장만 기억하고, 가끔 잊어버려요.</li><li>덧셈·뺄셈을 연습할 때는 20까지의 수에 <b>15 − 7</b>과 <b>8</b> 같은 카드도 나와요.</li><li>짝을 맞추면 식이 더 익숙해지지만, 별은 켜지지 않아요(직접 입력한 답만 켜져요).</li>',
+    'help.versus': '<li>태블릿을 가운데 두고 마주 보고 답해요. 맞힐 때마다 별을 내 쪽으로 한 칸 당겨요. 끝까지 당기면 이겨요. 틀리면 1초 동안 멈춰요.</li><li>오랫동안 승부가 안 나면 <b>줄이 미끄러워져요</b>: 45초 뒤에는 한 번에 2칸, 90초 뒤에는 3칸씩 움직여요.</li><li>아래쪽 사람(대장)의 답만 별 지도와 오답 노트에 기록돼요.</li><li>같이 할 사람이 없으면 <b>로봇</b>을 골라요. 평소 내 속도와 비슷하게 답해요. 내가 지고 있으면 느려지고, 이기고 있으면 빨라지고, 가끔 틀리기도 해요.</li><li>어른과 한다면 <b>어른</b>을 골라요. 어른 문제는 두 자리 수라서 공평해요.</li><li>나와 겨루고 싶으면 <b>지난번의 나</b>를 골라요. 가장 빨랐던 판의 내 속도로 답하고, 중간에 빨라지거나 느려지지 않아요. 이기고 전보다 빠르면 신기록이고, 다음엔 더 빨라져요. 지면 조금 느려져요(3번까지).</li>',
+    'help.cmp': '<li>문제 3개가 나와요. <b>가장 큰</b> 것을 물으면 답이 가장 큰 것을, <b>가장 작은</b> 것을 물으면 가장 작은 것을 눌러요. 누르기만 해서는 별이 켜지지 않아요(직접 입력한 답만 켜져요).</li><li>답이 서로 가까우니 잘 계산하고 눌러요. 3개 연속 맞히면 더 가까워져요.</li><li>틀리게 누르면 세 답이 모두 보여요. <b>맞는 것</b>을 누르면 계속돼요. 맞는 문제와 내가 누른 문제 모두 더 자주 나오고, 내가 누른 문제는 다음에 유성 방어전이나 줄다리기를 할 때 다시 나와요.</li><li>한 판은 10문제예요. <b>10개 모두 정답</b>일 때만 최고 시간이 기록돼요. 하나라도 틀리면 그 판은 시간을 재지 않아요.</li>',
+    'help.bomb': '<li>폭탄에 <b>7</b>이 있으면 7단의 답 7, 14, 21…을 눌러요. 판에 모두 있는 건 아니니 찾은 것만 누르면 돼요. 아래에 "찾음 0 / 5"처럼 보여요. 누르기만 해서는 별이 켜지지 않아요(직접 입력한 답만 켜져요).</li><li>아닌 수를 누르면 폭탄이 <b>펑!</b> 심지가 다 타도 터져요. 27과 57처럼 헷갈리는 수를 조심해요! 잘못 누르거나 못 찾은 수는 조금 더 자주 나오고, 다음에 유성 방어전이나 줄다리기를 할 때 다시 나와요.</li><li>덧셈·뺄셈에서는 폭탄에 <b>13</b> 같은 수가 있어요. <b>답이 13인 식</b>을 모두 눌러요: 8 + 5, 6 + 7… 8 + 4, 9 + 5처럼 비슷한 식을 조심해요!</li><li>한 판은 폭탄 5개예요. <b>5개 모두 해체</b>했을 때만 최고 시간이 기록돼요.</li>',
     'help.map': '<li>한 문제를 빠르고 정확하게 3번 이상(×1 문제는 1번) 입력해서 맞히면 <b>별로 켜져요</b>. 칸을 누르면 기록을 볼 수 있어요.</li><li>빨갛게 깜빡이는 칸은 <b>헷갈리는</b> 문제예요. 익힐 때까지 게임에 몰래 더 자주 나와요.</li><li>덧셈·뺄셈을 연습할 때는 별 지도 위쪽에서 <b>덧셈·뺄셈</b>으로 바꿔요. 한 칸은 덧셈과 그 뺄셈이에요. 둘 다 확실해야 켜져요.</li>',
     'help.wrong': '<li>틀린 문제가 여기 모여요. 많이 틀린 것부터 보여요.</li><li>알게 되면 저절로 없어져요. "지우기"를 눌러 목록에서 뺄 수도 있어요. 한 번 더 맞히면 별이 켜져요.</li>',
-    'help.pet': '<li>맞히면 <b>별가루</b>가 나와요(메뉴의 "펫" 옆 숫자). 보스를 이기거나 미션을 끝내면 더 많이 받아요.</li><li>펫 화면에서 "별가루 주기"를 눌러요. 충분히 주면 자라요: <b>알 → 아기 → 어린이 → 어른 → 궁극</b>.</li><li>오늘의 미션으로 <b>배지</b>를 모으면 꾸미기가 열려요(배지는 없어지지 않아요). 리본, 메달, 선글라스, 풍선, 야구 모자, 동그란 안경, 나비넥타이, 별 핀, 마법사 모자, 무지개 후광, 모두 10가지예요. 배지가 아주 많아지면 <b>비밀 아이템</b> 2개가 나타나요.</li><li>머리, 얼굴, 목, 옆, 등: <b>자리마다 하나씩</b> 동시에 꾸밀 수 있어요. 누르면 입고, 한 번 더 누르면 벗어요.</li><li>펫이 궁극이 되면 <b>집에 보내 주고</b>(산, 바다, 정글) 새 알을 키울 수 있어요. 집에 간 펫은 펫 화면에 나와요.</li><li>집에 간 펫을 누르면 만나거나 <b>다시 데려올</b> 수 있어요. 지금 펫은 집에서 쉬고 자란 만큼 그대로 남아서, 언제든 다시 바꿀 수 있어요.</li><li><b>전설의 알</b>도 있어요: 배지 30개를 모으고 펫 한 마리를 집에 보내면 열려요.</li><li>펫 화면 아래에서 <b>돌봐 줄</b> 수 있어요: 별가루로 간식과 놀이를 해 주면 <b>하트</b>가 차요. 펫마다 <b>제일 좋아하는</b> 간식이 있어서 두 배가 돼요.</li><li>펫을 누르면 <b>쓰다듬어요</b>. 하루 첫 쓰다듬기는 하트가 조금 올라가요. 하트는 올라가기만 하고 줄지 않아요.</li><li><b>별가루를 배지로 바꿀</b> 수도 있어요: ★300에 배지 1개, 하루 1번. 그래도 오늘의 미션이 더 빨라요.</li><li>먹이를 안 줘도 나쁜 일은 없어요. 펫은 기다려 줄 거예요.</li>',
+    'help.pet': '<li>맞히면 <b>별가루</b>가 나와요(메뉴의 "펫" 옆 숫자). 보스를 이기거나 미션을 끝내면 더 많이 받아요.</li><li>펫 화면에서 "별가루 주기"를 눌러요. 충분히 주면 자라요: <b>알 → 아기 → 어린이 → 어른 → 궁극</b>.</li><li>오늘의 미션으로 <b>배지</b>를 모으면 꾸미기가 열려요(배지는 없어지지 않아요). 리본, 메달, 선글라스, 풍선, 야구 모자, 동그란 안경, 나비넥타이, 별 핀, 마법사 모자, 무지개 후광, 모두 10가지예요. 배지가 아주 많아지면 <b>비밀 아이템</b> 2개가 나타나요.</li><li>머리, 얼굴, 목, 옆, 등: <b>자리마다 하나씩</b> 동시에 꾸밀 수 있어요. 누르면 입고, 한 번 더 누르면 벗어요.</li><li>펫이 궁극이 되면 <b>집에 보내 주고</b>(산, 바다, 정글) 새 알을 키울 수 있어요. 집에 간 펫은 펫 화면에 나와요.</li><li>집에 간 펫을 누르면 만나거나 <b>다시 데려올</b> 수 있어요. 지금 펫은 집에서 쉬고 자란 만큼 그대로 남아서, 언제든 다시 바꿀 수 있어요.</li><li><b>전설의 알</b>도 있어요: 배지 30개를 모으고 펫 한 마리를 집에 보내면 열려요.</li><li>펫 화면 아래에서 <b>돌봐 줄</b> 수 있어요: 별가루로 간식을 주고 같이 놀아요. 궁극이 되기 전에는 쓴 별가루가 먹이 주기처럼 펫을 <b>자라게</b> 하고, <b>하트</b>도 조금 차요. 궁극이 된 뒤에는 하트가 더 많이 차요. 펫마다 <b>제일 좋아하는</b> 간식이 있어서 하트가 두 배가 돼요.</li><li>펫을 누르면 <b>쓰다듬어요</b>. 하루 첫 쓰다듬기는 하트가 조금 올라가요. 하트는 올라가기만 하고 줄지 않아요.</li><li><b>별가루를 배지로 바꿀</b> 수도 있어요: ★300에 배지 1개, 하루 1번. 그래도 오늘의 미션이 더 빨라요.</li><li>먹이를 안 줘도 나쁜 일은 없어요. 펫은 기다려 줄 거예요.</li>',
     'help.quest': '<li>매일 <b>작은 미션 3개</b>가 있어요. 하면 저절로 체크돼요. 3개를 모두 끝내면 <b>배지</b>를 받아요.</li><li>며칠 연속으로 끝내면 연속 기록이 보여요. 새 미션은 다음 날 나와요.</li>',
     'help.who': '<li>메뉴 맨 위의 작은 사람을 누르면 <b>사람을 바꿀</b> 수 있어요. 사람마다 별 지도, 기록, 펫이 따로 있어요. 4명까지 돼요.</li><li>새 태블릿이나 휴대폰이 생겼나요? 어른이 설정의 <b>기록 백업</b>으로 기록을 옮길 수 있어요.</li>',
     'set.parents': '어른용', 'set.del': '플레이어 삭제', 'set.delD': '{name}의 기록을 모두 지워요 (어른에게 물어봐요)', 'set.delGo': '삭제', 'set.backup': '기록 백업', 'set.backupD': '새 기기로, 또는 웹에서 앱으로 옮길 때 써요 (가져오기는 어른 확인 필요)', 'set.backupGo': '열기', 'set.pet': '펫 삭제', 'set.petD': '지금 펫이나 집에 간 펫을 영원히 지워요 (어른에게 물어봐요)', 'set.petGo': '열기',
@@ -1842,12 +1863,12 @@ const STR = {
     'brand.mark': '9×9', 'brand.sub': 'Meteoros', 'brand.note': '¡A derribar meteoros!',
     'menu.modes': 'Juegos', 'menu.map': 'Estrellas', 'menu.wrong': 'Errores', 'menu.pet': 'Mascota', 'menu.quest': 'Misiones', 'menu.help': 'Cómo jugar', 'menu.set': 'Ajustes',
     'meteor.name': 'Defensa Meteoro', 'meteor.desc': 'Responde para salvar al pueblo de los meteoros.',
-    'ghost.name': 'Carrera Fantasma', 'ghost.desc': 'Gánale a tu mejor tiempo en 20 preguntas.',
+    'memo.name': 'Memoria', 'memo.desc': 'Voltea dos cartas. ¿Misma respuesta? ¡Pareja!',
     'versus.name': 'Jala la Cuerda', 'versus.desc': 'Compite con un adulto o con el robot.',
     'cmp.name': '¿Mayor? ¿Menor?', 'cmp.desc': 'Toca la operación con la respuesta mayor (o menor).',
     'bomb.name': 'Brigada Bomba', 'bomb.desc': '¡Toca todos los resultados de la tabla antes de que explote!', 'bomb.descAdd': '¡Toca cada operación que da el número de la bomba!', 'bomb.descBoth': '¡Encuentra lo que pide la bomba antes de que explote!',
-    'meteor.tag': 'De todo', 'ghost.tag': 'Rapidez', 'versus.tag': 'Duelo', 'cmp.tag': 'Comparar', 'bomb.tag': 'Busca múltiplos', 'bomb.tagAdd': 'Busca iguales', 'bomb.tagBoth': 'Búscalos',
-    'best.meteor': 'Récord {n}', 'best.sudden': 'Un golpe {n}', 'best.ghost': 'Récord {s} s', 'best.cmp': 'Récord {s} s', 'best.bomb': 'Récord {s} s',
+    'meteor.tag': 'De todo', 'memo.tag': 'Parejas', 'versus.tag': 'Duelo', 'cmp.tag': 'Comparar', 'bomb.tag': 'Busca múltiplos', 'bomb.tagAdd': 'Busca iguales', 'bomb.tagBoth': 'Búscalos',
+    'best.meteor': 'Récord {n}', 'best.sudden': 'Un golpe {n}', 'best.memo': 'Récord {n} intentos', 'best.cmp': 'Récord {s} s', 'best.bomb': 'Récord {s} s',
     'range.to': '{a}⁠–⁠{b}', 'note.only': 'Solo las tablas del {t}', 'note.add': '+ y − hasta 20', 'note.both': '×, + y − juntos', 'note.plus': 'Más las tablas del {t}', 'map.only': 'Practicando solo las tablas del {t}', 'map.plus': 'También practicando las tablas del {t}',
     'set.tableAria': 'Tabla del {n}', 'set.d.std': 'Del 1 al 9: las tablas clásicas, {c} operaciones', 'set.d.plus': 'Tablas clásicas más {t}, hasta {m} × {m}, {c} operaciones',
     'set.d.only': 'Solo las tablas del {t}, {c} operaciones', 'set.d.onlyMax': 'Solo las tablas del {t}, hasta {m} × {m}, {c} operaciones', 'set.atLeast': 'Deja al menos una tabla encendida',
@@ -1867,18 +1888,14 @@ const STR = {
     'p.title': 'Pausa', 'p.resume': 'Seguir',
     'r.score': 'puntos', 'r.new': '¡Nuevo récord!', 'r.bestPts': 'Récord: {n} puntos', 'r.wave': 'Oleada', 'r.combo': 'Mejor combo', 'r.acc': 'Correctas', 'r.avg': 'Por pregunta', 'r.best': 'Récord', 'r.total': 'Total',
     'r.wlabel': 'Fallaste estas. Repásalas',
-    'g.you': 'Tú', 'g.newbie': 'Novato', 'g.best': 'Tu récord', 'g.target': 'Meta: termina en {s} s', 'g.targetSlow': 'Meta: termina en {s} s (el fantasma va más lento)',
-    'g.first': 'Primera vez: vence al fantasma novato (3.6 s c/u)', 'g.prog': 'Pregunta {i} / {n}', 'g.ghostDone': '¡El fantasma ya llegó! ¡Vamos, vamos!',
-    'g.n.firstWin': '¡Le ganaste al fantasma novato! Esta carrera será tu próximo fantasma', 'g.n.first': 'Tu tiempo se guardó. ¡La próxima vez compites contra ti!', 'g.n.best': '¡Nuevo récord! {s} s más rápido que antes',
-    'g.n.slow': '¡Pasaste al fantasma lento! A {s} s de tu récord', 'g.n.behind': 'A {s} s de tu récord. ¡Otra vez!',
-    'g.t.win': '¡Le ganaste al fantasma!', 'g.t.caught': '¡Alcanzaste al fantasma!', 'g.t.lose': 'El fantasma llegó primero…',
+    'mm.setup': 'Voltea dos cartas. Si tienen la misma respuesta (como 3 × 4 y 2 × 6), son pareja y vuelves a jugar. Si no, se voltean otra vez. ¡Recuerda dónde están!', 'mm.oppAria': 'Con quién jugar', 'mm.opp.solo': 'Yo solo (menos intentos)', 'mm.opp.cpu': 'Por turnos con el Robot', 'mm.opp.duo': 'Por turnos con un amigo', 'mm.start': 'Empezar', 'mm.prog': 'Parejas {n} / {t}', 'mm.tries': 'Intentos: {n}', 'mm.turn': 'Turno de: {who}', 'mm.more': '¡Pareja! {who} juega otra vez', 'mm.unit': 'intentos', 'mm.t.done': '¡Todas las parejas!', 'mm.n.first': 'Tu primer récord: {n} intentos', 'mm.n.best': '¡Nuevo récord! {d} intentos menos que antes', 'mm.n.behind': 'Tu récord es {n} intentos. ¡Inténtalo otra vez!', 'r.tries': 'Intentos', 'r.fewest': 'Récord', 'mm.pairsL': 'Parejas', 'mm.t.win': '¡Ganó: {who}!', 'mm.t.tie': '¡Empate!', 'mm.t.cpuWin': 'Ganó el robot',
     'v.challenger': 'Retador', 'v.cpu': 'Robot', 'v.captain': 'Capitán', 'v.thinking': 'Pensando…', 'v.pauseAria': 'Pausar partida', 'v.again': 'Revancha',
     'v.setup1': 'Pongan la tableta plana entre los dos. Cada respuesta correcta jala la estrella un paso hacia ti. Llévala hasta tu lado para ganar. Si te equivocas, te congelas 1 segundo.',
     'v.setup2': 'Las respuestas del Capitán (abajo) se guardan en el Mapa Estelar.',
     'v.oppAria': 'Rival', 'v.opp.cpu': 'Robot (casi tan rápido como tú)', 'v.opp.easy': 'Persona (igual de difícil)', 'v.opp.hard': 'Adulto (2 cifras × 1 cifra)', 'v.opp.hardAdd': 'Adulto (2 cifras ± 2 cifras)', 'v.opp.hardBoth': 'Adulto (2 cifras ×, +, −)', 'v.start': 'Empezar',
     'v.paused': 'Partida en pausa', 'v.resume': 'Seguir', 'v.ready': '¡Ya estoy!', 'v.oops': '¡Uy, mal!', 'v.got': '¡Bien!', 'v.pull': '¡Jalé!',
     'v.slip2': '¡Cuerda resbalosa! 2 pasos por jalón', 'v.slip3': '¡Cuerda resbalosa! 3 pasos por jalón', 'v.cpuWin': 'Ganó el robot', 'v.win': '¡Ganaste!', 'v.lose': '¡La próxima la recuperas!',
-    'v.cpuHappy': '¡Uf! ¿Otra?', 'v.cpuSad': '¡Eres genial! ¿Otra?',
+    'v.cpuHappy': '¡Uf! ¿Otra?', 'v.cpuSad': '¡Eres genial! ¿Otra?', 'v.opp.self': 'Tú de antes (vence tu récord)', 'v.self': 'Tú de antes', 'v.selfGo0': '¡Primera vez! Voy a tu velocidad de siempre. ¡Alcánzame!', 'v.selfGo': 'Voy a {s} s por operación. ¡Alcánzame!', 'v.selfGoSlow': 'Voy a {s} s por operación (más lento). ¡Alcánzame!', 'v.selfWin': 'Ganó tú de antes', 'v.selfNew': '¡Nuevo récord! {s} s por operación. La próxima vez seré más rápido', 'v.selfBeat': '¡Me pasaste! Tu récord es {s} s por operación', 'v.selfLose': '¡Casi! La próxima vez iré un poco más lento',
     'c.big': '¿Cuál es el mayor?', 'c.small': '¿Cuál es el menor?', 'c.streak': '¡{n} seguidas! Los números se acercan', 'c.prog': '{i} / {n} · {ok} bien',
     'c.wantBig': 'El mayor es {eq}. Tócalo para seguir', 'c.wantSmall': 'El menor es {eq}. Tócalo para seguir',
     'c.n.close': '¡Casi! Acierta las 10 para guardar tu tiempo', 'c.n.more': 'Las que fallaste saldrán más. ¡Sigue practicando!', 'c.n.first': '¡10 de 10! Es tu primer récord',
@@ -1905,7 +1922,7 @@ const STR = {
     'pet.legendAria': 'Huevo legendario, aún bloqueado', 'pet.unknown': '???', 'pet.needBadges': 'Medallas {n}/{m}', 'pet.needBye': 'Envía una mascota a casa', 'pet.canPick': '¡Ya puedes elegirlo!', 'pet.soon': 'Muy pronto',
     'pet.alumni': 'De vuelta en casa (toca para visitar)', 'alum.aria': 'Visitar a {name}', 'alum.sub': '{stage} · vive en {home}', 'alum.back': 'Traerla de vuelta', 'alum.swap': 'Cambiar por {cur}',
     'alum.swapNote': '{cur} descansará en {home} y guardará su progreso. Puedes cambiar otra vez cuando quieras.', 'alum.backToast': '¡{name} volvió!',
-    'care.title': 'Cuídala (gana corazones)', 'care.fav': '♥Fav', 'care.got': '¡{name} está feliz! Corazones +{n}', 'care.favT': '¡Es lo favorito de {name}! Corazones +{n}', 'care.lack': 'No alcanza el polvo estelar. Faltan ★{n}', 'care.pat': '¡Acariciaste a {name}! Corazones +1 (primera vez hoy)', 'care.patAria': 'Acariciar a {name}',
+    'care.title': 'Cuídala (gana corazones)', 'care.titleG': 'Cuídala (crece y gana corazones)', 'care.gotG': '¡{name} está feliz y creció un poco! Corazones +{n}', 'care.favTG': '¡Es lo favorito de {name}! Creció un poco. Corazones +{n}', 'mm.card': 'Carta {n}', 'care.fav': '♥Fav', 'care.got': '¡{name} está feliz! Corazones +{n}', 'care.favT': '¡Es lo favorito de {name}! Corazones +{n}', 'care.lack': 'No alcanza el polvo estelar. Faltan ★{n}', 'care.pat': '¡Acariciaste a {name}! Corazones +1 (primera vez hoy)', 'care.patAria': 'Acariciar a {name}',
     'love.full': '♥', 'love.empty': '♡', 'love.0': 'Recién conocidos', 'love.1': 'Amigos', 'love.2': 'Buenos amigos', 'love.3': 'Muy amigos', 'love.4': 'Mejores amigos', 'love.5': 'Amigos para siempre', 'love.up': '¡{name} te quiere aún más! Ahora: "{t}"', 'love.aria': '{n} corazones: {t}',
     'food.cookie': 'Galleta', 'food.carrot': 'Zanahoria', 'food.fish': 'Pescado', 'food.melon': 'Sandía', 'food.cake': 'Pastel', 'food.candy': 'Dulce', 'food.ball': 'Pelota', 'food.dance': 'Bailar',
     'bbuy.go': '★{n} → 1 medalla (1 al día)', 'bbuy.sure': '¿Seguro? Toca otra vez (★{n})', 'bbuy.done': 'Ya cambiaste hoy (1 vez al día)', 'bbuy.lack': 'No alcanza el polvo estelar. Faltan ★{n} (las misiones también dan medallas)', 'bbuy.ok': '¡1 medalla más! Ahora tienes {n}',
@@ -1921,7 +1938,7 @@ const STR = {
     'map.fine': v => `Ya viste <b>${v.n}</b> ${v.n === 1 ? 'operación' : 'operaciones'} y ninguna es difícil ahora. Toca un cuadro para ver más.`,
     'map.cellNew': '<b>{eq}</b> · Todavía no sale.', 'map.cell': '<b>{eq}</b> · {st}<br>Respondida {n}× · tardas unos {t} en pensarla · mal {w}×',
     'q.answers': 'Acierta {n} (en cualquier juego)', 'q.combo': 'Defensa Meteoro: combo de {n}', 'q.wave': 'Defensa Meteoro: llega a la oleada {n}', 'q.boss': 'Vence a 1 Jefe de Errores', 'q.chest': 'Abre {n} cofres',
-    'q.ghost': 'Termina 1 Carrera Fantasma', 'q.ghostwin': 'Gánale al fantasma en Carrera Fantasma', 'q.cmp': 'Juega 1 ronda de ¿Mayor? ¿Menor?', 'q.cmpperfect': '¿Mayor? ¿Menor?: 10 de 10',
+    'q.cmp': 'Juega 1 ronda de ¿Mayor? ¿Menor?', 'q.memo': 'Juega 1 vez a Memoria', 'q.memofew': 'Juega Memoria solo y termina en 12 intentos o menos', 'q.selfwin': 'Vence a «Tú de antes» en Jala la Cuerda', 'q.cmpperfect': '¿Mayor? ¿Menor?: 10 de 10',
     'q.bomb': 'Desactiva {n} bombas', 'q.bomball': 'Brigada Bomba: desactiva las 5', 'q.versus': 'Juega 1 vez a Jala la Cuerda', 'q.stars': 'Enciende {n} estrellas nuevas',
     'q.done': 'Hecho', 'q.allDone': '¡Todo listo por hoy!', 'q.meta': 'Medallas <em>×{b}</em>', 'q.metaStreak': 'Medallas <em>×{b}</em> · <em>{s}</em> días seguidos',
     'q.toast': 'Misión cumplida: {t}  Polvo estelar +10', 'q.gear': '¡Tu mascota ya puede usar: {g}! Ve a la página de la mascota', 'q.gearHidden': '¡Apareció un objeto misterioso: {g}! Ve a la página de la mascota',
@@ -1940,26 +1957,26 @@ const STR = {
     author: '指數三寶飯', 'legal.id': ' (ianyclin) ', 'legal.rights': 'Todos los derechos reservados.',
     'about.title': 'Acerca de <span class="brand-t">9×9 Meteoros</span>', 'about.what': '¿Qué es?', 'about.parents': 'Para padres', 'about.made': 'Créditos',
     'about.whatL': '<li>Un juego de tablas de multiplicar para niños (de 2.º a 3.º grado, aproximadamente). La meta no es aprenderlas por primera vez, sino llevar el "me las sé, pero a veces me equivoco" hasta <b>rápido y sin errores</b>.</li><li>Las operaciones que su hijo falla salen más seguido sin que lo note: para él, solo está jugando. El Mapa Estelar muestra qué tan bien domina cada operación.</li><li>En Ajustes también puede cambiar a <b>sumas y restas hasta 20</b> (llevando y prestando). Al fallar, el juego muestra trucos como hacer 10 y los dobles.</li>',
-    'about.gamesT': 'Qué practica cada juego', 'about.gamesL': '<li><b>Defensa Meteoro</b>: la práctica principal, que lo abarca todo. Las operaciones falladas regresan de otras formas (al revés, en series, jefes).</li><li><b>Carrera Fantasma</b>: competir contra su propio tiempo anterior, para que lo que ya sabe se vuelva automático.</li><li><b>Jala la Cuerda</b>: contra un adulto o el robot. El robot se ajusta a la velocidad de su hijo, así que a veces gana y a veces pierde.</li><li><b>¿Mayor? ¿Menor?</b>: comparar y estimar (sentido numérico). Es de opción múltiple, así que no enciende estrellas en el Mapa Estelar.</li><li><b>Brigada Bomba</b>: con las tablas, reconocer los múltiplos de una tabla (una base para los factores); con sumas y restas, encontrar todas las operaciones que dan un número (descomponer números). También es de opción múltiple.</li><li>Las estrellas del Mapa Estelar solo salen de los juegos donde se escribe la respuesta (Meteoros, Fantasma, Cuerda): reconocer una respuesta no es lo mismo que producirla.</li>',
+    'about.gamesT': 'Qué practica cada juego', 'about.gamesL': '<li><b>Defensa Meteoro</b>: la práctica principal, que lo abarca todo. Las operaciones falladas regresan de otras formas (al revés, en series, jefes).</li><li><b>Jala la Cuerda</b>: contra un adulto o el robot. El robot se ajusta a la velocidad de su hijo, así que a veces gana y a veces pierde. También puede competir contra su propio tiempo anterior, para que lo que ya sabe se vuelva automático.</li><li><b>Memoria</b>: juntar distintas formas del mismo número (12, 3 × 4, 2 × 6), para que una operación traiga su respuesta al instante; también ejercita la memoria. Es de opción múltiple, así que no enciende estrellas en el Mapa Estelar.</li><li><b>¿Mayor? ¿Menor?</b>: comparar y estimar (sentido numérico). Es de opción múltiple, así que no enciende estrellas en el Mapa Estelar.</li><li><b>Brigada Bomba</b>: con las tablas, reconocer los múltiplos de una tabla (una base para los factores); con sumas y restas, encontrar todas las operaciones que dan un número (descomponer números). También es de opción múltiple.</li><li>Las estrellas del Mapa Estelar solo salen de los juegos donde se escribe la respuesta (Meteoros, Cuerda): reconocer una respuesta no es lo mismo que producirla.</li>',
     'about.parentsL': '<li><b>Sin anuncios, sin rastreo, sin recopilar datos.</b> Todo el progreso se queda en este dispositivo.</li><li>El progreso de cada jugador se guarda por separado ("¿Quién juega?" en el menú). Para pasarlo a otro dispositivo, use Ajustes → Para adultos → Copia de seguridad. Si borra la app o sus datos, el progreso se pierde. Para empezar de cero, use "Borrar todo el progreso" en la página del Mapa Estelar (primero un adulto resuelve una operación).</li><li>Para quitar una mascota (la actual o una que volvió a casa), use Ajustes → Para adultos → Borrar mascotas (requiere un adulto). El polvo estelar y los accesorios se conservan.</li>',
     'about.author': 'Hecho por <a href="#" class="about-fb">指數三寶飯</a> (papá de tres).',
     privacy: 'Política de privacidad', 'about.priv': '<a href="#" class="about-priv">Política de privacidad</a>: no recopilamos ningún dato (un adulto resuelve una operación para abrirla).',
     'about.credits': 'Los dibujos de las mascotas y los accesorios fueron generados con IA. Las fuentes son Chiron GoRound TC, Zen Maru Gothic y Lilita One (SIL Open Font License), incluidas en el juego, así que nada se descarga de fuera. La música y los efectos de sonido se generan en vivo con código.',
-    'about.ver': 'Versión 1.5. © 2026 指數三寶飯. Todos los derechos reservados.', 'about.ded': 'Para mi esposa y nuestros tres hijos, que siempre me apoyan.', 'about.env': '  Pantalla {w}×{h}, lienzo {cw}×{ch} @{d}',
+    'about.ver': 'Versión 1.6. © 2026 指數三寶飯. Todos los derechos reservados.', 'about.ded': 'Para mi esposa y nuestros tres hijos, que siempre me apoyan.', 'about.env': '  Pantalla {w}×{h}, lienzo {cw}×{ch} @{d}',
     'gate.title': 'Para un adulto', 'gate.why': 'Para abrir una página web externa, primero un adulto debe responder esto.', 'gate.go': 'Abrir', 'gate.ok': '¡Correcto!', 'gate.wait': 'Demasiados intentos. Espere 30 segundos y vuelva a intentarlo.', 'gate.no': 'No es correcto. Intente con otra.',
     rotate: 'Pon tu teléfono en vertical',
-    'help.simple': 'Simple', 'help.full': 'Completa', 'hs.meteor': '<li>Cada meteoro trae una operación. Escribe la respuesta para derribarlo.</li><li>¿Te equivocaste? El meteoro muestra la respuesta. Escríbela. Si un meteoro cae en el pueblo, pierdes 1 corazón. Sin corazones, se acaba el juego.</li><li>Cada 5 oleadas llega un <b>jefe</b>. Acierta a la primera para golpearlo.</li>', 'hs.ghost': '<li>Responde 20 operaciones y compite contra <b>tu mejor tiempo</b>.</li><li>¡Si llegas primero, es un nuevo récord!</li>', 'hs.versus': '<li>Dos jugadores, frente a frente. Cada respuesta correcta jala la estrella un paso hacia ti.</li><li>Llévala hasta tu lado para ganar. ¿No hay con quién jugar? Elige el <b>Robot</b>.</li>', 'hs.cmp': '<li>Ves tres operaciones. Toca la de respuesta <b>mayor</b> o la <b>menor</b>, según lo que pida.</li><li>Una ronda tiene 10 preguntas. Acierta las 10 para guardar tu tiempo.</li>', 'hs.bomb': '<li>Si la bomba dice 7, toca todos los resultados de la tabla del 7. Con + y −, toca las <b>operaciones que dan ese número</b>.</li><li>Si tocas uno que no va o se acaba la mecha, explota. ¡Desactiva las 5 bombas para ganar!</li>', 'hs.other': '<li><b>Mapa Estelar</b>: las operaciones que respondes bien y rápido se encienden como estrellas.</li><li><b>Mascota</b>: las respuestas correctas dan polvo estelar. Dáselo a tu mascota y crece.</li><li><b>Misiones diarias</b>: 3 al día. Termina las 3 para ganar una medalla.</li>',
-    'help.games': 'Cinco juegos', 'help.addT': 'Sumas y restas', 'help.add': '<li>Un adulto puede elegir <b>Tablas</b>, <b>+ y −</b> o <b>Ambos</b> en Qué practicar, en Ajustes.</li><li>Las sumas y restas llegan hasta 20, como <b>8 + 7</b> y <b>15 − 8</b>, y a veces <b>7 + ? = 15</b>.</li><li>Si fallas, te muestra un truco: <b>dobles</b> (7 + 8 es 7 + 7, más 1), <b>hacer 10</b> (8 + 7 es 8 + 2 = 10, más 5), <b>parejas que hacen 10</b> (4 y 6) o <b>piensa en suma</b> (15 − 8: 8 + 7 = 15).</li><li>Cuando sale un truco, los meteoros y el fantasma <b>se detienen 3 segundos</b>. Escribe la respuesta y sigues.</li><li>Con Ambos, sale más lo que sabes menos.</li><li>Cuando se suman tres números (<b>6 + 5 + 4</b>), busca primero la <b>pareja que hace 10</b> (6 y 4) y luego suma el otro.</li><li>¿Mayor? ¿Menor? también usa + y −. En Brigada Bomba, busca todas las <b>operaciones que dan el número de la bomba</b>. Para 13, toca 8 + 5 y 6 + 7.</li><li>Arriba del Mapa Estelar, cambia a <b>+ y −</b> para ver qué tan bien sabes cada una.</li>', 'help.other': 'Más', 'help.chestT': 'Meteoros con tesoro', 'help.comboT': 'Combos', 'help.whoT': '¿Quién juega?', 'help.questT': 'Misiones diarias',
-    'help.meteor': '<li>Cada meteoro trae una operación. Escribe la respuesta y el cañón lo derriba con un láser. El cañón apunta al <b>mismo meteoro</b> hasta destruirlo. Solo cambia a otro si está por caer, y entonces la operación de abajo da un saltito.</li><li>Si te equivocas, el meteoro muestra la respuesta. <b>Escríbela</b> para derribarlo. Con + y −, también muestra un truco, como en 7 + 8: <b>dobles</b> 7 + 7 = 14, más 1; o <b>hacer 10</b>: 8 + 2 = 10, 10 + 5 = 15. Cuando sale un truco, los meteoros <b>se detienen 3 segundos</b> para que lo leas.</li><li>Con las tablas, a veces un meteoro dice "De 7 en 7" con números como "7, 14, ?, 28". Solo <b>escribe el número que falta</b>. También salen en Carrera Fantasma y Jala la Cuerda.</li><li>Si un meteoro cae en el pueblo, <b>pierdes 1 corazón</b>. Una oleada sin fallar: +50 puntos.</li><li>Cada 5 oleadas llega el <b>Jefe de Errores</b> con operaciones que fallas seguido o que aún no dominas. Solo cuentan las respuestas <b>correctas a la primera</b>. Necesita 6 golpes o más, y más en oleadas posteriores. Con el jefe no vienen meteoros pequeños, así que concéntrate en él. Si lo vences: +200 puntos y <b>siempre un cofre</b>.</li><li>Si el jefe cae en el pueblo, también pierdes <b>1 corazón</b> y empieza la siguiente oleada.</li><li>Los corazones solo salen de los cofres. Puedes tener hasta 3.</li><li><b>Un Golpe</b>: solo 1 corazón, con su propio récord.</li>',
+    'help.simple': 'Simple', 'help.full': 'Completa', 'hs.meteor': '<li>Cada meteoro trae una operación. Escribe la respuesta para derribarlo.</li><li>¿Te equivocaste? El meteoro muestra la respuesta. Escríbela. Si un meteoro cae en el pueblo, pierdes 1 corazón. Sin corazones, se acaba el juego.</li><li>Cada 5 oleadas llega un <b>jefe</b>. Acierta a la primera para golpearlo.</li>', 'hs.memo': '<li>Voltea dos cartas. ¿<b>Misma respuesta</b>? Es pareja (como 3 × 4 y 2 × 6).</li><li>Usa los menos intentos posibles, o juega por turnos con el Robot o un amigo.</li>', 'hs.versus': '<li>Dos jugadores, frente a frente. Cada respuesta correcta jala la estrella un paso hacia ti.</li><li>Llévala hasta tu lado para ganar. ¿No hay con quién jugar? Elige el <b>Robot</b>.</li><li>¿Quieres un récord nuevo? Elige <b>Tú de antes</b>.</li>', 'hs.cmp': '<li>Ves tres operaciones. Toca la de respuesta <b>mayor</b> o la <b>menor</b>, según lo que pida.</li><li>Una ronda tiene 10 preguntas. Acierta las 10 para guardar tu tiempo.</li>', 'hs.bomb': '<li>Si la bomba dice 7, toca todos los resultados de la tabla del 7. Con + y −, toca las <b>operaciones que dan ese número</b>.</li><li>Si tocas uno que no va o se acaba la mecha, explota. ¡Desactiva las 5 bombas para ganar!</li>', 'hs.other': '<li><b>Mapa Estelar</b>: las operaciones que respondes bien y rápido se encienden como estrellas.</li><li><b>Mascota</b>: las respuestas correctas dan polvo estelar. Dáselo a tu mascota y crece.</li><li><b>Misiones diarias</b>: 3 al día. Termina las 3 para ganar una medalla.</li>',
+    'help.games': 'Cinco juegos', 'help.addT': 'Sumas y restas', 'help.add': '<li>Un adulto puede elegir <b>Tablas</b>, <b>+ y −</b> o <b>Ambos</b> en Qué practicar, en Ajustes.</li><li>Las sumas y restas llegan hasta 20, como <b>8 + 7</b> y <b>15 − 8</b>, y a veces <b>7 + ? = 15</b>.</li><li>Si fallas, te muestra un truco: <b>dobles</b> (7 + 8 es 7 + 7, más 1), <b>hacer 10</b> (8 + 7 es 8 + 2 = 10, más 5), <b>parejas que hacen 10</b> (4 y 6) o <b>piensa en suma</b> (15 − 8: 8 + 7 = 15).</li><li>Cuando sale un truco, los meteoros <b>se detienen 3 segundos</b>. Escribe la respuesta y sigues.</li><li>Con Ambos, sale más lo que sabes menos.</li><li>Cuando se suman tres números (<b>6 + 5 + 4</b>), busca primero la <b>pareja que hace 10</b> (6 y 4) y luego suma el otro.</li><li>¿Mayor? ¿Menor? también usa + y −. En Brigada Bomba, busca todas las <b>operaciones que dan el número de la bomba</b>. Para 13, toca 8 + 5 y 6 + 7.</li><li>Arriba del Mapa Estelar, cambia a <b>+ y −</b> para ver qué tan bien sabes cada una.</li>', 'help.other': 'Más', 'help.chestT': 'Meteoros con tesoro', 'help.comboT': 'Combos', 'help.whoT': '¿Quién juega?', 'help.questT': 'Misiones diarias',
+    'help.meteor': '<li>Cada meteoro trae una operación. Escribe la respuesta y el cañón lo derriba con un láser. El cañón apunta al <b>mismo meteoro</b> hasta destruirlo. Solo cambia a otro si está por caer, y entonces la operación de abajo da un saltito.</li><li>Si te equivocas, el meteoro muestra la respuesta. <b>Escríbela</b> para derribarlo. Con + y −, también muestra un truco, como en 7 + 8: <b>dobles</b> 7 + 7 = 14, más 1; o <b>hacer 10</b>: 8 + 2 = 10, 10 + 5 = 15. Cuando sale un truco, los meteoros <b>se detienen 3 segundos</b> para que lo leas.</li><li>Con las tablas, a veces un meteoro dice "De 7 en 7" con números como "7, 14, ?, 28". Solo <b>escribe el número que falta</b>. También salen en Jala la Cuerda.</li><li>Si un meteoro cae en el pueblo, <b>pierdes 1 corazón</b>. Una oleada sin fallar: +50 puntos.</li><li>Cada 5 oleadas llega el <b>Jefe de Errores</b> con operaciones que fallas seguido o que aún no dominas. Solo cuentan las respuestas <b>correctas a la primera</b>. Necesita 6 golpes o más, y más en oleadas posteriores. Con el jefe no vienen meteoros pequeños, así que concéntrate en él. Si lo vences: +200 puntos y <b>siempre un cofre</b>.</li><li>Si el jefe cae en el pueblo, también pierdes <b>1 corazón</b> y empieza la siguiente oleada.</li><li>Los corazones solo salen de los cofres. Puedes tener hasta 3.</li><li><b>Un Golpe</b>: solo 1 corazón, con su propio récord.</li>',
     'help.chest': '<li>Desde la oleada 2, los meteoros que preguntan al revés, como <b>? × 7 = 56</b> o <b>7 + ? = 15</b>, y los que suman tres números, como <b>6 + 5 + 4</b>, traen un cofre. Derríbalos <b>a la primera</b> y sueltan algo.</li><li>Hay tres tipos de cofres: <b>plata</b> (comunes), <b>oro</b> (menos comunes) y <b>arcoíris</b> (raros). Los más raros se abren con más fiesta.</li><li>Plata: +30 puntos, tiempo congelado, <b>escudo de combo</b>. Oro: puntos dobles por 10 segundos, invencible por 10 segundos, <b>misil buscador</b>.</li><li>Escudo de combo: tu número de combo (arriba a la derecha) queda en una burbuja brillante. Si te equivocas o un meteoro cae en el pueblo, te protege una vez: <b>tu combo se queda</b> y la burbuja se rompe. Si te toca otro cuando ya tienes uno: +50 puntos.</li><li>Puedes guardar hasta 3 misiles buscadores (los demás dan +50 puntos). Arriba a la izquierda ves cuántos tienes. Cuando aparece el jefe, sale un <b>botón "Lanzar"</b> que parpadea arriba del teclado. Cada toque lanza un misil y le quita 1 golpe al jefe, pero el último golpe es tuyo.</li><li>Arcoíris: <b>Supernova</b> borra todos los meteoros pequeños (menos el que estás respondiendo y el jefe), <b>invencible por 20 segundos</b> o <b>un corazón extra</b> (+100 puntos si ya tienes 3 o juegas Un Golpe).</li>',
     'help.combo': '<li>Cada respuesta vale 10 puntos, +5 si respondes en menos de 2.5 segundos. Cada 5 seguidas suman 1 a tu multiplicador, hasta ×5. Volver a escribir después de un error da solo 3 puntos y no cuenta para el combo.</li><li>Los combos de 10, 30, 50 y 100 tienen festejo. Un error o un meteoro que cae reinicia tu combo.</li>',
-    'help.ghost': '<li>20 preguntas contra el reloj. En el otro carril vas <b>tú en tu mejor carrera</b>. Pásalo para hacer un nuevo récord. La primera vez compites contra el <b>fantasma novato</b>.</li><li>Si pierdes, el fantasma va un poco más lento (hasta tres veces). Si le ganas, poco a poco vuelve a tu mejor tiempo.</li><li>Si fallas una de + o − y sale un truco, tú y el fantasma <b>se detienen 3 segundos</b> para que lo leas. Ese tiempo no cuenta.</li>',
-    'help.versus': '<li>Pongan la tableta entre los dos y respondan frente a frente. Cada respuesta correcta jala la estrella un paso hacia ti. Llévala hasta tu lado para ganar. Si te equivocas, te congelas 1 segundo.</li><li>Si nadie gana en mucho tiempo, <b>la cuerda se pone resbalosa</b>: después de 45 segundos cada jalón mueve 2 pasos, y después de 90 segundos, 3 pasos.</li><li>Solo las respuestas del jugador de abajo (el Capitán) se guardan en el Mapa Estelar y en Errores.</li><li>¿No hay con quién jugar? Elige el <b>Robot</b>. Responde casi tan rápido como tú. Va más lento cuando vas perdiendo, más rápido cuando vas ganando, y a veces también se equivoca.</li><li>¿Juegas contra un adulto? Elige <b>Adulto</b>. Sus operaciones tienen números de 2 cifras, para que sea justo.</li>',
-    'help.cmp': '<li>Te salen tres operaciones. Si pide el <b>mayor</b>, toca la de respuesta más grande. Si pide el <b>menor</b>, toca la más pequeña. Tocar no enciende estrellas (solo escribir la respuesta).</li><li>Las respuestas están cerca, así que calcúlalas antes de tocar. Después de 3 seguidas bien, se acercan todavía más.</li><li>Si tocas la equivocada, se ven las tres respuestas. Toca <b>la correcta</b> para seguir. La correcta y la que tocaste saldrán más seguido, y la que tocaste vuelve la próxima vez que juegues Defensa Meteoro o Carrera Fantasma.</li><li>Una ronda tiene 10 preguntas. Solo <b>10 de 10</b> cuenta para el mejor tiempo. Con un error, esa ronda no cuenta el tiempo.</li>',
-    'help.bomb': '<li>Si la bomba dice <b>7</b>, toca los resultados de la tabla del 7: 7, 14, 21… No todos están en el tablero, así que toca los que encuentres. Abajo dice "Encontrados 0 / 5". Tocar no enciende estrellas (solo escribir la respuesta).</li><li>Si tocas un número que no va, la bomba <b>explota</b>. También explota cuando se acaba la mecha. ¡Cuidado con los que se parecen, como 27 y 57! Los que tocaste mal o no encontraste salen un poco más, y vuelven la próxima vez que juegues Defensa Meteoro o Carrera Fantasma.</li><li>Con + y −, la bomba muestra un número como <b>13</b>. Toca todas las <b>operaciones que dan 13</b>: 8 + 5, 6 + 7… ¡Cuidado con las parecidas, como 8 + 4 y 9 + 5!</li><li>Una ronda tiene 5 bombas. Solo <b>las 5 desactivadas</b> cuenta para el mejor tiempo.</li>',
+    'help.memo': '<li>Hay 12 cartas boca abajo. Voltea dos a la vez. Si tienen <b>la misma respuesta</b>, son pareja, como <b>3 × 4</b> y <b>2 × 6</b> (las dos dan 12), o <b>12</b> y <b>4 × 3</b>.</li><li>¿Encontraste una pareja? <b>Juega otra vez</b>. Si no, se voltean. ¡Recuerda dónde están!</li><li>Solo: junta las 6 parejas con los menos intentos posibles. ¡Lo mínimo es 6!</li><li>Con el <b>Robot</b> o un amigo: jueguen por turnos. Gana quien junte más parejas. El Robot solo recuerda las últimas cartas que vio, y a veces se le olvidan.</li><li>Con + y −, los números hasta 20 pueden tener cartas como <b>15 − 7</b> y <b>8</b>.</li><li>Juntar parejas te ayuda a aprender, pero no enciende estrellas (solo escribir la respuesta).</li>',
+    'help.versus': '<li>Pongan la tableta entre los dos y respondan frente a frente. Cada respuesta correcta jala la estrella un paso hacia ti. Llévala hasta tu lado para ganar. Si te equivocas, te congelas 1 segundo.</li><li>Si nadie gana en mucho tiempo, <b>la cuerda se pone resbalosa</b>: después de 45 segundos cada jalón mueve 2 pasos, y después de 90 segundos, 3 pasos.</li><li>Solo las respuestas del jugador de abajo (el Capitán) se guardan en el Mapa Estelar y en Errores.</li><li>¿No hay con quién jugar? Elige el <b>Robot</b>. Responde casi tan rápido como tú. Va más lento cuando vas perdiendo, más rápido cuando vas ganando, y a veces también se equivoca.</li><li>¿Juegas contra un adulto? Elige <b>Adulto</b>. Sus operaciones tienen números de 2 cifras, para que sea justo.</li><li>¿Quieres competir contigo? Elige <b>Tú de antes</b>. Responde a la velocidad de tu mejor partida y no acelera ni frena durante el juego. Si ganas más rápido que nunca, es nuevo récord y la próxima vez irá más rápido. Si pierdes, irá un poco más lento (hasta 3 veces).</li>',
+    'help.cmp': '<li>Te salen tres operaciones. Si pide el <b>mayor</b>, toca la de respuesta más grande. Si pide el <b>menor</b>, toca la más pequeña. Tocar no enciende estrellas (solo escribir la respuesta).</li><li>Las respuestas están cerca, así que calcúlalas antes de tocar. Después de 3 seguidas bien, se acercan todavía más.</li><li>Si tocas la equivocada, se ven las tres respuestas. Toca <b>la correcta</b> para seguir. La correcta y la que tocaste saldrán más seguido, y la que tocaste vuelve la próxima vez que juegues Defensa Meteoro o Jala la Cuerda.</li><li>Una ronda tiene 10 preguntas. Solo <b>10 de 10</b> cuenta para el mejor tiempo. Con un error, esa ronda no cuenta el tiempo.</li>',
+    'help.bomb': '<li>Si la bomba dice <b>7</b>, toca los resultados de la tabla del 7: 7, 14, 21… No todos están en el tablero, así que toca los que encuentres. Abajo dice "Encontrados 0 / 5". Tocar no enciende estrellas (solo escribir la respuesta).</li><li>Si tocas un número que no va, la bomba <b>explota</b>. También explota cuando se acaba la mecha. ¡Cuidado con los que se parecen, como 27 y 57! Los que tocaste mal o no encontraste salen un poco más, y vuelven la próxima vez que juegues Defensa Meteoro o Jala la Cuerda.</li><li>Con + y −, la bomba muestra un número como <b>13</b>. Toca todas las <b>operaciones que dan 13</b>: 8 + 5, 6 + 7… ¡Cuidado con las parecidas, como 8 + 4 y 9 + 5!</li><li>Una ronda tiene 5 bombas. Solo <b>las 5 desactivadas</b> cuenta para el mejor tiempo.</li>',
     'help.map': '<li>Escribe bien una operación 3 veces o más (las de ×1, solo una vez), rápido y seguro, y <b>se enciende como estrella</b>. Toca un cuadro para ver su historial.</li><li>Los cuadros rojos que parpadean son operaciones <b>difíciles</b>. Salen más seguido en los juegos, en secreto, hasta que te las sepas.</li><li>Cuando practiques + y −, cambia el Mapa Estelar a <b>+ y −</b> arriba. Cada cuadro es una suma y su resta. Las dos deben estar firmes para encenderse.</li>',
     'help.wrong': '<li>Aquí salen las operaciones que fallaste, primero las que más fallas.</li><li>Cuando te sepas una, desaparece sola. También puedes tocar "Quitar" para sacarla de la lista. Acértala una vez más para encender su estrella.</li>',
-    'help.pet': '<li>Las respuestas correctas dan <b>polvo estelar</b> (el número junto a "Mascota" en el menú). Vencer jefes y terminar misiones da más.</li><li>En la página de la mascota, toca "Dar polvo estelar". Si la alimentas lo suficiente, crece: <b>Huevo → Bebé → Joven → Adulto → Supremo</b>.</li><li>Junta <b>medallas</b> con las misiones diarias para abrir accesorios (las medallas nunca se gastan). Hay diez: lazo, medalla, lentes de sol, globo, gorra, lentes redondos, corbatín, broche estrella, gorro de mago y halo arcoíris. Dos <b>objetos misteriosos</b> aparecen cuando tienes muchas medallas.</li><li>Cabeza, cara, cuello, lado y espalda: puedes <b>usar una cosa en cada lugar</b> al mismo tiempo. Toca para ponerla y toca otra vez para quitarla.</li><li>Cuando tu mascota es Suprema, puedes <b>dejar que vuelva a casa</b> (a las montañas, el mar o la selva) y criar un huevo nuevo. Las mascotas que volvieron a casa salen en la página de la mascota.</li><li>Toca una mascota que volvió a casa para visitarla o <b>traerla de vuelta</b>. Tu mascota actual va a casa a descansar y guarda su progreso, así que puedes cambiar otra vez cuando quieras.</li><li>También hay un <b>huevo legendario</b>: junta 30 medallas y envía una mascota a casa para abrirlo.</li><li>Abajo en la página de la mascota puedes <b>cuidarla</b>: usa polvo estelar en premios y juegos para llenar sus <b>corazones</b>. Cada mascota tiene un premio <b>favorito</b> que da el doble.</li><li>Toca a tu mascota para <b>acariciarla</b>. La primera caricia de cada día le suma un poquito de corazones. Los corazones solo suben, nunca bajan.</li><li>También puedes <b>cambiar polvo estelar por una medalla</b>: ★300 por 1 medalla, una vez al día. Las misiones diarias son más rápidas.</li><li>No pasa nada malo si no la alimentas. Te va a esperar.</li>',
+    'help.pet': '<li>Las respuestas correctas dan <b>polvo estelar</b> (el número junto a "Mascota" en el menú). Vencer jefes y terminar misiones da más.</li><li>En la página de la mascota, toca "Dar polvo estelar". Si la alimentas lo suficiente, crece: <b>Huevo → Bebé → Joven → Adulto → Supremo</b>.</li><li>Junta <b>medallas</b> con las misiones diarias para abrir accesorios (las medallas nunca se gastan). Hay diez: lazo, medalla, lentes de sol, globo, gorra, lentes redondos, corbatín, broche estrella, gorro de mago y halo arcoíris. Dos <b>objetos misteriosos</b> aparecen cuando tienes muchas medallas.</li><li>Cabeza, cara, cuello, lado y espalda: puedes <b>usar una cosa en cada lugar</b> al mismo tiempo. Toca para ponerla y toca otra vez para quitarla.</li><li>Cuando tu mascota es Suprema, puedes <b>dejar que vuelva a casa</b> (a las montañas, el mar o la selva) y criar un huevo nuevo. Las mascotas que volvieron a casa salen en la página de la mascota.</li><li>Toca una mascota que volvió a casa para visitarla o <b>traerla de vuelta</b>. Tu mascota actual va a casa a descansar y guarda su progreso, así que puedes cambiar otra vez cuando quieras.</li><li>También hay un <b>huevo legendario</b>: junta 30 medallas y envía una mascota a casa para abrirlo.</li><li>Abajo en la página de la mascota puedes <b>cuidarla</b>: usa polvo estelar en premios y juegos. Hasta que llegue a Supremo, el polvo que gastas la hace <b>crecer</b> igual que alimentarla, y suma algunos <b>corazones</b>. Después, suma más corazones. Cada mascota tiene un premio <b>favorito</b> que da el doble de corazones.</li><li>Toca a tu mascota para <b>acariciarla</b>. La primera caricia de cada día le suma un poquito de corazones. Los corazones solo suben, nunca bajan.</li><li>También puedes <b>cambiar polvo estelar por una medalla</b>: ★300 por 1 medalla, una vez al día. Las misiones diarias son más rápidas.</li><li>No pasa nada malo si no la alimentas. Te va a esperar.</li>',
     'help.quest': '<li>Hay <b>3 misiones pequeñas</b> cada día. Se marcan solas. Termina las tres para ganar una <b>medalla</b>.</li><li>Si las terminas varios días seguidos, verás tu racha. Cada día hay misiones nuevas.</li>',
     'help.who': '<li>Toca la personita de arriba del menú para <b>cambiar de jugador</b>. Cada quien tiene su propio mapa estelar, récords y mascota. Hasta 4 jugadores.</li><li>¿Tienes una tableta o teléfono nuevo? Un adulto puede pasar tu progreso con <b>Copia de seguridad</b> en Ajustes.</li>',
     'set.parents': 'Para adultos', 'set.del': 'Borrar jugador', 'set.delD': 'Borra a {name} y todo su progreso (pídele a un adulto)', 'set.delGo': 'Borrar', 'set.backup': 'Respaldo', 'set.backupD': 'Para pasar a otro dispositivo, o de la web a la app (importar requiere un adulto)', 'set.backupGo': 'Abrir', 'set.pet': 'Borrar mascotas', 'set.petD': 'Borra una mascota para siempre (con un adulto)', 'set.petGo': 'Abrir',
@@ -2030,7 +2047,7 @@ const saveWho = () => { if (bkFrozen) return; try { localStorage.setItem(PKEY, J
 const whoCur = () => WHO.list.find(x => x.id === WHO.cur) || WHO.list[0];
 KEY = keyFor(WHO.cur);
 const TMODE = 1;   // 時間量法的版本（1：題目出現到按下第一個數字）；存檔的 tm 不同就換算舊紀錄，每日紀錄也記著，換量法後不跟舊紀錄比快慢
-const BEST0 = () => ({ meteor: 0, sudden: 0, ghost: null, cmpT: null, bomb: null, ghostLoss: 0 });
+const BEST0 = () => ({ meteor: 0, sudden: 0, memo: null, selfT: null, selfLoss: 0, cmpT: null, bomb: null });   // selfT：拔河「上次的自己」每答對一題花幾毫秒（最快那一局）；selfLoss：連輸幾次（每次慢 8%，最多 3 次）
 let recent = [], retest = [], draws = 0, lastRetest = -9, retestPick = '';   // retest：答錯的題 6～12 題後一定再考一次（延遲重測比立刻照抄有效）；兩次重測至少隔 2 題；存檔存 key（DB.retest），關掉再開也會考
 const fresh = () => mkDB({ facts: {}, bests: {}, retest: [], tm: TMODE, set: { what: 'mul', sound: true, music: true, sudden: false, seqLabel: true, tables: STD_TABLES.slice(), lang: '', help: 's' },
   daily: { date: '', tasks: [], badges: 0, streak: 0, lastDone: '', starBase: 0, ans: 0, wrong: 0, log: {} },
@@ -2057,7 +2074,9 @@ function cleanFacts(fc) {
   return out;
 }
 function cleanRest(D) {
-  Object.keys(D.bests).forEach(k => { const b = D.bests[k]; if (!/^(add|(b:)?(std|\d+(,\d+)*))$/.test(k) || !b || typeof b !== 'object') { delete D.bests[k]; return; } b.meteor = clamp(num(b.meteor), 0, 1e7); b.sudden = clamp(num(b.sudden), 0, 1e7); b.cmpT = num(b.cmpT, 0) > 0 ? Math.min(num(b.cmpT), 36e5) : null; b.ghostLoss = clamp(Math.round(num(b.ghostLoss)), 0, 99); b.bomb = num(b.bomb, 0) > 0 ? Math.min(num(b.bomb), 36e5) : null; if (!(Array.isArray(b.ghost) && b.ghost.length === 20 && b.ghost.every(v => typeof v === 'number' && Number.isFinite(v)))) b.ghost = null; });
+  Object.keys(D.bests).forEach(k => { const b = D.bests[k]; if (!/^(add|(b:)?(std|\d+(,\d+)*))$/.test(k) || !b || typeof b !== 'object') { delete D.bests[k]; return; } b.meteor = clamp(num(b.meteor), 0, 1e7); b.sudden = clamp(num(b.sudden), 0, 1e7); b.cmpT = num(b.cmpT, 0) > 0 ? Math.min(num(b.cmpT), 36e5) : null; b.bomb = num(b.bomb, 0) > 0 ? Math.min(num(b.bomb), 36e5) : null; b.memo = num(b.memo, 0) >= 6 ? Math.min(Math.round(num(b.memo)), 999) : null;
+    if (!(num(b.selfT, 0) > 0) && Array.isArray(b.ghost) && b.ghost.length === 20 && b.ghost.every(v => typeof v === 'number' && Number.isFinite(v))) b.selfT = b.ghost[19] / 20;   // 1.6 拿掉幽靈競速：最快的那一局變成拔河「上次的自己」的速度
+    b.selfT = num(b.selfT, 0) > 0 ? clamp(Math.round(num(b.selfT)), 800, 60000) : null; b.selfLoss = clamp(Math.round(num(b.selfLoss)), 0, 3); delete b.ghost; delete b.ghostLoss; });
   ['sound', 'music', 'sudden', 'seqLabel'].forEach(k => { D.set[k] = D.set[k] === true || D.set[k] === 'true' || D.set[k] === 1; });   // 字串 'false' 不能當 true
   const P = D.pet; P.dust = Math.max(0, Math.round(num(P.dust))); P.fed = Math.max(0, Math.round(num(P.fed))); P.name = String(P.name || '').slice(0, 10); if (!LANGS.includes(D.set.lang)) D.set.lang = ''; if (D.set.help !== 'f') D.set.help = 's'; if (typeof P.kind !== 'string') P.kind = '';
   P.released = (Array.isArray(P.released) ? P.released : []).filter(r => r && typeof r.kind === 'string').map(r => Object.assign({ kind: r.kind, name: String(r.name || '').slice(0, 10), date: typeof r.date === 'string' ? r.date : '' }, Number.isFinite(r.fed) ? { fed: clamp(Math.round(r.fed), 0, 1e6) } : {}, Number.isFinite(r.love) ? { love: clamp(Math.round(r.love), 0, 1e6) } : {}));
@@ -2066,7 +2085,7 @@ function cleanRest(D) {
   const Y = D.daily; Y.badges = Math.max(0, Math.round(num(Y.badges))); Y.streak = Math.max(0, Math.round(num(Y.streak))); Y.ans = Math.max(0, Math.round(num(Y.ans))); Y.starBase = Math.round(num(Y.starBase));
   const log = {}; if (Y.log && typeof Y.log === 'object' && !Array.isArray(Y.log)) Object.keys(Y.log).forEach(d => { const v = Y.log[d]; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && v && typeof v === 'object') log[d] = { s: num(v.s), t: num(v.t), r: typeof v.r === 'string' ? v.r : 'std', a: num(v.a), m: num(v.m), ...(Number.isFinite(v.as) ? { as: v.as, at: num(v.at) } : {}) }; }); Y.log = log;   // as／at：加減星圖的比較要用
   Y.wrong = Math.max(0, Math.round(num(Y.wrong)));
-  Y.tasks = (Array.isArray(Y.tasks) ? Y.tasks : []).filter(x => x && typeof x.id === 'string' && Number.isFinite(+x.n) && +x.n > 0).map(x => ({ id: x.id, n: Math.round(+x.n), p: Math.max(0, Math.round(num(+x.p))), done: !!x.done }));
+  Y.tasks = (Array.isArray(Y.tasks) ? Y.tasks : []).filter(x => x && typeof x.id === 'string' && Number.isFinite(+x.n) && +x.n > 0).map(x => ({ id: x.id === 'ghost' ? 'memo' : x.id === 'ghostwin' ? 'memofew' : x.id, n: Math.round(+x.n), p: Math.max(0, Math.round(num(+x.p))), done: !!x.done }));
   if (typeof Y.date !== 'string') Y.date = ''; if (typeof Y.lastDone !== 'string') Y.lastDone = '';
 }
 const cleanTables = t => {
@@ -2098,12 +2117,12 @@ function loadDB() {
   } catch (e) { DB = fresh(); }
 }
 /* ================= App 版解鎖（網頁版全部免費） ================= */
-// App 裡流星防衛戰免費；幽靈、拔河、哪個大、炸彈各試玩 3 局（TRIALS），之後要一次購買 unlock_all（Capgo native-purchases，StoreKit 2／Play Billing，不經過第三方伺服器）。
+// App 裡流星防衛戰免費；記憶翻牌、拔河、哪個大、炸彈各試玩 3 局（TRIALS），之後要一次購買 unlock_all（Capgo native-purchases，StoreKit 2／Play Billing，不經過第三方伺服器）。
 // 解鎖是整台裝置的（不分玩家），存在 UL_KEY；真正的依據是商店：每次開啟、回前景都會再問一次（重裝 app 也會自己回來）。退款不自動鎖回去，免得商店一時查不到就鎖住付過錢的人。
 const CAP = window.Capacitor;
 const APP = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
 const IOS = APP && CAP.getPlatform && CAP.getPlatform() === 'ios';
-const PAID = ['ghost', 'versus', 'cmp', 'bomb'], UL_KEY = 'jiujiu-meteor-unlock', IAP_ID = 'unlock_all';
+const PAID = ['memo', 'versus', 'cmp', 'bomb'], UL_KEY = 'jiujiu-meteor-unlock', IAP_ID = 'unlock_all';
 const TRIALS = 3;   // 付費遊戲各可免費試玩 3 局（玩一次常常還沒搞懂規則）
 let UL = { ok: false, trial: {}, runs: 0, nudged: 0 };
 try {
@@ -2179,7 +2198,7 @@ function mixPlan(n, lo, hi) {
 }
 const planPool = (plan, i) => plan ? (plan[i] ? ADDSUB : MUL2) : practicePool(true);
 const practicePool = no1 => DB.set.what === 'add' ? ADDSUB : (DB.set.what === 'both' && Math.random() < addShare()) ? ADDSUB : (no1 ? MUL2 : MUL);
-// no1：不出 ×1（幽靈競速、拔河用；流星防衛戰留著當緩衝）
+// no1：不出 ×1（拔河用；流星防衛戰留著當緩衝）
 function pickFact(pool, no1) {
   pool = pool || practicePool(no1);
   if (mode !== 'cmp') draws++;   // 哪個大不計抽題數，不然點錯的題在下一場前 3 題就到期
@@ -2920,7 +2939,7 @@ function shieldSave(x, y) {
   return true;
 }
 const triMiss = q => { if (q.tri) { ensureDaily(); DB.daily.wrong = (DB.daily.wrong || 0) + 1; } };   // 三數題答錯是輕量記錄（不會自己算進今天錯幾題），這裡補上
-const STUDY = 3;   // 加減答錯、有算法可以教時，時間停 3 秒讓孩子看（流星、幽靈；拔河不停，對手還在答）
+const STUDY = 3;   // 加減答錯、有算法可以教時，時間停 3 秒讓孩子看（流星；拔河不停，對手還在答）
 function miss(m) {
   if (!m.revealed) { M.tot++; triMiss(m.q); record(m.q.k, false, 0, m.q.tri ? 0.1 : 0); M.wrongs.push(m.q); if (howTo(m.q).length) { M.study = STUDY; M.studyM = m; } }
   m.revealed = true; m.flash = 0.6; if (!shieldSave(m.x, m.y - m.r - 30)) M.combo = 0; M.waveMiss++;
@@ -3139,88 +3158,149 @@ function pause(on) {
   M.paused = on; $('#o-pause').hidden = !on; musDuck(on);
 }
 
-/* ================= 幽靈競速 ================= */
-let G = null;
-const goGhost = () => paid('ghost', startGhost), goCmp = () => paid('cmp', startCmp), goBomb = () => paid('bomb', startBomb), goVersus = () => paid('versus', startVersus);
-function startGhost() {
-  show('ghost');
-  const best = DB.best.ghost && DB.best.ghost.length === 20 ? DB.best.ghost : null;
-  G = { i: 0, n: 20, q: null, buf: '', t0: 0, qt: 0, times: [], ok: 0, wrongs: [], rev: false, done: false, started: false,
-        ghost: best ? best.map(t => t * (1 + 0.08 * Math.min(3, DB.best.ghostLoss || 0))) : Array.from({ length: 20 }, (_, i) => (i + 1) * 3600), hasBest: !!best, gNoted: false };   // 連輸就放慢一點，不然狀態好的一天會留下追不到的幽靈
-  $('#g-glabel').textContent = tx(best ? 'g.best' : 'g.newbie');
-  $('#g-note').textContent = best ? tx((DB.best.ghostLoss || 0) >= 1 ? 'g.targetSlow' : 'g.target', { s: (G.ghost[19] / 1000).toFixed(1) }) : tx('g.first');
-  $('#g-you').style.left = '0%'; $('#g-ghost').style.left = '0%';
-  $('#g-timer').textContent = '0.0';
-  $('#g-q').innerHTML = ''; $('#g-hint').textContent = ''; $('#g-prog').textContent = tx('ready');
-  countdown(() => { G.started = true; G.t0 = now(); nextGQ(); });
+/* ================= 記憶翻牌 ================= */
+// 12 張牌（6 對），同一個數的不同樣子配成一對：12、3 × 4、2 × 6、（練加減時）15 − 3……
+// 目標數照錯題加權挑（要練的題一定在牌上），一半放答案很接近的數（24 和 27），要真的算出來才分得清
+// 配對成功輕量記對（選擇題，不點星）；配錯是記性，不記錯
+let MM = null, mmOpp = 'solo';   // solo 自己玩（比翻的次數）／cpu 跟機器人輪流／duo 兩個人輪流
+const MM_PAIRS = 6, MM_MEM = 4;   // 機器人只記得最近翻開的 4 張
+const goMemo = () => paid('memo', startMemo), goCmp = () => paid('cmp', startCmp), goBomb = () => paid('bomb', startBomb), goVersus = () => paid('versus', startVersus);
+const mmBig = f => Math.max(f.a, f.b, f.ans) >= 10;   // 加減的牌：三個數裡要有一個兩位數（7 + 5、12 − 8；1 + 3 太簡單）
+// 一個數可以有哪些樣子：乘法（範圍內的表，含 ×1）、加減（20 以內，只在練加減時）
+function mmReps(v) {
+  const out = [], c = cols(), T = tables();
+  if (DB.set.what !== 'add') MUL_ALL.forEach(f => { if (f.ans === v && f.a <= c && f.b <= c && (T.includes(f.a) || T.includes(f.b))) out.push(f); });
+  if (DB.set.what !== 'mul' && v <= 20) ADDSUB.forEach(f => { if (f.ans === v && mmBig(f)) out.push(f); });
+  return out;
 }
-function nextGQ() { G.q = makeQ(pickFact(null, true), true, true); G.buf = ''; G.rev = false; G.study = 0; G.qt = now(); gRender(); }
-function gRender() {
-  $('#g-q').innerHTML = G.q ? qHTML(G.q, G.buf) : ''; $('#g-q').classList.toggle('seq', !!(G.q && G.q.seq));
-  $('#g-hint').textContent = G.rev ? revealText(G.q) : ''; $('#g-hint').classList.toggle('study', !!G.study);
-  $('#g-prog').textContent = tx('g.prog', { i: Math.min(G.i + 1, G.n), n: G.n });
-  $('#g-you').style.left = (G.i / G.n * 100) + '%';
+function mmPick(arr) {
+  const ws = arr.map(weightOf); let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < arr.length; i++) { r -= ws[i]; if (r <= 0) return arr[i]; }
+  return arr[arr.length - 1];
 }
-function ghostKey(d) {
-  if (!G || !G.started || G.done || !G.q) return;
-  if (d === 'back') { G.buf = G.buf.slice(0, -1); gRender(); return; }
-  if (!G.buf) G.fk = now() - G.qt;   // 想出答案的時間（到第一個數字）
-  G.buf += d; SFX.key();
-  if (G.buf.length >= String(G.q.ans).length) {
-    const v = parseInt(G.buf, 10);
-    if (v === G.q.ans) {
-      if (!G.rev) { G.ok++; recordOk(G.q, G.fk || now() - G.qt); quest('answers'); earn(1); }
-      G.times.push(Math.round(now() - G.t0)); G.i++;
-      SFX.zap(G.i);
-      const c = $('#g-card'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-      const r = $('#g-you').getBoundingClientRect();
-      spark(r.left + 20, r.top + 14, 14, ['#ffd23f', '#5ff2d0', '#ffffff'], 160, 3, 0.6, 60);
-      if (G.i >= G.n) return finishGhost();
-      nextGQ(); return;
-    }
-    if (!G.rev) { record(G.q.k, false, 0); G.wrongs.push(G.q); if (howTo(G.q).length) { G.study = now() + STUDY * 1000; G.sl = now(); } }   // 加減答錯：你和幽靈都停 3 秒看算法
-    G.rev = true; G.buf = ''; SFX.wrong();
-    const c = $('#g-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+function memoDeck() {
+  const plan = mixPlan(MM_PAIRS, 2, 4), used = new Set(), cards = [];   // 都練：照比例排好哪幾對是加減
+  const card = (v, f) => ({ v, k: f ? f.k : '', t: f ? `${f.a} ${f.op} ${f.b}` : String(v), eq: !!f });
+  for (let i = 0; i < MM_PAIRS; i++) {
+    const add = DB.set.what === 'add' || !!(plan && plan[i]);
+    let P = (add ? ADDSUB.filter(mmBig) : MUL2.length ? MUL2 : MUL).filter(f => !used.has(f.ans));
+    if (used.size && Math.random() < 0.5) { const near = P.filter(f => [...used].some(u => Math.abs(u - f.ans) <= (add ? 2 : 4))); if (near.length) P = near; }
+    if (!P.length) break;
+    const f = mmPick(P), v = f.ans, twin = f.op === '×' ? f.b + 'x' + f.a : f.op === '+' ? f.b + '+' + f.a : '';
+    used.add(v);
+    const others = mmReps(v).filter(g => g.k !== f.k && g.k !== twin);   // 不放 3 × 4 配 4 × 3、8 + 9 配 9 + 8（太簡單）
+    const opts = others.map(g => card(v, g)).concat([card(v)]);   // 數字本身也可以是一張（一對最多一張）
+    cards.push(card(v, f), opts[ri(0, opts.length - 1)]);
   }
-  gRender();
+  for (let i = cards.length - 1; i > 0; i--) { const j = ri(0, i); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+  return cards;
 }
-function updateGhost() {
-  if (!G || !G.started || G.done) return;
-  if (G.study) { const t = now(), d = Math.min(t, G.study) - G.sl; G.t0 += d; G.qt += d; G.sl = t; if (t >= G.study) { G.study = 0; $('#g-hint').classList.remove('study'); } }   // 停住的時間不算
-  const el = now() - G.t0;
-  $('#g-timer').textContent = (el / 1000).toFixed(1);
-  let gi = 0; while (gi < G.n && G.ghost[gi] <= el) gi++;
-  $('#g-ghost').style.left = (gi / G.n * 100) + '%';
-  if (gi >= G.n && !G.gNoted) { G.gNoted = true; $('#g-note').textContent = tx('g.ghostDone'); }
+function openMemo() {
+  show('memo'); MM = null;
+  $('#mm-grid').innerHTML = ''; $('#mm-say').textContent = ''; $('#mm-prog').textContent = ''; $('#mm-tries').textContent = ''; $('#mm-score').hidden = true;
+  $$('#mm-opp [data-opp]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.opp === mmOpp)));
+  $('#mm-setup').hidden = false;
 }
-function finishGhost() {
-  G.done = true; gRender(); musTrack('menu');
-  const total = G.times[G.n - 1], prev = DB.best.ghost && DB.best.ghost.length === 20 ? DB.best.ghost[19] : null;
-  const better = prev === null || total < prev;
-  if (better) { DB.best.ghost = G.times.slice(); save(); }
-  const beatGhost = total < G.ghost[G.n - 1];
-  const slowed = (DB.best.ghostLoss || 0) > 0;
-  DB.best.ghostLoss = better ? 0 : beatGhost ? Math.max(0, (DB.best.ghostLoss || 0) - 1) : (DB.best.ghostLoss || 0) + 1; save();   // 追過放慢的幽靈：少放慢一級，不要下一場又全速
-  quest('ghost'); if (beatGhost) quest('ghostwin');
-  const acc = G.ok / G.n;
-  let note;
-  if (prev === null) note = tx(beatGhost ? 'g.n.firstWin' : 'g.n.first');
-  else if (better) note = tx('g.n.best', { s: ((prev - total) / 1000).toFixed(1) });
-  else if (beatGhost && slowed) note = tx('g.n.slow', { s: ((total - prev) / 1000).toFixed(1) });
-  else note = tx('g.n.behind', { s: ((total - prev) / 1000).toFixed(1) });
-  const me = G;
+const MM_BACK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="m17 2 4.4 9.4 10.2 1.2-7.6 7 2 10.1L17 24.6l-9 5.1 2-10.1-7.6-7 10.2-1.2z" fill="#ffd23f"/></svg>';
+function startMemo() {
+  if (mode !== 'memo') show('memo');
+  $('#mm-setup').hidden = true; musTrack('game');
+  const cards = memoDeck();
+  MM = { cards, open: [], done: 0, tries: 0, turn: 0, score: [0, 0], lock: true, over: false, opp: mmOpp, mem: [] };
+  $('#mm-grid').innerHTML = cards.map((c, i) => `<button type="button" class="mcard" data-i="${i}" aria-label="${tx('mm.card', { n: i + 1 })}"><span class="inner"><span class="f bk">${MM_BACK}</span><span class="f fr${c.eq ? ' eq' : ''}">${c.t}</span></span></button>`).join('');
+  $('#mm-say').textContent = ''; $('#mm-say').className = 'mm-say';
+  const two = MM.opp !== 'solo';
+  $('#mm-score').hidden = !two; $('#mm-tries').hidden = two;
+  $('#mm-n0').textContent = mmName(0); $('#mm-n1').textContent = mmName(1);
+  mmRender();
+  const me = MM;
+  countdown(() => { if (MM !== me) return; MM.lock = false; mmTurn(); });
+}
+const mmName = i => i === 0 ? tx('v.captain') : tx(MM && MM.opp === 'cpu' ? 'v.cpu' : 'v.challenger');
+function mmRender() {
+  if (!MM) return;
+  if (MM.opp === 'solo') { $('#mm-prog').textContent = tx('mm.prog', { n: MM.done, t: MM_PAIRS }); $('#mm-tries').textContent = tx('mm.tries', { n: MM.tries }); }
+  else { $('#mm-prog').textContent = tx('mm.prog', { n: MM.done, t: MM_PAIRS }); [0, 1].forEach(i => { $('#mm-s' + i).textContent = MM.score[i]; $('#mm-p' + i).classList.toggle('on', !MM.over && MM.turn === i); }); }
+  $('#mm-grid').classList.toggle('off', MM.lock || MM.over || (MM.opp === 'cpu' && MM.turn === 1));
+}
+const mmEl = i => $(`#mm-grid .mcard[data-i="${i}"]`);
+function mmSee(i) { MM.mem = MM.mem.filter(j => j !== i); MM.mem.push(i); if (MM.mem.length > MM_MEM) MM.mem.shift(); }
+function mmTurn() {
+  mmRender();
+  if (MM.opp === 'cpu' && MM.turn === 1 && !MM.over) { const me = MM; setTimeout(() => { if (MM === me && !MM.over && MM.turn === 1) mmCpu(); }, 900); }
+}
+function mmFlip(i, byCpu) {
+  if (!MM || MM.lock || MM.over) return;
+  if (MM.opp === 'cpu' && MM.turn === 1 && !byCpu) return;
+  const c = MM.cards[i]; if (!c || c.done || MM.open.includes(i)) return;
+  mmEl(i).classList.add('open'); MM.open.push(i); mmSee(i); SFX.key();
+  if (MM.open.length < 2) return;
+  const [ia, ib] = MM.open, a = MM.cards[ia], b = MM.cards[ib], who = MM.turn;
+  if (MM.opp === 'solo') MM.tries++;
+  if (a.v === b.v) {
+    a.done = b.done = true; MM.done++; MM.open = []; MM.mem = MM.mem.filter(j => j !== ia && j !== ib);
+    [ia, ib].forEach(j => { const e = mmEl(j); e.classList.add('done'); if (who === 1) e.classList.add('p1'); });
+    $('#mm-say').className = 'mm-say'; $('#mm-say').textContent = [a, b].filter(x => x.eq).map(x => x.t).concat([String(a.v)]).join(' = ');   // 3 × 4 = 2 × 6 = 12
+    if (who === 0) { [a, b].forEach(x => { if (x.k) record(x.k, true, 0, true); }); quest('answers'); earn(1); }   // 只有小隊長（自己玩的人）記：選擇題輕量記對、不點星
+    if (MM.opp !== 'solo') MM.score[who]++;
+    SFX.zap(MM.done * 2); const r = mmEl(ib).getBoundingClientRect(); spark(r.left + r.width / 2, r.top + r.height / 2, 18, who === 1 ? ['#ffae57', '#ffd23f'] : ['#5ff2d0', '#ffd23f', '#ffffff'], 170, 3, 0.6, 40);
+    if (MM.done >= MM_PAIRS) return mmEnd();
+    mmTurn(); return;   // 配到了：同一個人再翻
+  }
+  MM.lock = true; mmRender(); SFX.wrong();
+  const me = MM;
   setTimeout(() => {
-    if (mode !== 'ghost' || G !== me) return;
-    result({
-      title: tx(beatGhost ? (better || !slowed ? 'g.t.win' : 'g.t.caught') : 'g.t.lose'), big: (total / 1000).toFixed(1), label: tx('secUnit'), note,
-      stars: starsFor(acc, G.n), rows: [[tx('r.acc'), pct(acc)], [tx('r.avg'), tx('sec', { s: (total / G.n / 1000).toFixed(1) })], [tx('r.best'), tx('sec', { s: ((DB.best.ghost[19]) / 1000).toFixed(1) })]],
-      wrongs: G.wrongs, again: goGhost, celebrate: better
-    });
-  }, 500);
+    if (MM !== me) return;
+    me.open.forEach(j => mmEl(j).classList.remove('open'));
+    me.open = []; me.lock = false;
+    if (me.opp !== 'solo') { me.turn = 1 - me.turn; $('#mm-say').className = 'mm-say t'; $('#mm-say').textContent = tx('mm.turn', { who: mmName(me.turn) }); }
+    mmTurn();
+  }, me.opp === 'solo' ? 900 : 1100);
 }
+// 機器人：記得的牌裡有一對就翻那一對；第二張知道在哪時 20% 會記錯，孩子才有機會贏
+function mmCpu() {
+  const me = MM, left = MM.cards.map((c, i) => i).filter(i => !MM.cards[i].done), mem = MM.mem.filter(i => !MM.cards[i].done);
+  const any = a => a[ri(0, a.length - 1)];
+  const known = mem.find(i => mem.some(j => j !== i && MM.cards[j].v === MM.cards[i].v));
+  const fresh = left.filter(i => !mem.includes(i));
+  const first = known !== undefined ? known : any(fresh.length ? fresh : left);
+  mmFlip(first, true);
+  setTimeout(() => {
+    if (MM !== me || me.over) return;
+    const mate = me.mem.find(j => j !== first && !me.cards[j].done && me.cards[j].v === me.cards[first].v);
+    const rest = left.filter(i => i !== first && i !== mate), restFresh = rest.filter(i => !me.mem.includes(i));
+    const second = mate !== undefined && (Math.random() >= 0.2 || !rest.length) ? mate : any(restFresh.length ? restFresh : rest);
+    mmFlip(second, true);
+  }, 800);
+}
+function mmEnd() {
+  MM.over = true; MM.lock = true; mmRender(); musTrack('menu');
+  quest('memo');
+  const me = MM;
+  if (MM.opp === 'solo') {
+    const n = MM.tries, prev = DB.best.memo, better = prev === null || n < prev;
+    if (better) { DB.best.memo = n; save(); }
+    if (n <= 12) quest('memofew');
+    const note = prev === null ? tx('mm.n.first', { n }) : better ? tx('mm.n.best', { d: prev - n }) : tx('mm.n.behind', { n: prev });
+    setTimeout(() => {
+      if (mode !== 'memo' || MM !== me) return;
+      result({ title: tx('mm.t.done'), big: String(n), label: tx('mm.unit'), note, stars: n <= 9 ? 3 : n <= 13 ? 2 : 1,
+        rows: [[tx('r.tries'), String(n)], [tx('r.fewest'), String(DB.best.memo)]], wrongs: [], again: goMemo, celebrate: better });
+    }, 700);
+    return;
+  }
+  const [s0, s1] = MM.score, w = s0 > s1 ? 0 : s1 > s0 ? 1 : -1, cpuWon = MM.opp === 'cpu' && w === 1;
+  setTimeout(() => {
+    if (mode !== 'memo' || MM !== me) return;
+    result({ title: w < 0 ? tx('mm.t.tie') : cpuWon ? tx('mm.t.cpuWin') : tx('mm.t.win', { who: mmName(w) }), big: `${s0} : ${s1}`, label: tx('mm.pairsL'), note: '',
+      stars: w === 0 ? 3 : w < 0 ? 2 : 1, rows: [[mmName(0), String(s0)], [mmName(1), String(s1)]], wrongs: [], again: goMemo, celebrate: !cpuWon });
+  }, 700);
+}
+$('#mm-grid').addEventListener('pointerdown', e => { const b = e.target.closest('.mcard'); if (!b) return; e.preventDefault(); mmFlip(+b.dataset.i); });
+$('#mm-grid').addEventListener('click', e => { const b = e.target.closest('.mcard'); if (b && kbClick(e)) mmFlip(+b.dataset.i); });
 
 /* ================= 雙人拔河 ================= */
-let V = null, vOpp = 'cpu';   // 對手：cpu 機器人／easy 真人一樣／hard 大人加難
+let V = null, vOpp = 'cpu';   // 對手：cpu 機器人／self 上次的自己／easy 真人一樣／hard 大人加難
 const vEl = [$('#v-bot'), $('#v-top')];
 function openVersus() {
   show('versus');
@@ -3233,10 +3313,10 @@ function openVersus() {
 function startVersus() {
   $('#v-pausebox').hidden = true; musDuck(false); musTrack('game');
   $('#v-setup').hidden = true;
-  V = { pos: 0, win: 6, over: false, started: false, t0: 0, force: 1, cpu: vOpp === 'cpu', p: [{ q: null, buf: '', lock: 0, rev: false, qt: 0 }, { q: null, buf: '', lock: 0, rev: false, qt: 0, due: 0 }] };
-  $('#s-versus').classList.toggle('cpu', V.cpu);
-  $('#v-cpu').hidden = !V.cpu; $('#v-topwho').textContent = tx(V.cpu ? 'v.cpu' : 'v.challenger');
-  if (V.cpu) { V.base = cpuBase(); $('#v-say').textContent = tx('v.ready'); const f = $('.cpu-face'); f.classList.remove('happy', 'sad', 'oops'); $('#v-mouth').setAttribute('d', 'M23 43q9 6 18 0'); }
+  V = { pos: 0, win: 6, over: false, started: false, t0: 0, force: 1, cpu: vOpp === 'cpu' || vOpp === 'self', self: vOpp === 'self', n0: 0, p: [{ q: null, buf: '', lock: 0, rev: false, qt: 0 }, { q: null, buf: '', lock: 0, rev: false, qt: 0, due: 0 }] };
+  $('#s-versus').classList.toggle('cpu', V.cpu); $('#s-versus').classList.toggle('self', V.self);
+  $('#v-cpu').hidden = !V.cpu; $('#v-topwho').textContent = tx(V.self ? 'v.self' : V.cpu ? 'v.cpu' : 'v.challenger');
+  if (V.cpu) { V.base = V.self ? selfBase() : cpuBase(); $('#v-say').textContent = V.self ? tx(!DB.best.selfT ? 'v.selfGo0' : DB.best.selfLoss ? 'v.selfGoSlow' : 'v.selfGo', { s: (V.base / 1000).toFixed(1) }) : tx('v.ready'); const f = $('.cpu-face'); f.classList.remove('happy', 'sad', 'oops'); $('#v-mouth').setAttribute('d', 'M23 43q9 6 18 0'); }
   openVersusReset();
   countdown(() => { V.started = true; V.t0 = now(); newVQ(0); newVQ(1); });
 }
@@ -3257,7 +3337,11 @@ function cpuBase() {
   const avg = ts.length >= 5 ? ts.reduce((a, b) => a + b, 0) / ts.length : 3600;
   return clamp(avg + 500, 2200, 7000);   // 孩子的時間只到第一個數字，機器人再補上按鍵的時間（原本 +1.2 秒，模擬裡孩子幾乎都贏）
 }
+// 上次的自己（1.6 取代幽靈競速）：照最快那一局「每答對一題」的時間答，不跟著戰況變快變慢、不會算錯；連輸一次慢 8%（最多 3 次），狀態好的一天才不會留下追不到的自己
+// 第一次還沒有紀錄：跟機器人一樣用孩子平常的速度
+function selfBase() { const b = DB.best; return b.selfT ? b.selfT * (1 + 0.08 * Math.min(3, b.selfLoss || 0)) : cpuBase(); }
 function cpuDelay() {
+  if (V.self) return V.base * rnd(0.85, 1.15);
   const lead = -V.pos;   // 小隊長領先幾格（pos 負的是小隊長那邊）
   const k = lead >= 3 ? 0.8 : lead >= 1 ? 0.9 : lead <= -3 ? 1.35 : lead <= -1 ? 1.15 : 1;   // 兩邊都會追趕，勝負比較接近五五
   return V.base * k * rnd(0.75, 1.3);
@@ -3280,7 +3364,7 @@ function updateVersus() {
   if (t < p.lock) return;
   $('#v-think').style.width = clamp((t - p.qt) / (p.due - p.qt) * 100, 0, 100) + '%';
   if (t < p.due) return;
-  if (!p.rev && Math.random() < 0.1) {   // 偶爾算錯：停 1 秒，再想一次
+  if (!p.rev && !V.self && Math.random() < 0.1) {   // 偶爾算錯：停 1 秒，再想一次
     p.rev = true; p.lock = t + 1000; p.due = t + 1000 + cpuDelay() * 0.6; p.qt = t + 1000;
     $('#v-say').textContent = tx('v.oops'); $('#v-mouth').setAttribute('d', 'M23 45q9 -6 18 0');
     const f = $('.cpu-face'); f.classList.remove('oops'); void f.offsetWidth; f.classList.add('oops'); SFX.wrong();
@@ -3327,6 +3411,7 @@ function vKey(i, d) {
     const v = parseInt(p.buf, 10);
     if (v === p.q.ans) {
       if (i === 0 && !p.rev) { recordOk(p.q, p.fk || now() - p.qt); quest('answers'); earn(1); }
+      if (i === 0) V.n0++;   // 小隊長答對幾題（上次的自己：算每題的速度）
       vPull(i === 0 ? -1 : 1);
       const r = $('#v-knot').getBoundingClientRect();
       spark(r.left + r.width / 2, r.top + r.height / 2, 18, i === 0 ? ['#5ff2d0', '#ffffff'] : ['#ffae57', '#ffd23f'], 180, 3, 0.6, 0);
@@ -3340,14 +3425,26 @@ function vKey(i, d) {
   }
   vRender(i);
 }
+// 上次的自己：小隊長這一局每答對一題花幾秒（暫停不算），贏了而且比紀錄快就是新紀錄（下次變快）；贏了但沒破紀錄（對手放慢過）少慢一級；輸了多慢一級
+// 第一次（還沒有紀錄）不管輸贏，這一局就是下次的對手
+function selfEnd(w) {
+  const b = DB.best, pace = Math.round((now() - V.t0) / Math.max(1, V.n0)), prev = b.selfT, sec = ms => (ms / 1000).toFixed(1);
+  let say;
+  if (w === 0) quest('selfwin');
+  if (!prev || (w === 0 && pace < prev)) { b.selfT = pace; b.selfLoss = 0; say = w === 0 ? tx('v.selfNew', { s: sec(pace) }) : tx('v.selfLose'); }
+  else if (w === 0) { b.selfLoss = Math.max(0, (b.selfLoss || 0) - 1); say = tx('v.selfBeat', { s: sec(prev) }); }
+  else { b.selfLoss = Math.min(3, (b.selfLoss || 0) + 1); say = tx('v.selfLose'); }
+  save(); return say;
+}
 function endVersus(w) {
   V.over = true; V.w = w; musTrack('menu'); quest('versus');
   vEl.forEach(e => e.classList.add('done'));
-  vEl.forEach((e, i) => { const r = e.querySelector('[data-res]'); r.hidden = false; r.className = 'vres ' + (i === w && !(V.cpu && i === 1) ? 'win' : 'lose'); r.textContent = tx(i === w ? (V.cpu && i === 1 ? 'v.cpuWin' : 'v.win') : 'v.lose'); e.classList.add('locked'); });
+  vEl.forEach((e, i) => { const r = e.querySelector('[data-res]'); r.hidden = false; r.className = 'vres ' + (i === w && !(V.cpu && i === 1) ? 'win' : 'lose'); r.textContent = tx(i === w ? (V.cpu && i === 1 ? (V.self ? 'v.selfWin' : 'v.cpuWin') : 'v.win') : 'v.lose'); e.classList.add('locked'); });
   if (V.cpu) {   // 機器人贏了跳一跳、輸了垂頭，嘴巴跟著變
     const f = $('.cpu-face'); f.classList.remove('thinking', 'oops'); void f.offsetWidth; f.classList.add(w === 1 ? 'happy' : 'sad');
     $('#v-mouth').setAttribute('d', w === 1 ? 'M21 41q11 10 22 0' : 'M23 46q9 -6 18 0');
     $('#v-say').textContent = tx(w === 1 ? 'v.cpuHappy' : 'v.cpuSad');
+    if (V.self) $('#v-say').textContent = selfEnd(w);
   }
   vEl.forEach(e => { e.querySelector('[data-q]').innerHTML = ''; e.querySelector('[data-hint]').textContent = ''; });   // 結束畫面不留題目
   $('#v-rope').hidden = true; $$('.end').forEach(e => e.hidden = true); $('#v-quit').hidden = true; $('#v-btns').hidden = false;
@@ -3898,13 +3995,17 @@ function feedPet() {
   const before = petStage(P_.fed);
   P_.dust -= FEED; P_.fed += FEED; save();
   const st = petStage(P_.fed), r = $('#pet-stage').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-  if (st === 4 && before < 4) { byeLock = now() + 1500; setTimeout(() => { if (mode === 'pet') renderPet(); }, 1550); }   // 回家鈕晚點出現，連點餵食不會點到
+  growLock(before);
   renderPet();
   const el = $('#pet-stage'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
   spark(x, y, 24, ['#ffd23f', '#ffffff', PET_KINDS[P_.kind].c2], 200, 3, 0.7, 60); SFX.ding();
-  if (st > before) {
-    setTimeout(() => { if (mode !== 'pet') return; toast(tx('pet.grow', { name: petName(), stage: tx('stage.' + st) })); confetti(40 + st * 20); flashA = 0.3; spark(x, y, 90, ['#ffd23f', '#5ff2d0', '#ff6161', '#ffffff'], 380, 4.5, 1.2, 150); ring(x, y, 220, '#ffd23f', 8); SFX.milestone(Math.min(4, st)); }, 350);
-  }
+  growFx(before, 350);
+}
+// 剛長到究極：回家鈕晚點出現，連點餵食（照顧）不會點到
+function growLock(before) { if (petStage(DB.pet.fed) === 4 && before < 4) { byeLock = now() + 1500; setTimeout(() => { if (mode === 'pet') renderPet(); }, 1550); } }
+function growFx(before, delay) {
+  const st = petStage(DB.pet.fed); if (st <= before) return;
+  setTimeout(() => { if (mode !== 'pet') return; const r = $('#pet-stage').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; toast(tx('pet.grow', { name: petName(), stage: tx('stage.' + st) })); confetti(40 + st * 20); flashA = 0.3; spark(x, y, 90, ['#ffd23f', '#5ff2d0', '#ff6161', '#ffffff'], 380, 4.5, 1.2, 150); ring(x, y, 220, '#ffd23f', 8); SFX.milestone(Math.min(4, st)); }, delay);
 }
 // ---- 照顧寵物（電子寵物）：用星塵買點心、陪牠玩，愛心只會變多、不會變少（沒有飢餓、沒有倒扣、不催孩子回來）
 const FOODS = [{ id: 'cookie', e: '🍪', cost: 10, love: 1 }, { id: 'carrot', e: '🥕', cost: 15, love: 2 }, { id: 'fish', e: '🐟', cost: 15, love: 2 }, { id: 'melon', e: '🍉', cost: 15, love: 2 }, { id: 'cake', e: '🍰', cost: 40, love: 5 }, { id: 'candy', e: '🍬', cost: 80, love: 11 }];
@@ -3923,7 +4024,7 @@ function renderLove() {
 function renderCare() {
   const P_ = DB.pet, fav = FAV[P_.kind];
   const btn = x => { const ok = P_.dust >= x.cost, f = x.id === fav; return `<button type="button" data-care="${x.id}" class="${f ? 'fav' : ''}${ok ? '' : ' locked'}"${ok ? '' : ' aria-disabled="true"'}><span class="emo" aria-hidden="true">${x.e}</span>${tx('food.' + x.id)}<small>★${x.cost}</small>${f ? `<b class="favtag">${tx('care.fav')}</b>` : ''}</button>`; };
-  $('#pet-care').innerHTML = `<div class="gear-t">${tx('care.title')}</div>` + FOODS.map(btn).join('') + PLAYS.map(btn).join('');
+  $('#pet-care').innerHTML = `<div class="gear-t">${tx(petStage(P_.fed) < 4 ? 'care.titleG' : 'care.title')}</div>` + FOODS.map(btn).join('') + PLAYS.map(btn).join('');
 }
 function loveUp(before) {
   const lv = loveLv(DB.pet.love || 0); if (lv <= before) return;
@@ -3946,9 +4047,10 @@ $('#pet-care').addEventListener('click', e => {
   const x = FOODS.concat(PLAYS).find(x => x.id === b.dataset.care); if (!x) return;
   if (P_.dust < x.cost) { toast(tx('care.lack', { n: x.cost - P_.dust })); return; }
   const t = now(); if (t < byeLock || t - careLast < 600) return; careLast = t;   // 剛餵到究極（鈕會移位）、連點：不理
-  const fav = FAV[P_.kind] === x.id, gain = x.love * (fav ? 2 : 1), before = loveLv(P_.love || 0), br = b.getBoundingClientRect();   // 位置要在重畫前量，不然按鈕已經不在 DOM 裡
-  P_.dust -= x.cost; P_.love = (P_.love || 0) + gain; save(); renderPet();
-  careFx(br, x, tx(fav ? 'care.favT' : 'care.got', { name: petName(), n: gain })); loveUp(before);
+  // 還沒究極：花的星塵跟餵食一樣算長大，愛心減半（照滴答小鎮的做法：照顧不會變成「拖慢長大」的選擇）；究極以後愛心全額
+  const fav = FAV[P_.kind] === x.id, grow = petStage(P_.fed) < 4, full = x.love * (fav ? 2 : 1), gain = grow ? Math.ceil(full / 2) : full, before = loveLv(P_.love || 0), stBefore = petStage(P_.fed), br = b.getBoundingClientRect();   // 位置要在重畫前量，不然按鈕已經不在 DOM 裡
+  P_.dust -= x.cost; P_.love = (P_.love || 0) + gain; if (grow) P_.fed += x.cost; save(); growLock(stBefore); renderPet();
+  careFx(br, x, tx(grow ? (fav ? 'care.favTG' : 'care.gotG') : (fav ? 'care.favT' : 'care.got'), { name: petName(), n: gain })); loveUp(before); growFx(stBefore, 2000);
 });
 // 點寵物＝摸摸：每天第一次 +1 愛心（免費），之後只是開心地動一下
 $('#pet-stage').addEventListener('click', () => {
@@ -4104,9 +4206,9 @@ $('#map-reset').addEventListener('click', () => {
 // 每天 3 個，跨模式；progress 用 quest(id, v, 'add'|'max'|'set') 推進。fam 同家族不會同一天出現兩個
 const QUESTS = [
   { id: 'answers', n: 30, fam: 'any' }, { id: 'combo', n: 15, fam: 'meteor' }, { id: 'wave', n: 4, fam: 'meteor' }, { id: 'boss', n: 1, fam: 'meteor' },
-  { id: 'chest', n: 3, fam: 'chest' }, { id: 'ghost', n: 1, fam: 'ghost' }, { id: 'ghostwin', n: 1, fam: 'ghost' },
+  { id: 'chest', n: 3, fam: 'chest' }, { id: 'memo', n: 1, fam: 'memo' }, { id: 'memofew', n: 1, fam: 'memo' },
   { id: 'cmp', n: 1, fam: 'cmp' }, { id: 'cmpperfect', n: 1, fam: 'cmp' }, { id: 'bomb', n: 5, fam: 'bomb' }, { id: 'bomball', n: 1, fam: 'bomb' },
-  { id: 'versus', n: 1, fam: 'versus' }, { id: 'stars', n: 2, fam: 'stars' },
+  { id: 'versus', n: 1, fam: 'versus' }, { id: 'selfwin', n: 1, fam: 'versus' }, { id: 'stars', n: 2, fam: 'stars' },
 ];
 const questText = (id, n) => tx('q.' + id, { n });   // 任務文字在 STR 的 q.{id}
 const QBY = Object.create(null); QUESTS.forEach(q => { QBY[q.id] = q; });
@@ -4347,11 +4449,11 @@ function show(name) {
   $$('.screen').forEach(s => { s.hidden = s.id !== 's-' + name; }); $('#toast').classList.toggle('mid', name === 'versus');
   $('#o-result').hidden = true; $('#o-pause').hidden = true; $('#o-count').hidden = true; $('#o-wrong').hidden = true; $('#v-pausebox').hidden = true; $('#o-help').hidden = true; $('#o-mode').hidden = true; $('#o-set').hidden = true; $('#o-quest').hidden = true; $('#o-name').hidden = true; $('#o-gate').hidden = true; $('#o-about').hidden = true; $('#o-who').hidden = true; $('#o-alum').hidden = true; $('#o-pbye').hidden = true; $('#o-backup').hidden = true; $('#o-petdel').hidden = true; $('#o-lock').hidden = true; $('#o-buy').hidden = true; $('#o-nudge').hidden = true; gate = null; cdTok++;
   if (name !== 'meteor') { if (M) M.over = true; M = null; }
-  if (name !== 'ghost') G = null;
+  if (name !== 'memo') MM = null;
   if (name !== 'cmp') C = null;
   if (name !== 'bomb') BM = null;
   if (name !== 'versus') V = null;
-  musTrack(name === 'menu' || name === 'map' || name === 'pet' ? 'menu' : 'game', name === 'ghost' ? 1.08 : 1);
+  musTrack(name === 'menu' || name === 'map' || name === 'pet' ? 'menu' : 'game');
   musDuck(false);
   measure();
   if (name === 'menu') maybeNudge();
@@ -4359,7 +4461,7 @@ function show(name) {
 function refreshMenu() {
   const nw = a => a.filter(Boolean).map(t => `<span class="nw">${t}</span>`).join(tx('dot'));   // 每一項自己不斷行（「秒」不會掉到下一行），要折只在項目之間折
   $('#b-meteor').innerHTML = nw([DB.best.meteor ? tx('best.meteor', { n: DB.best.meteor }) : '', DB.best.sudden ? tx('best.sudden', { n: DB.best.sudden }) : '']);
-  $('#b-ghost').innerHTML = nw([DB.best.ghost && DB.best.ghost.length === 20 ? tx('best.ghost', { s: (DB.best.ghost[19] / 1000).toFixed(1) }) : '']);
+  $('#b-memo').innerHTML = nw([DB.best.memo !== null ? tx('best.memo', { n: DB.best.memo }) : '']);
   $('#b-cmp').innerHTML = nw([DB.best.cmpT !== null ? tx('best.cmp', { s: (DB.best.cmpT / 1000).toFixed(1) }) : '']);
   $('#b-bomb').innerHTML = nw([DB.best.bomb !== null ? tx('best.bomb', { s: (DB.best.bomb / 1000).toFixed(1) }) : '']);
   const bw = DB.set.what === 'add' ? 'Add' : DB.set.what === 'both' ? 'Both' : '';   // 炸彈：乘法找倍數、加減找算式、都練兩種都會出
@@ -4407,7 +4509,6 @@ function makePad(el, fn) {
   }
 }
 makePad($('#m-pad'), meteorKey);
-makePad($('#g-pad'), ghostKey);
 makePad($('#v-bot [data-pad]'), d => vKey(0, d));
 makePad($('#v-top [data-pad]'), d => vKey(1, d));
 // 家長關卡：外部連結前要大人解一題（混合運算，先乘後加），答對才開新分頁。兒童 app 硬限制。
@@ -4726,14 +4827,16 @@ addEventListener('keydown', e => {
   else if ((e.key === ' ' || e.key === 'Enter') && mode === 'meteor' && M && !M.over && !M.paused) { launchMissile(); e.preventDefault(); return; }
   if (d === null) return;
   if (!$('#o-gate').hidden) gateKey(d);
-  else if (mode === 'meteor') meteorKey(d); else if (mode === 'ghost') ghostKey(d); else if (mode === 'versus') vKey(0, d);
+  else if (mode === 'meteor') meteorKey(d); else if (mode === 'versus') vKey(0, d);
   else if (mode === 'cmp' && /^[123]$/.test(d)) cmpChoose(+d - 1); else return;
   e.preventDefault();
 });
 const firstGesture = () => { ctx(); musStart(); removeEventListener('pointerdown', firstGesture); removeEventListener('keydown', firstGesture); };
 addEventListener('pointerdown', firstGesture); addEventListener('keydown', firstGesture);
 $('#go-meteor').addEventListener('click', pickMode);
-$('#go-ghost').addEventListener('click', goGhost);
+$('#go-memo').addEventListener('click', () => mustBuy('memo') ? openLock('memo') : openMemo());   // 跟拔河一樣：按「開始翻牌」才算用掉試玩
+$('#mm-start').addEventListener('click', goMemo);
+$$('#mm-opp [data-opp]').forEach(b => b.addEventListener('click', () => { mmOpp = b.dataset.opp; $$('#mm-opp [data-opp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
 $('#go-versus').addEventListener('click', () => mustBuy('versus') ? openLock('versus') : openVersus());   // 拔河在按「開始」時才算用掉試玩
 $('#go-cmp').addEventListener('click', goCmp);
 $('#go-bomb').addEventListener('click', goBomb);
@@ -4807,16 +4910,15 @@ $('#v-quit').addEventListener('click', () => { if (V) vPause(true); else home();
 $('#v-resume').addEventListener('click', () => vPause(false));
 $('#v-restart').addEventListener('click', goVersus);
 $$('#v-opp [data-opp]').forEach(b => b.addEventListener('click', () => { vOpp = b.dataset.opp; $$('#v-opp [data-opp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
-// 切到背景（來電、按 Home）：流星與拔河直接暫停；幽靈、哪個大、炸彈把計時起點往後平移，回來不會被算成慢或超時
+// 切到背景（來電、按 Home）：流星與拔河直接暫停；哪個大、炸彈把計時起點往後平移，回來不會被算成慢或超時
 let hiddenAt = 0, hiddenMode = '', lastPD = 0, prevPD = 0;
 addEventListener('pointerdown', () => { prevPD = lastPD; lastPD = now(); }, true);
 // 真的用鍵盤／輔助工具觸發的 click 才算（觸控長按的 click 在 Chromium 也是 detail 0，所以要看 pointerType；Safari 沒有 pointerType 才退回時間判斷）
 const kbClick = e => (e.pointerType === 'mouse' || e.pointerType === 'touch' || e.pointerType === 'pen') ? false : (e.detail === 0 && now() - lastPD > 400);
 // 計時起點往後平移，但不能平移到未來（倒數在背景跑完時 t0 才剛設）
 const shiftT = (t, d) => t ? t + Math.min(d, Math.max(0, now() - t)) : t;
-// 幽靈／哪個大／炸彈的計時起點往後平移 d（局已結束的不動，不然會算出假的最快紀錄）；流星、拔河用各自的暫停
+// 哪個大／炸彈的計時起點往後平移 d（局已結束的不動，不然會算出假的最快紀錄）；流星、拔河用各自的暫停
 function shiftTimers(d) {
-  if (mode === 'ghost' && G && !G.done) { G.qt = shiftT(G.qt, d); G.t0 = shiftT(G.t0, d); if (G.study) { G.study += d; G.sl = shiftT(G.sl, d); } }   // 停 3 秒的起訖也要一起平移，不然回來時會再平移一次（假紀錄）
   if (mode === 'cmp' && C && !C.end) { if (C.q) C.q.t0 = shiftT(C.q.t0, d); C.t0 = shiftT(C.t0, d); }
   if (mode === 'bomb' && BM && !BM.end) { BM.t0 = shiftT(BM.t0, d); if (BM.round && BM.round.state === 'live') BM.round.t0 = shiftT(BM.round.t0, d); }
 }
@@ -4859,7 +4961,6 @@ function frame(t) {
   const frozen = mode === 'meteor' && M && M.paused;
   if (mode === 'meteor' && M) { if (!M.paused && !M.over) updateMeteor(dt); drawMeteorScene(frozen ? 0 : dt); }
   if (!cov) {
-    if (mode === 'ghost') updateGhost();
     if (mode === 'versus') updateVersus();
     if (mode === 'cmp') updateCmp();
     if (mode === 'bomb') updateBomb();
