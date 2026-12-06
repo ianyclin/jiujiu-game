@@ -16,7 +16,9 @@
 | 宣傳文字（Apple Promotional Text） | 68／170 | 練心算速度：九九乘法和 20 以內加減，答對還要夠快才算會。常錯、想很久的題目會自動多練。五種遊戲，沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 35／80 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 76／100 | 背九九,99乘法,乘法,乘法遊戲,數學遊戲,算術,小學,國小,二年級,三年級,心算,速算,加法,減法,加減法,20以內加減,進位,退位,湊十,兒童,親子 |
-| 新功能（What's New） | 103／4000 | 1.6：新遊戲「記憶翻牌」取代幽靈競速：同一個數的不同樣子配成一對，可以自己玩，也能跟機器人或朋友輪流翻。雙人拔河多了新對手「上次的自己」，跟最快的你比速度。寵物還沒長到究極時，照顧牠花的星塵也會讓牠長大。 |
+| 新功能（What's New） | 175／4000 | 1.6：新遊戲「記憶翻牌」取代幽靈競速：同一個數的不同樣子配成一對，可以自己玩，也能跟機器人或朋友輪流翻。雙人拔河多了新對手「上次的自己」，跟最快的你比速度。寵物還沒長到究極時，照顧牠花的星塵也會讓牠長大。
+
+新增韓文、西班牙文介面；拔河的繩子換成兩種顏色，星星會發光轉圈；家長區可以到 App Store 評分；修正 iPad 的設定頁會左右滑動。 |
 
 **完整說明：Apple 版（App Store Connect）**（1348／4000）
 
@@ -112,7 +114,9 @@
 | 宣傳文字（Apple Promotional Text） | 167／170 | Build mental math speed: times tables plus adding and subtracting within 20. Missed and slow facts come back more often. Five games, no ads, offline, collects no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplication,times tables,mental math,math facts,fluency,kids,grade 2,grade 3,addition,subtraction |
-| 新功能（What's New） | 301／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so kids can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too. |
+| 新功能（What's New） | 520／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so kids can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too.
+
+Korean and Spanish are now available. The tug-of-war rope now has two colors and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
 **完整說明：Apple 版（App Store Connect）**（3970／4000）
 
@@ -208,7 +212,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 169／170 | Build mental maths speed for the Year 4 times tables check, plus adding and subtracting to 20. Slow or missed facts come back more often. No ads, works offline, no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 99／100 | maths,multiplication check,MTC,year 3,year 4,KS2,primary,practice,addition,subtraction,number bonds |
-| 新功能（What's New） | 305／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so children can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too. |
+| 新功能（What's New） | 525／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so children can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too.
+
+Korean and Spanish are now available. The tug-of-war rope now has two colours and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
 **完整說明：Apple 版（App Store Connect）**（3996／4000）
 
@@ -308,7 +314,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 90／170 | 暗算のスピードをきたえよう：九九と20までのたし算・ひき算。まちがえた問題や時間がかかった問題は、自動でくり返し出ます。5つのゲーム、広告なし、オフラインOK、データは集めません。 |
 | 簡短說明（Google Short description） | 42／80 | 流星をうって星マップを光らせよう。九九を楽しくれんしゅう。広告なし・オフラインOK。 |
 | 關鍵字（Apple Keywords） | 54／100 | かけ算,九九表,算数,暗算,計算力,スピード,小学生,2年生,3年生,練習,知育,たし算,ひき算,くり上がり |
-| 新功能（What's New） | 162／4000 | 1.6：新しい遊び「カードめくり」がゴーストレースの代わりに入りました。同じ数のちがう形をペアにする遊びで、ひとりでも、ロボットや友だちと交代でも遊べます。つなひきバトルに新しいあいて「前の自分」が加わり、いちばん速かった自分と競えます。ペットがきゅうきょくになるまでは、おせわに使った星くずでも大きくなるようになりました。 |
+| 新功能（What's New） | 271／4000 | 1.6：新しい遊び「カードめくり」がゴーストレースの代わりに入りました。同じ数のちがう形をペアにする遊びで、ひとりでも、ロボットや友だちと交代でも遊べます。つなひきバトルに新しいあいて「前の自分」が加わり、いちばん速かった自分と競えます。ペットがきゅうきょくになるまでは、おせわに使った星くずでも大きくなるようになりました。
+
+韓国語とスペイン語に対応しました。綱引きのロープが2色になり、星が光って回ります。設定の「おうちの人むけ」からApp Storeで評価できるようになりました。iPadで設定画面が左右に動いてしまう問題を直しました。 |
 
 **完整說明：Apple 版（App Store Connect）**（2033／4000）
 
@@ -404,7 +412,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 91／170 | 암산 속도를 키우는 구구단·덧셈·뺄셈 게임. 틀리거나 오래 걸린 문제는 자동으로 더 자주 나옵니다. 게임 5가지, 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 34／80 | 유성을 쏘고 별 지도를 밝히며 구구단을 완벽하게. 광고 없음. |
 | 關鍵字（Apple Keywords） | 52／100 | 초등,2학년,3학년,어린이,연산,암산,받아올림,받아내림,학습,공부,초등수학,수학게임,교육,두뇌 |
-| 新功能（What's New） | 167／4000 | 1.6: 새 게임 “카드 짝 맞추기”가 유령 레이스를 대신합니다. 같은 수의 여러 모양을 짝짓는 게임으로, 혼자 하거나 로봇·친구와 번갈아 할 수 있습니다. 줄다리기에 새 상대 “지난번의 나”가 생겨 가장 빨랐던 나와 겨룰 수 있습니다. 펫이 궁극이 되기 전에는 돌봐 주기에 쓴 별가루로도 자랍니다. |
+| 新功能（What's New） | 291／4000 | 1.6: 새 게임 “카드 짝 맞추기”가 유령 레이스를 대신합니다. 같은 수의 여러 모양을 짝짓는 게임으로, 혼자 하거나 로봇·친구와 번갈아 할 수 있습니다. 줄다리기에 새 상대 “지난번의 나”가 생겨 가장 빨랐던 나와 겨룰 수 있습니다. 펫이 궁극이 되기 전에는 돌봐 주기에 쓴 별가루로도 자랍니다.
+
+한국어와 스페인어를 지원합니다. 줄다리기 줄이 두 가지 색이 되고, 별이 빛나며 돌아갑니다. 설정의 ‘어른용’에서 App Store 평가를 남길 수 있습니다. iPad에서 설정 화면이 좌우로 움직이던 문제를 고쳤습니다. |
 
 **完整說明：Apple 版（App Store Connect）**（2278／4000）
 
@@ -500,7 +510,9 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 166／170 | Entrena el cálculo mental rápido: tablas de multiplicar, sumas y restas hasta 20. Lo que falla o tarda más vuelve más seguido. Cinco juegos, sin anuncios ni conexión. |
 | 簡短說明（Google Short description） | 77／80 | Derriba meteoros y enciende el mapa estelar. Domina las tablas. Sin anuncios. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplicar,tablas,cálculo mental,matemáticas,niños,práctica,segundo grado,tercer grado,sumas,restas |
-| 新功能（What's New） | 337／4000 | 1.6: El nuevo juego Memoria reemplaza a Carrera Fantasma: junta distintas formas del mismo número, solo o por turnos con el robot o un amigo. Jala la Cuerda tiene un rival nuevo, Tú de antes, para competir con tu mejor velocidad. Antes de que la mascota llegue a Supremo, el polvo estelar que se usa para cuidarla también la hace crecer. |
+| 新功能（What's New） | 591／4000 | 1.6: El nuevo juego Memoria reemplaza a Carrera Fantasma: junta distintas formas del mismo número, solo o por turnos con el robot o un amigo. Jala la Cuerda tiene un rival nuevo, Tú de antes, para competir con tu mejor velocidad. Antes de que la mascota llegue a Supremo, el polvo estelar que se usa para cuidarla también la hace crecer.
+
+Ahora en coreano y español. La cuerda del tira y afloja tiene dos colores y una estrella que brilla y gira. Los adultos pueden calificar la app desde «Para adultos» en Ajustes. Se corrigió que la tarjeta de ajustes se deslizara hacia los lados en iPad. |
 
 **完整說明：Apple 版（App Store Connect）**（3997／4000）
 
