@@ -31,7 +31,7 @@ const LANGS = {
   ko:        { who: '별이', pet: '몽실이' },
   es:        { who: 'Sol', pet: 'Copito' },
 };
-const SHOTS = ['meteor', 'boss', 'menu', 'map', 'bomb', 'ghost', 'versus', 'cmp', 'pet', 'addmap'];   // Apple 最多 10 張；搜尋結果只看得到前三張：流星（好玩）、錯題魔王（好玩又會練錯題）、五種遊戲
+const SHOTS = ['meteor', 'boss', 'menu', 'map', 'bomb', 'memo', 'versus', 'cmp', 'pet', 'addmap'];   // Apple 最多 10 張；搜尋結果只看得到前三張：流星（好玩）、錯題魔王（好玩又會練錯題）、五種遊戲
 // 每張上面加一大一小兩行說明（store/listing.json 各語言的 shots），遊戲畫面縮小放在下面。--raw 只截遊戲畫面、不加說明
 const RAW = process.argv.includes('--raw');
 const CAP = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
@@ -55,7 +55,6 @@ function seed(lang, name) {
     else if (hard.has(k) || h === 3) facts[k] = { n: 3, err: 0.2, t: 3900, w: 1 };
     else facts[k] = { n: 4 + h, err: 0.02, t: 1500 + h * 130 };
   }
-  let acc = 0; const ghost = Array.from({ length: 20 }, (_, i) => (acc += 2100 + ((i * 337) % 900)));   // 遊戲存的是「累計」時間（第 20 個 ≈ 51 秒），不是每題時間
   if (name === 'addmap' || name === 'cmp') {   // 加減星圖、哪個大（用加減題，讓人看得出可以練加減）：大部分亮了、進位退位的幾題還在練
     for (let a = 2; a <= 9; a++) for (let b = 2; b <= 9; b++) {
       const c = a + b, h = (a * 5 + b * 11) % 10, carry = c > 10;
@@ -71,7 +70,7 @@ function seed(lang, name) {
     who: { cur: '', list: [{ id: '', name: LANGS[lang].who }], asked: true },
     save: {
       facts, retest: [],
-      bests: { std: { meteor: 1840, sudden: 920, ghost, cmpT: 27800, bomb: 58200, ghostLoss: 0 } },
+      bests: { std: { meteor: 1840, sudden: 920, memo: 9, selfT: 2600, selfLoss: 0, cmpT: 27800, bomb: 58200 } },
       set: { what: name === 'addmap' || name === 'cmp' ? 'add' : 'mul', sound: !!process.env.JJ_SOUND, music: !!process.env.JJ_SOUND,   /* 預覽影片要錄聲音 */ sudden: false, seqLabel: true, tables: [1, 2, 3, 4, 5, 6, 7, 8, 9], lang },
       daily: { date: '', tasks: [], badges: 15, streak: 4, lastDone: '', starBase: 40, ans: 38, wrong: 3, log: {} },
       pet: { kind: 'cute', name: LANGS[lang].pet, dust: 126, fed: 380, wear: { head: 'star', face: 'glasses', neck: 'bowtie', side: 'balloon', back: '' }, released: [], sent: 0 },
@@ -92,9 +91,9 @@ function serve() {   // 小型靜態伺服器：不用 file://（字型與 local
 async function newPage(browser, dev, lang, base, name, plat, extra, init) {   // init：要在遊戲載入前先跑的程式（預覽影片錄聲音用）   // extra：另外的 context 設定（預覽影片用 recordVideo）
   const ctx = await browser.newContext({ viewport: { width: dev.w, height: dev.h }, deviceScaleFactor: dev.s, isMobile: dev.mobile, hasTouch: true, reducedMotion: 'no-preference', ...(extra || {}) });
   const page = await ctx.newPage(); const sd = seed(lang, name);
-  if (name === 'menu') await page.addInitScript(([pl]) => {   // App 模式：付費遊戲顯示「免費試玩 N 次」（幽靈已經試玩過 1 次）
+  if (name === 'menu') await page.addInitScript(([pl]) => {   // App 模式：付費遊戲顯示「免費試玩 N 次」（記憶翻牌已經試玩過 1 次）
     window.Capacitor = { isNativePlatform: () => true, getPlatform: () => pl, nativePromise: (n, m) => m === 'getPurchases' ? Promise.resolve({ purchases: [] }) : Promise.resolve({}) };
-    localStorage.setItem('jiujiu-meteor-unlock', JSON.stringify({ ok: false, trial: { ghost: 1 }, runs: 1, nudged: 0 }));
+    localStorage.setItem('jiujiu-meteor-unlock', JSON.stringify({ ok: false, trial: { memo: 1 }, runs: 1, nudged: 0 }));
   }, [plat]);
   page.on('pageerror', e => console.error('  [pageerror]', e.message));
   await page.addInitScript(([sd]) => {
@@ -125,7 +124,7 @@ async function meteorBot(page, until) {
   return n;
 }
 
-// 幽靈競速：答幾題讓自己領先幽靈，再打下一題的第一個數字
+// 從題目文字算出答案（拔河用）
 function solveQ(t) {
   t = (t || '').replace(/\s+/g, ' ').trim(); let m;
   if ((m = /^(\d+) × (\d+) =/.exec(t))) return +m[1] * +m[2];
@@ -234,17 +233,19 @@ async function shotVersus(page, f) {
   await snap(page, f);
 }
 async function shotAddMap(page, f) { await page.click('#go-map'); await page.waitForTimeout(800); const t = await page.$('#map-tabs [data-tab="add"], #map-tabs button:last-child'); if (t && !(await t.getAttribute('aria-pressed') === 'true')) await t.click().catch(() => {}); await page.waitForTimeout(500); await snap(page, f); }
-async function shotGhost(page, f) {
-  await page.click('#go-ghost'); await page.waitForTimeout(3600);
-  for (let i = 0; i < 9; i++) {
-    const t = await page.evaluate(() => { const q = document.querySelector('#g-q'); return [...q.childNodes].map(n => n.nodeType === 3 ? n.textContent : (n.classList && n.classList.contains('qlab') ? '' : (/^\d+$/.test(n.textContent.trim()) || /[×=、,]/.test(n.textContent) ? n.textContent : ' _ '))).join(' '); });
-    const a = solveQ(t.replace(/_+/g, '_').replace(/ _ /g, ' ? '));
-    if (a == null || !Number.isFinite(a)) { console.error('  [ghost] 看不懂題目：', t); break; }
-    const digits = String(a);
-    if (i === 8) { if (digits.length > 1) { await page.keyboard.press(digits[0]); await page.waitForTimeout(150); } break; }
-    for (const ch of digits) { await page.keyboard.press(ch); await page.waitForTimeout(110); }
-    await page.waitForTimeout(650 + (i % 3) * 250);
-  }
+// 記憶翻牌：自己玩，先配好 3 對，再翻開一對剛好配到的那一刻（下面寫著 6 × 4 = 8 × 3 = 24）
+async function shotMemo(page, f) {
+  await page.click('#go-memo'); await page.waitForTimeout(500); await page.click('#mm-start'); await page.waitForTimeout(3600);
+  const vals = await page.evaluate(() => [...document.querySelectorAll('#mm-grid .fr')].map(e => { const m = /(\d+)\s*([+−×])\s*(\d+)/.exec(e.textContent); return m ? (m[2] === '×' ? m[1] * m[3] : m[2] === '+' ? +m[1] + +m[3] : m[1] - m[3]) : +e.textContent; }));
+  const pairs = []; const used = new Set();
+  vals.forEach((v, i) => { if (used.has(i)) return; const j = vals.findIndex((w, k) => k !== i && !used.has(k) && w === v); used.add(i); used.add(j); pairs.push([i, j]); });
+  const eqs = await page.evaluate(() => [...document.querySelectorAll('#mm-grid .fr')].map(e => /[×+−]/.test(e.textContent)));
+  pairs.sort((p, q) => (eqs[q[0]] && eqs[q[1]]) - (eqs[p[0]] && eqs[p[1]]));   // 最後翻的那一對最好兩張都是算式
+  const last = pairs.shift();
+  const flip = async i => { await page.click(`#mm-grid .mcard >> nth=${i}`); await page.waitForTimeout(450); };
+  for (const [i, j] of pairs.slice(0, 3)) { await flip(i); await flip(j); await page.waitForTimeout(500); }
+  const miss = pairs[3]; await flip(miss[0]); await flip(pairs[4][0]); await page.waitForTimeout(1300);   // 翻錯一次（次數多一點才像真的在玩）
+  await flip(last[0]); await flip(last[1]); await page.waitForTimeout(700);
   await snap(page, f);
 }
 // 炸彈拆除：點掉兩個倍數（引線燒到一半、找到 2 個）
@@ -273,7 +274,7 @@ async function shotCmp(page, f) {
   await snap(page, f);
 }
 let lastTry = true;
-const SHOTFN = { boss: shotBoss, menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, ghost: shotGhost, bomb: shotBomb, cmp: shotCmp };
+const SHOTFN = { boss: shotBoss, menu: shotMenu, meteor: shotMeteor, map: shotMap, pet: shotPet, versus: shotVersus, addmap: shotAddMap, memo: shotMemo, bomb: shotBomb, cmp: shotCmp };
 
 async function feature(browser, base) {
   const L = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
