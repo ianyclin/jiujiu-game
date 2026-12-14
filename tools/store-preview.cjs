@@ -2,14 +2,15 @@
 // App Store 預覽影片（App Preview）：用真的遊戲錄影，剪成約 28 秒、每段下面加一行字。
 // Apple 規格：iPhone 6.9"／6.5" 886×1920 直式、15～30 秒、最高 30fps、H.264（.mp4）、聲音要立體聲 AAC（錄遊戲自己合成的音樂與音效）。
 // 用法：node tools/store-preview.cjs [--lang zh-Hant,en,...]   輸出 store/preview/<語言>/preview-886x1920.mp4
-// 段落與字幕在 store/listing.json 各語言的 preview（[片段, 字幕]），片段：meteor、drop、boss、bomb、versus、map、pet。
+// 段落與字幕在 store/listing.json 各語言的 preview（[片段, 字幕]），片段：meteor、drop、boss、memo、bomb、versus、map、pet。
+// 聲音：各段只錄音效（音樂關），音樂另外在主選單錄一整條（bed）墊在底下，段落切換時音樂才不會斷掉重來（照滴答小鎮；主選單的曲子沒有低音鼓）。
 // 流星、魔王靠機器人玩，每次略有不同；跑一種語言約 5 分鐘。需要 ffmpeg。
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const S = require('./store-screenshots.cjs');
 const root = path.join(__dirname, '..');
 const DEV = { w: 443, h: 960, s: 2, mobile: true };   // 886×1920
-const SEC = { meteor: 7, drop: 4, boss: 6, bomb: 3.5, versus: 2.5, map: 2.5, pet: 2.5 };   // 每段幾秒（合計 28）
+const SEC = { meteor: 6, drop: 3.5, boss: 5, memo: 4, bomb: 3.5, versus: 2.5, map: 2.5, pet: 2.5 };   // 每段幾秒（合計 29.5，Apple 上限 30）
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : (process.argv[i + 1] || '').split(','); };
 const langs = arg('lang', ['zh-Hant', 'en', 'ja', 'ko', 'es']);
 const L = JSON.parse(fs.readFileSync(path.join(root, 'store', 'listing.json'), 'utf8'));
@@ -35,8 +36,9 @@ const audioTap = () => {
       get destination() { return this._tap || realDest.call(this); }
     };
   };
-async function rec(browser, base, lang, name) {
-  const { ctx, page } = await S.newPage(browser, DEV, lang, base, name, 'ios', undefined, audioTap);
+const musicOff = () => { const k = 'jiujiu-meteor-v1', d = JSON.parse(localStorage.getItem(k)); d.set.music = false; localStorage.setItem(k, JSON.stringify(d)); };
+async function rec(browser, base, lang, name, music = false) {
+  const { ctx, page } = await S.newPage(browser, DEV, lang, base, name, 'ios', undefined, music ? audioTap : `(${audioTap})();(${musicOff})();`);
   const dir = fs.mkdtempSync(path.join(tmp, name + '-')), frames = [], t0 = Date.now() / 1000;
   const cdp = await ctx.newCDPSession(page);
   cdp.on('Page.screencastFrame', e => {
@@ -112,6 +114,19 @@ async function versus(browser, base, lang) {
   }
   return { ...(await done(r)), ev };
 }
+// 記憶翻牌：自己玩，先配兩對，再翻一對不一樣的（會蓋回去），再配一對
+const mmVal = t => { t = t.replace(/\s/g, '').replace('−', '-'); let m; if ((m = /^(\d+)×(\d+)$/.exec(t))) return m[1] * m[2]; if ((m = /^(\d+)\+(\d+)$/.exec(t))) return +m[1] + +m[2]; if ((m = /^(\d+)-(\d+)$/.exec(t))) return m[1] - m[2]; return +t; };
+async function memo(browser, base, lang) {
+  const r = await rec(browser, base, lang, 'memo'), page = r.page;
+  await wait(2800); await page.click('#go-memo'); await wait(600); await page.click('#mm-start'); await wait(3600);
+  const v = (await page.$$eval('#mm-grid .mcard .fr', els => els.map(e => e.textContent))).map(mmVal), pairs = [], used = new Set();
+  v.forEach((x, i) => { if (used.has(i)) return; const j = v.findIndex((y, k) => k > i && y === x && !used.has(k)); if (j > 0) { pairs.push([i, j]); used.add(i); used.add(j); } });
+  const ev = { start: r.t() - 0.2 }, flip = async i => { await page.click(`#mm-grid .mcard[data-i="${i}"]`); await wait(650); };
+  for (const [a, b] of pairs.slice(0, 2)) { await flip(a); await flip(b); await wait(250); }
+  if (pairs.length > 3) { await flip(pairs[2][0]); await flip(pairs[3][0]); await wait(900); }
+  if (pairs[2]) { await flip(pairs[2][0]); await flip(pairs[2][1]); }
+  await wait(1500); return { ...(await done(r)), ev };
+}
 async function map(browser, base, lang) {
   const r = await rec(browser, base, lang, 'map'), page = r.page;
   await wait(2800); await page.click('#go-map'); const ev = { start: r.t() + 0.2 };
@@ -121,7 +136,7 @@ async function map(browser, base, lang) {
 async function pet(browser, base, lang) {
   const r = await rec(browser, base, lang, 'pet'), page = r.page;
   await wait(2800); await page.click('#go-pet'); await wait(700); const ev = { start: r.t() };
-  for (let i = 0; i < 2; i++) { await page.click('#pet-feed').catch(() => {}); await wait(900); }
+  for (let i = 0; i < 2; i++) { await page.click('#pet-care [data-care]:not(.locked) >> nth=0').catch(() => {}); await wait(1000); }   // 照顧牠：買點心（1.6 起沒有餵星塵鈕）
   await wait(800); return { ...(await done(r)), ev };
 }
 
@@ -151,7 +166,7 @@ async function capPng(browser, base, lang, text, f) {
       const plan = L[lang].preview; if (!plan) { console.error('listing.json 沒有', lang, 'preview'); continue; }
       let M = null; for (let k = 0; k < 3 && !(M && M.ev.fire && M.ev.drop && M.ev.w3); k++) { M = await meteor(browser, base, lang); if (!M.ev.fire) console.error('  meteor retry', JSON.stringify(M.ev)); }
       const clips = { meteor: [M.file, M.ev.w3 + 2, M.aud], drop: [M.file, M.ev.drop - 0.6, M.aud], boss: [M.file, M.ev.fire - 2.5, M.aud] };
-      for (const [k, fn] of [['bomb', bomb], ['versus', versus], ['map', map], ['pet', pet]]) { const x = await fn(browser, base, lang); clips[k] = [x.file, x.ev.start, x.aud]; }
+      for (const [k, fn] of [['memo', memo], ['bomb', bomb], ['versus', versus], ['map', map], ['pet', pet]]) { const x = await fn(browser, base, lang); clips[k] = [x.file, x.ev.start, x.aud]; }
       const parts = [];
       for (const [i, [k, text]] of plan.entries()) {
         const [file, ss0, aud] = clips[k], ss = Math.max(0, ss0), d = SEC[k], cap = path.join(tmp, `${lang}-${i}.png`), outp = path.join(tmp, `${lang}-${i}.mp4`);
@@ -165,10 +180,15 @@ async function capPng(browser, base, lang, text, f) {
         const outp2 = outp.replace('.mp4', '.mov');
         parts.push(outp2);
       }
+      // 一整條音樂：主選單的搖籃曲（遊戲中的曲子有低音鼓，Apple 預覽影片聽起來太吵），錄 total + 3 秒
+      const total = plan.reduce((a, [k]) => a + SEC[k], 0);
+      const br = await rec(browser, base, lang, 'bed', true); await br.page.mouse.click(DEV.w / 2, 30); const bs = br.t() + 1; await wait((total + 3) * 1000);
+      const bed = (await done(br)).aud; if (!bed) console.error('  沒錄到音樂', lang);
+      const mix = bed ? ['-i', bed.file, '-filter_complex', `[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=${Math.max(0, bs - bed.off)}:duration=${total},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=${total - 1.5}:d=1.5[m];[0:a][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5[a]`, '-map', '0:v', '-map', '[a]'] : ['-af', 'loudnorm=I=-16:TP=-1.5'];
       const list = path.join(tmp, `${lang}.txt`); fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
       const dir = path.join(root, 'store', 'preview', lang); fs.mkdirSync(dir, { recursive: true });
       const out = path.join(dir, 'preview-886x1920.mp4');
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-af', 'loudnorm=I=-16:TP=-1.5',
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...mix,
         '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-b:v', '11M', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', out]);
       console.log(lang, out, JSON.stringify(M.ev));
     }

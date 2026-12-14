@@ -16,7 +16,7 @@
 | 宣傳文字（Apple Promotional Text） | 68／170 | 練心算速度：九九乘法和 20 以內加減，答對還要夠快才算會。常錯、想很久的題目會自動多練。五種遊戲，沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 35／80 | 打下流星、點亮星圖，把九九乘法練到又快又不會錯。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 76／100 | 背九九,99乘法,乘法,乘法遊戲,數學遊戲,算術,小學,國小,二年級,三年級,心算,速算,加法,減法,加減法,20以內加減,進位,退位,湊十,兒童,親子 |
-| 新功能（What's New） | 175／4000 | 1.6：新遊戲「記憶翻牌」取代幽靈競速：同一個數的不同樣子配成一對，可以自己玩，也能跟機器人或朋友輪流翻。雙人拔河多了新對手「上次的自己」，跟最快的你比速度。寵物還沒長到究極時，照顧牠花的星塵也會讓牠長大。
+| 新功能（What's New） | 192／4000 | 1.6：新遊戲「記憶翻牌」取代幽靈競速：同一個數的不同樣子配成一對，可以自己玩，也能跟機器人或朋友輪流翻。雙人拔河多了新對手「上次的自己」，跟最快的你比速度。寵物還沒長到究極時，照顧牠花的星塵也會讓牠長大，還可以點名字旁邊的小筆幫牠改名字。
 
 新增韓文、西班牙文介面；拔河的繩子換成兩種顏色，星星會發光轉圈；家長區可以到 App Store 評分；修正 iPad 的設定頁會左右滑動。 |
 
@@ -114,7 +114,7 @@
 | 宣傳文字（Apple Promotional Text） | 167／170 | Build mental math speed: times tables plus adding and subtracting within 20. Missed and slow facts come back more often. Five games, no ads, offline, collects no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplication,times tables,mental math,math facts,fluency,kids,grade 2,grade 3,addition,subtraction |
-| 新功能（What's New） | 520／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so kids can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too.
+| 新功能（What's New） | 582／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so kids can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too, and you can rename your pet with the pencil next to its name.
 
 Korean and Spanish are now available. The tug-of-war rope now has two colors and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
@@ -212,7 +212,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 169／170 | Build mental maths speed for the Year 4 times tables check, plus adding and subtracting to 20. Slow or missed facts come back more often. No ads, works offline, no data. |
 | 簡短說明（Google Short description） | 74／80 | Shoot down meteors and light up the star map. Master times tables. No ads. |
 | 關鍵字（Apple Keywords） | 99／100 | maths,multiplication check,MTC,year 3,year 4,KS2,primary,practice,addition,subtraction,number bonds |
-| 新功能（What's New） | 525／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so children can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too.
+| 新功能（What's New） | 587／4000 | 1.6: New game Memory Match replaces Ghost Race: pair different forms of the same number, alone or taking turns with the robot or a friend. Tug of War has a new opponent, Your past self, so children can race their best speed. Before a pet reaches Ultimate, stardust spent on pet care now helps it grow too, and you can rename your pet with the pencil next to its name.
 
 Korean and Spanish are now available. The tug-of-war rope now has two colours and a glowing, spinning star. Grown-ups can rate the app from "For grown-ups" in Settings. Fixed the settings card sliding sideways on iPad. |
 
@@ -314,7 +314,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 90／170 | 暗算のスピードをきたえよう：九九と20までのたし算・ひき算。まちがえた問題や時間がかかった問題は、自動でくり返し出ます。5つのゲーム、広告なし、オフラインOK、データは集めません。 |
 | 簡短說明（Google Short description） | 42／80 | 流星をうって星マップを光らせよう。九九を楽しくれんしゅう。広告なし・オフラインOK。 |
 | 關鍵字（Apple Keywords） | 54／100 | かけ算,九九表,算数,暗算,計算力,スピード,小学生,2年生,3年生,練習,知育,たし算,ひき算,くり上がり |
-| 新功能（What's New） | 271／4000 | 1.6：新しい遊び「カードめくり」がゴーストレースの代わりに入りました。同じ数のちがう形をペアにする遊びで、ひとりでも、ロボットや友だちと交代でも遊べます。つなひきバトルに新しいあいて「前の自分」が加わり、いちばん速かった自分と競えます。ペットがきゅうきょくになるまでは、おせわに使った星くずでも大きくなるようになりました。
+| 新功能（What's New） | 298／4000 | 1.6：新しい遊び「カードめくり」がゴーストレースの代わりに入りました。同じ数のちがう形をペアにする遊びで、ひとりでも、ロボットや友だちと交代でも遊べます。つなひきバトルに新しいあいて「前の自分」が加わり、いちばん速かった自分と競えます。ペットがきゅうきょくになるまでは、おせわに使った星くずでも大きくなるようになりました。名前のとなりのえんぴつで、ペットの名前を変えられます。
 
 韓国語とスペイン語に対応しました。綱引きのロープが2色になり、星が光って回ります。設定の「おうちの人むけ」からApp Storeで評価できるようになりました。iPadで設定画面が左右に動いてしまう問題を直しました。 |
 
@@ -412,7 +412,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 91／170 | 암산 속도를 키우는 구구단·덧셈·뺄셈 게임. 틀리거나 오래 걸린 문제는 자동으로 더 자주 나옵니다. 게임 5가지, 광고 없음, 오프라인 플레이, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 34／80 | 유성을 쏘고 별 지도를 밝히며 구구단을 완벽하게. 광고 없음. |
 | 關鍵字（Apple Keywords） | 52／100 | 초등,2학년,3학년,어린이,연산,암산,받아올림,받아내림,학습,공부,초등수학,수학게임,교육,두뇌 |
-| 新功能（What's New） | 291／4000 | 1.6: 새 게임 “카드 짝 맞추기”가 유령 레이스를 대신합니다. 같은 수의 여러 모양을 짝짓는 게임으로, 혼자 하거나 로봇·친구와 번갈아 할 수 있습니다. 줄다리기에 새 상대 “지난번의 나”가 생겨 가장 빨랐던 나와 겨룰 수 있습니다. 펫이 궁극이 되기 전에는 돌봐 주기에 쓴 별가루로도 자랍니다.
+| 新功能（What's New） | 321／4000 | 1.6: 새 게임 “카드 짝 맞추기”가 유령 레이스를 대신합니다. 같은 수의 여러 모양을 짝짓는 게임으로, 혼자 하거나 로봇·친구와 번갈아 할 수 있습니다. 줄다리기에 새 상대 “지난번의 나”가 생겨 가장 빨랐던 나와 겨룰 수 있습니다. 펫이 궁극이 되기 전에는 돌봐 주기에 쓴 별가루로도 자랍니다. 이름 옆 연필을 누르면 펫 이름을 바꿀 수 있습니다.
 
 한국어와 스페인어를 지원합니다. 줄다리기 줄이 두 가지 색이 되고, 별이 빛나며 돌아갑니다. 설정의 ‘어른용’에서 App Store 평가를 남길 수 있습니다. iPad에서 설정 화면이 좌우로 움직이던 문제를 고쳤습니다. |
 
@@ -510,7 +510,7 @@ Privacy policy: https://jiujiu.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 166／170 | Entrena el cálculo mental rápido: tablas de multiplicar, sumas y restas hasta 20. Lo que falla o tarda más vuelve más seguido. Cinco juegos, sin anuncios ni conexión. |
 | 簡短說明（Google Short description） | 77／80 | Derriba meteoros y enciende el mapa estelar. Domina las tablas. Sin anuncios. |
 | 關鍵字（Apple Keywords） | 100／100 | multiplicar,tablas,cálculo mental,matemáticas,niños,práctica,segundo grado,tercer grado,sumas,restas |
-| 新功能（What's New） | 591／4000 | 1.6: El nuevo juego Memoria reemplaza a Carrera Fantasma: junta distintas formas del mismo número, solo o por turnos con el robot o un amigo. Jala la Cuerda tiene un rival nuevo, Tú de antes, para competir con tu mejor velocidad. Antes de que la mascota llegue a Supremo, el polvo estelar que se usa para cuidarla también la hace crecer.
+| 新功能（What's New） | 652／4000 | 1.6: El nuevo juego Memoria reemplaza a Carrera Fantasma: junta distintas formas del mismo número, solo o por turnos con el robot o un amigo. Jala la Cuerda tiene un rival nuevo, Tú de antes, para competir con tu mejor velocidad. Antes de que la mascota llegue a Supremo, el polvo estelar que se usa para cuidarla también la hace crecer, y puedes cambiarle el nombre con el lápiz junto a su nombre.
 
 Ahora en coreano y español. La cuerda del tira y afloja tiene dos colores y una estrella que brilla y gira. Los adultos pueden calificar la app desde «Para adultos» en Ajustes. Se corrigió que la tarjeta de ajustes se deslizara hacia los lados en iPad. |
 
@@ -611,7 +611,7 @@ Política de privacidad: https://jiujiu.sanbaofang.com/privacy/es.html
 | Apple 年齡分級問卷 | 照實填，全部答「無／沒有」：暴力（卡通或幻想暴力也答無）、**Contests（競賽）答無**（沒有線上排行、不跟別的玩家比；答 Frequent 會變 13+、進不了 Kids）、**Loot Boxes 答無**（定義是「可購買的隨機虛擬物品」，遊戲的寶箱不能買）、使用者產生內容、社群媒體、In-App Controls、Shared Location、Dating、不受限網頁存取、賭博 → 預期 4+。問卷**沒有**「App 內購買」這一題。來源：App Store Connect 說明「Age ratings values and definitions」 |
 | Google 類別 | 教育（Education）；Families：目標年齡 6–8、9–12 |
 | Google 內容分級（IARC） | 「數位購買」答「是」（有 `unlock_all` 內購），其他全部「否」；預期全年齡 |
-| 價格 | App 本身**免費**＋一個**非消耗型**內購 `unlock_all`（建議 US$2.99，解鎖幽靈競速、雙人拔河、哪個大、炸彈拆除）；無廣告（Play Console「包含廣告」選「否」）。Apple 要在商品設定打開「家人共享」 |
+| 價格 | App 本身**免費**＋一個**非消耗型**內購 `unlock_all`（建議 US$2.99，解鎖記憶翻牌（1.6 前是幽靈競速）、雙人拔河、哪個大、炸彈拆除）；無廣告（Play Console「包含廣告」選「否」）。Apple 要在商品設定打開「家人共享」 |
 | 版權欄（Apple Copyright） | `2026 三寶飯`（不要自己打 ©，Apple 會自動加） |
 
 ## 三、隱私問卷（照實填）
@@ -632,8 +632,8 @@ Política de privacidad: https://jiujiu.sanbaofang.com/privacy/es.html
 
 ```text
 9×9 Meteor Squad is an offline times-tables practice game for children. It has no accounts, no ads, no analytics or advertising SDKs, and the game itself makes no network requests. All progress is stored on the device only.
-In-app purchase: Meteor Defense, the Star Map, the pet and daily missions are free. The other four games (Ghost Race, Tug of War, Biggest? Smallest?, Bomb Squad) can each be played 3 times for free; after that, tapping one shows a card asking the child to get a grown-up. One non-consumable purchase (unlock_all) unlocks all four. The purchase screen, Restore Purchase and promo code redemption are only reachable after a parental gate (a math question), either from that card or from Settings > For grown-ups > Unlock all games.
-The only links that leave the app are the author's Threads account and the privacy policy. Both are behind the same parental gate, as required for the Kids Category.
+In-app purchase: Meteor Defense, the Star Map, the pet and daily missions are free. The other four games (Memory Match, Tug of War, Biggest? Smallest?, Bomb Squad) can each be played 3 times for free; after that, tapping one shows a card asking the child to get a grown-up. One non-consumable purchase (unlock_all) unlocks all four. The purchase screen, Restore Purchase and promo code redemption are only reachable after a parental gate (a math question), either from that card or from Settings > For grown-ups > Unlock all games.
+The only links that leave the app are the author's Threads account, the privacy policy, the App Store page of our other app Tick-Tock Town (Settings > For grown-ups) and this app's App Store review page (Rate us). All of them are behind the same parental gate, as required for the Kids Category.
 Stardust (the in-game currency used to feed the pet, buy it treats and trade for badges) is earned only by answering questions and cannot be bought; the only in-app purchase is unlock_all.
 No login is needed. To see the pet and star map screens quickly, tap "Star Map" or "Pet" on the main menu.
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 × 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
