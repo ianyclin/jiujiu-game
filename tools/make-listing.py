@@ -76,7 +76,7 @@ w('''> 關鍵字不要重複名稱與副標題裡已有的字（Apple 會自己�
 ```text
 9×9 Meteor Squad is an offline times-tables practice game for children. It has no accounts, no ads, no analytics or advertising SDKs, and the game itself makes no network requests. All progress is stored on the device only.
 In-app purchase: Meteor Defense, the Star Map, the pet and daily missions are free. The other four games (Memory Match, Tug of War, Biggest? Smallest?, Bomb Squad) can each be played 3 times for free; after that, tapping one shows a card asking the child to get a grown-up. One non-consumable purchase (unlock_all) unlocks all four. The purchase screen, Restore Purchase and promo code redemption are only reachable after a parental gate (a math question), either from that card or from Settings > For grown-ups > Unlock all games.
-The only links that leave the app are the author's Threads account and the privacy policy. Both are behind the same parental gate, as required for the Kids Category.
+The only links that leave the app are the author's Threads account, the privacy policy, the App Store page of our other app Tick-Tock Town (Settings > For grown-ups) and this app's App Store review page (Rate us). All of them are behind the same parental gate, as required for the Kids Category.
 Stardust (the in-game currency used to feed the pet, buy it treats and trade for badges) is earned only by answering questions and cannot be bought; the only in-app purchase is unlock_all.
 No login is needed. To see the pet and star map screens quickly, tap "Star Map" or "Pet" on the main menu.
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 × 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
