@@ -72,6 +72,10 @@
         "打倒錯題魔王"
       ],
       [
+        "memo",
+        "翻牌找出答案一樣的一對"
+      ],
+      [
         "bomb",
         "找出倍數，拆掉炸彈"
       ],
@@ -160,6 +164,10 @@
       [
         "boss",
         "Beat the Mistake Boss"
+      ],
+      [
+        "memo",
+        "Flip cards to match equal answers"
       ],
       [
         "bomb",
@@ -270,6 +278,10 @@
         "まちがいボスをたおせ"
       ],
       [
+        "memo",
+        "答えが同じカードをペアに"
+      ],
+      [
         "bomb",
         "倍数を見つけてばくだん解除"
       ],
@@ -360,6 +372,10 @@
         "오답 보스를 물리쳐요"
       ],
       [
+        "memo",
+        "답이 같은 카드끼리 짝 맞추기"
+      ],
+      [
         "bomb",
         "배수를 찾아 폭탄 해체"
       ],
@@ -448,6 +464,10 @@
       [
         "boss",
         "Vence al Jefe de Errores"
+      ],
+      [
+        "memo",
+        "Voltea y junta respuestas iguales"
       ],
       [
         "bomb",
