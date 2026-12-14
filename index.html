@@ -4686,7 +4686,7 @@ const DROID_WEB = /^jiujiuandroid\./.test(location.hostname);
 if (DROID_WEB) document.documentElement.classList.add('droidweb');
 const APPSTORE_URL = 'https://apps.apple.com/app/id6833805364', WEB_CODE = 'JIUJIUWEB', WN_KEY = 'jiujiu-meteor-webnote';
 // 滴答小鎮（同一位作者，給小一到小三看時鐘）：設定家長區的介紹卡 #promo-tt。還沒上架時網址留空，只顯示「即將上架」；上架後填 App Store 網址（網頁版填網頁版），「看看」走簡單的家長關卡。
-const TICKTOWN_URL = '';
+const TICKTOWN_URL = 'https://apps.apple.com/app/id6836719824';
 if (TICKTOWN_URL) { $('#promo-soon').hidden = true; $('#promo-go').hidden = false; }
 $('#promo-go').addEventListener('pointerdown', e => { e.preventDefault(); openGate(TICKTOWN_URL); });
 $('#promo-go').addEventListener('click', e => { if (kbClick(e)) openGate(TICKTOWN_URL); });
